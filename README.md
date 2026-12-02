@@ -14,31 +14,37 @@
 ## 📌 İçindekiler
 
 1. [Proje Özeti ve Temel Özellikler](#-proje-özeti-ve-temel-özellikler)
-2. [MVC Mimarisi (Model-View-Controller)](#-mvc-mimarisi-model-view-controller)
+2. [Sistem Mimarisi Katmanları (DDD & Layered Architecture)](#-sistem-mimarisi-katmanları-ddd--layered-architecture)
+   - [Katmanlı Mimari Akış Diyagramı](#katmanlı-mimari-akış-diyagramı)
+   - [5 Katmanlı Sorumluluk Tablosu](#5-katmanlı-sorumluluk-tablosu)
+3. [Harici Servisler — E-Posta Servisi (External Services: Mailing)](#-harici-servisler--e-posta-servisi-external-services-mailing)
+   - [Amaç ve Tetikleyiciler (Purpose & Triggers)](#amaç-ve-tetikleyiciler-purpose--triggers)
+   - [Adapter Deseni (IMailService, SMTP/Nodemailer ve Non-Blocking Fallback)](#adapter-deseni-imailservice-smtpnodemailer-ve-non-blocking-fallback)
+4. [MVC Mimarisi (Model-View-Controller)](#-mvc-mimarisi-model-view-controller)
    - [Mimari Genel Bakış](#mimari-genel-bakış)
    - [Dizin ve Dosya Hiyerarşisi](#dizin-ve-dosya-hiyerarşisi)
    - [Klasör ve Dosyaların Sorumlulukları](#klasör-ve-dosyaların-sorumlulukları)
    - [İstek Yaşam Döngüsü ve Veri Akışı](#istek-yaşam-döngüsü-ve-veri-akışı)
-3. [Modeller ve Doğrulama Kuralları (Data Models)](#-modeller-ve-doğrulama-kuralları-data-models)
-   - [Kullanıcı Modeli ve In-Memory CRUD](#-kullanıcı-modeli-ve-in-memory-crud)
+5. [Modeller ve Doğrulama Kuralları (Data Models)](#-modeller-ve-doğrulama-kuralları-data-models)
+   - [Kullanıcı Modeli ve Kalıcı Depolama (Hybrid CRUD)](#-kullanıcı-modeli-ve-kalıcı-depolama-hybrid-crud)
    - [İş ve Staj İlanı Modeli (JobPosting) ve Doğrulama Kuralları](#iş-ve-staj-i̇lanı-modeli-jobposting-ve-doğrulama-kuralları)
-4. [Kontrolcüler (Controllers)](#-kontrolcüler-controllers)
-5. [View Katmanı (EJS Templates)](#-view-katmanı-ejs-templates)
-6. [Uç Noktalar ve Rotalar (Endpoints)](#-uç-noktalar-ve-rotalar-endpoints)
-7. [Middleware Mimarisi, İstek Günlükleme ve Hata Koruma (Guardians & Logging)](#-middleware-mimarisi-i̇stek-günlükleme-ve-hata-koruma-guardians--logging)
+6. [Kontrolcüler (Controllers)](#-kontrolcüler-controllers)
+7. [View Katmanı (EJS Templates & Emerald Glassmorphism)](#-view-katmanı-ejs-templates--emerald-glassmorphism)
+8. [Uç Noktalar ve Rotalar (Endpoints)](#-uç-noktalar-ve-rotalar-endpoints)
+9. [Middleware Mimarisi, İstek Günlükleme ve Hata Koruma (Guardians & Logging)](#-middleware-mimarisi-i̇stek-günlükleme-ve-hata-koruma-guardians--logging)
    - [Logger Middleware (Terminal Formatı)](#1-logger-middleware-srcmiddlewareloggermiddlewarejs)
    - [404 Guardian Middleware & Generic 404 Sayfası](#2-404-guardian-middleware--generic-404-sayfası)
    - [5xx Guardian Middleware (Sunucu Hata Yakalayıcısı)](#3-5xx-guardian-middleware-srcmiddlewareservererrorguardianmiddlewarejs)
    - [Dosya Tabanlı Hata Günlüğü (logs/error.logs)](#4-dosya-tabanlı-hata-günlüğü-logserrorlogs)
-8. [Swagger & OpenAPI Dokümantasyonu](#-swagger--openapi-dokümantasyonu)
-9. [Veri Tasarımı Dokümantasyonu (ddd.md)](#-veri-tasarımı-dokümantasyonu-dddmd)
-10. [Marka Kimliği ve Tasarım Sistemi (brand.md & design.md)](#-marka-kimliği-ve-tasarım-sistemi-brandmd--designmd)
+10. [Swagger & OpenAPI Dokümantasyonu](#-swagger--openapi-dokümantasyonu)
+11. [Veri Tasarımı Dokümantasyonu (ddd.md)](#-veri-tasarımı-dokümantasyonu-dddmd)
+12. [Marka Kimliği ve Tasarım Sistemi (brand.md & design.md)](#-marka-kimliği-ve-tasarım-sistemi-brandmd--designmd)
     - [CONNEXT Marka Kılavuzu (brand.md)](#brandmd)
-    - [Sarı-Yeşil Tasarım Sistemi (design.md)](#designmd)
-11. [Çevresel Değişkenler (.env ve example.env)](#-çevresel-değişkenler-env-ve-exampleenv)
-12. [Kurulum, Çalıştırma ve Testler](#-kurulum-çalıştırma-ve-testler)
-13. [Docker Desteği ve "The Forgetting Test" Sırrı](#-docker-desteği-ve-the-forgetting-test-sırrı)
-14. [Geliştirici Bilgileri](#-geliştirici-bilgileri)
+    - [Emerald Green iOS Glassmorphism Tasarım Sistemi (design.md)](#designmd)
+13. [Çevresel Değişkenler (.env, .env.example ve example.env)](#-çevresel-değişkenler-env-envexample-ve-exampleenv)
+14. [Kurulum, Çalıştırma ve Testler](#-kurulum-çalıştırma-ve-testler)
+15. [Docker Desteği ve "The Forgetting Test" Sırrı](#-docker-desteği-ve-the-forgetting-test-sırrı)
+16. [Geliştirici Bilgileri](#-geliştirici-bilgileri)
 
 ---
 
@@ -47,13 +53,96 @@
 **Alumni Tracking System**, üniversite mezunlarının kariyer yolculuklarını güncellemelerine, mevcut öğrencilerle mentörlük ve deneyim paylaşımı bağı kurmalarına, staj ve iş imkanlarını paylaşmalarına olanak tanıyan modern bir web uygulamasıdır.
 
 - **👤 Mezun ve Öğrenci Yönetimi:** Profil bilgileri, bölüm, mezuniyet yılı, iletişim ve rol yönetimi (STUDENT, ALUMNI, ADMIN).
+- **🔒 KVKK Korumalı Doğrudan Kullanıcı Kayıt Masası (Active Registration):** Öğrenci ve Mezun rolleri için dinamik form alanları (beklenen mezuniyet yılı, şirket & pozisyon), zorunlu KVKK açık rıza onay mekanizması, bcryptjs şifre hashleme ve Domain Event Bus mimarisi (`/register`, `/api/auth/register`). Belge doğrulama adımları ilerleyen fazda ele alınmak üzere kullanıcılar doğrudan aktif hesap olarak kaydedilir.
 - **🖥️ İkili Arayüz Desteği:**
-  - **Sunucu Taraflı Görünüm (SSR):** EJS şablonlama motoru ile render edilen zengin ve kullanıcı dostu HTML arayüzü (`/users`).
-  - **RESTful JSON API:** Mobil ve harici istemciler için standart JSON yanıtları üreten API uç noktaları (`/api/users`).
+  - **Sunucu Taraflı Görünüm (SSR):** EJS şablonlama motoru ile render edilen zengin ve kullanıcı dostu HTML arayüzü (`/users`, `/register`).
+  - **RESTful JSON API:** Mobil ve harici istemciler için standart JSON yanıtları üreten API uç noktaları (`/api/users`, `/api/auth`).
 - **📚 İnteraktif Swagger Dokümantasyonu:** OpenAPI 3.0 standardında tüm Web ve API uç noktalarını listeleyen ve test imkanı sunan Swagger UI (`/api/swagger`).
-- **⚡ In-Memory Veri Modeli:** Harici veritabanı kurulumuna ihtiyaç duymadan tam CRUD işlemlerini destekleyen ve başlangıç örnek verileriyle (seed) gelen model mimarisi.
+- **⚡ In-Memory & PostgreSQL Dual-Driver Veri Modeli:** Prisma şeması (`prisma/schema.prisma`), SQL migration'ları ve harici veritabanı kurulumuna ihtiyaç duymadan tam CRUD işlemlerini destekleyen in-memory veri tabakası.
 - **🛡️ Gelişmiş Middleware & Hata Koruma (Guardians):** Terminal konsoluna biçimlendirilmiş istek loglama (`time method route restype duration`), geçersiz web isteklerini Generic 404 sayfasına yönlendiren 404 Guardian, 5xx sunucu hatalarını gerekçesiyle yakalayan 5xx Guardian ve `logs/error.logs` kalıcı günlükleme sistemi.
-- **🧪 Kapsamlı Otomatik Test Paketi:** Node.js yerleşik test kütüphanesi (`node:test`) ile uçtan uca hazırlanmış **59 adet** otomatik test senaryosu.
+- **👑 Yönetici Paneli & CLI Yetkilendirme (Admin Panel):** Sistem metrikleri (toplam kullanıcı, rol ve bölüm dağılımı), filtrelenebilir kullanıcı yönetimi, profil ve rol güncelleme modalı, hesap silme, son aktif yöneticiyi ve kendini silmeyi önleyen güvenlik değişmezleri (`/admin`, `/api/admin/*`, `npm run make-admin -- <email>`).
+- **📧 Harici E-Posta Servisi (Adapter Pattern):** Alan olaylarıyla (`UserRegistered`, `RoleAssigned`) entegre, SMTP/Nodemailer ve güvenli non-blocking konsol fallback desteği sunan `MailService` (`src/services/mail.service.js`).
+- **🧪 Kapsamlı Otomatik Test Paketi:** Node.js yerleşik test kütüphanesi (`node:test`) ile uçtan uca hazırlanmış **110 adet** otomatik test senaryosu.
+
+---
+
+## 🏗️ Sistem Mimarisi Katmanları (DDD & Layered Architecture)
+
+**CONNEXT Alumni Tracking System**, hem hızlı MVC geliştirme döngüsünü hem de **Domain-Driven Design (DDD)** sınırlarını koruyan 5 katmanlı bir mimari üzerine kuruludur. Her katman yalnızca altındaki soyutlamalarla veya olay veri yoluyla haberleşir.
+
+### Katmanlı Mimari Akış Diyagramı
+
+```mermaid
+flowchart TB
+    subgraph L1["1. Presentation Layer (UI & Routes)"]
+        UI["EJS Templates (views/) & Static Pages (public/)<br/>Emerald Green iOS Glassmorphism + 3-Kolonlu Rol Tabanlı Navbar"]
+        Routes["Express Route Handlers (src/routes/)<br/>direct.routes.js, auth.routes.js, admin.routes.js, api*.routes.js"]
+    end
+
+    subgraph L2["2. Middleware & Security Layer"]
+        MW["authenticate & authorizeRoles (src/middleware/auth.middleware.js/.ts)<br/>JWT / HTTP-Only Cookie Doğrulama, RBAC, Logger & 404/5xx Guardians"]
+    end
+
+    subgraph L3["3. Application / Service Layer"]
+        App["Controllers & Application Services<br/>src/controllers/auth.controller.js, admin.controller.js,<br/>userController.js, api*Controller.js, src/services/"]
+    end
+
+    subgraph L4["4. Domain Layer (ddd.md)"]
+        Domain["Bounded Contexts, User Aggregate Root, Value Objects,<br/>Rol Değişmezleri (Self-Demotion/Deletion Guard, KVKK) & DomainEventBus (src/events/domainEvents.js)"]
+    end
+
+    subgraph L5["5. Infrastructure & Persistence Layer"]
+        Infra["Prisma ORM (prisma/schema.prisma, src/database/prisma.js)<br/>PostgreSQL (pg) + Yerel Kalıcı Depolama (data/users.json),<br/>bcryptjs, CLI (src/scripts/makeAdmin.js) & MailService (src/services/mail.service.js)"]
+    end
+
+    UI --> Routes
+    Routes --> MW
+    MW --> App
+    App --> Domain
+    App --> Infra
+    Domain -.->|"Domain Events (UserRegistered, RoleAssigned)"| Infra
+```
+
+### 5 Katmanlı Sorumluluk Tablosu
+
+| Katman | Sorumluluk Alanı | Kod Tabanındaki Karşılıkları |
+| :--- | :--- | :--- |
+| **1. Presentation Layer (UI & Routes)** | Sunucu taraflı EJS görünümleri ve statik HTML sayfaları (Emerald Green iOS Glassmorphism arayüzü, 3 kolonlu rol uyumlu cam navbar), Express HTTP rota yönlendirmeleri ve istek/yanıt biçimlendirme. | `views/partials/`, `views/auth/`, `views/admin/`, `views/users/`, `views/jobs/`, `views/announcements/`, `public/*.html`, `src/routes/*.routes.js` |
+| **2. Middleware & Security Layer** | JWT / HTTP-Only çerez (`connext_token`) ile kimlik doğrulama (`authenticate`, `authenticateToken`), Rol Tabanlı Erişim Kontrolü (`authorizeRoles`), TypeScript `Request.user` tip güvenliği, girdi doğrulama ve merkezi log/hata koruma (`loggerMiddleware`, `notFoundGuardian`, `serverErrorGuardian`). | `src/middleware/auth.middleware.js`, `src/middleware/auth.middleware.ts`, `src/middleware/index.js`, `src/types/auth.types.ts`, `src/types/express.d.ts`, `src/middleware/*Guardian.middleware.js` |
+| **3. Application / Service Layer** | İş akışları ve kullanım senaryosu orkestrasyonu: KVKK korumalı kayıt, oturum açma/kapama, yönetici paneli metrik ve kullanıcı yönetimi, profil/duyuru/ilan/başvuru/etkinlik/mentörlük işlemleri ve harici servis çağrıları. | `src/controllers/auth.controller.js`, `src/controllers/admin.controller.js`, `src/controllers/userController.js`, `src/controllers/api*Controller.js`, `src/services/mail.service.js` |
+| **4. Domain Layer (`ddd.md`)** | Sınırlı Bağlamlar (*Identity & Access*, *Alumni Directory*, *Career*, *Events*, *Mentorship*), `User` Aggregate Root ve `AlumniProfile`, Değer Nesneleri (`Email`, `GraduationYear`, `StudentId`, `RoleType`, `VerificationStatus`), iş kuralları/değişmezleri (KVKK rızası, tek aktif admin koruması) ve Domain Event yayınımı. | `ddd.md`, `src/events/domainEvents.js` (`DomainEventBus`, `UserRegisteredEvent`), `prisma/schema.prisma` |
+| **5. Infrastructure & Persistence Layer** | Veritabanı erişimi, hibrit kalıcılık, şifre özetleme, CLI yönetim betikleri ve dış dünya adaptörleri: Prisma 7 ORM (`@prisma/adapter-pg`), PostgreSQL havuzu (`pg`), otomatik `data/users.json` yerel kalıcılık adaptörü, `bcryptjs` ve SMTP/Fallback e-posta adaptörleri. | `prisma/schema.prisma`, `prisma.config.js`, `src/database/prisma.js`, `src/database/connection.js`, `src/models/*.model.js`, `src/scripts/makeAdmin.js`, `src/services/mail.service.js` |
+
+---
+
+## 📧 Harici Servisler — E-Posta Servisi (External Services: Mailing)
+
+Platformun işlem bazlı (transactional) e-posta bildirimleri, çekirdek iş mantığından izole edilmiş bir **Adapter Pattern** mimarisi üzerinden yürütülür.
+
+### Amaç ve Tetikleyiciler (Purpose & Triggers)
+
+| Tetikleyici Olay / İş Akışı | Metot (`IMailService`) | E-Posta İçeriği ve Amacı |
+| :--- | :--- | :--- |
+| **Kullanıcı Kaydı (`UserRegistered`)** | `sendWelcomeEmail({ to, fullName, role, department })` | Öğrenci veya Mezun olarak aktif kaydı tamamlanan kullanıcıya hoş geldiniz ve rol onay bildirimi gönderir. |
+| **Rol Atama / Terfi (`RoleAssigned`)** | `sendRoleAssignedEmail({ to, fullName, oldRole, newRole, assignedBy })` | Yönetici veya CLI (`make-admin`) tarafından kullanıcının rolü güncellendiğinde güvenlik bilgilendirmesi iletir. |
+| **İş / Staj Başvuru Güncellemesi** | `sendApplicationStatusEmail({ to, fullName, jobTitle, company, status })` | Adayın başvurduğu ilandaki değerlendirme durumu değiştiğinde anlık bilgilendirme sağlar. |
+| **Kurumsal Duyurular** | `sendAnnouncementEmail({ to, title, category, summary })` | Bölüm veya mezun ağı genelindeki önemli akademik ve kariyer duyurularını abonelere iletir. |
+
+### Adapter Deseni (`IMailService`, SMTP/Nodemailer ve Non-Blocking Fallback)
+
+```mermaid
+flowchart LR
+    Event["DomainEventBus / Controller<br/>(UserRegistered, RoleAssigned vb.)"] -->|"Non-blocking çağrı"| Facade["MailService (IMailService Facade)<br/>src/services/mail.service.js"]
+    Facade --> Check{"SMTP_HOST, SMTP_USER,<br/>SMTP_PASS tanımlı mı?"}
+    Check -->|"Evet (Production)"| SMTP["SmtpMailAdapter<br/>(Nodemailer / Gmail / Resend / SendGrid)"]
+    Check -->|"Hayır / Test Ortamı"| Console["ConsoleMailAdapter<br/>(Safe Fallback & sentLog)"]
+    SMTP -.->|"Hata veya paket yoksa<br/>güvenli düşüş"| Console
+```
+
+- **Sözleşme (`src/services/mail.service.d.ts`):** `IMailService`, `MailMessage`, `MailResult` ve `SmtpConfig` TypeScript arayüzleri sayesinde domain ve uygulama katmanı yalnızca soyut arayüze bağımlıdır.
+- **Sağlayıcı Değiştirilebilirliği (.env Tabanlı):** Geliştirme veya test ortamında hiç bir SMTP anahtarı girilmeden `ConsoleMailAdapter` çalışır. Üretim ortamında yalnızca `.env` içindeki `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` ve `MAIL_FROM` değişkenleri doldurularak **Gmail SMTP**, **Resend**, **SendGrid** veya **Ethereal** sağlayıcılarına kod değişikliği olmadan geçilebilir.
+- **Non-Blocking Güvenlik Kuralı:** E-posta gönderim hataları veya eksik SMTP ayarları `MailService` katmanında yakalanır ve güvenli log fallback'ine düşer; kullanıcı kaydı, rol güncelleme veya başvuru gibi çekirdek işlemler **asla** kesintiye uğramaz.
+- **Olay Tabanlı Bağlama (`registerMailEventHandlers`):** `src/services/mail.service.js` içindeki `registerMailEventHandlers(domainEventBus)` yardımcısı ile `UserRegistered` ve `RoleAssigned` olayları gevşek bağlı (loosely coupled) biçimde e-posta bildirimlerine bağlanabilir.
 
 ---
 
@@ -97,12 +186,15 @@ alumni/
 ├── index.js                      # Ana uygulama giriş noktası (Web + API sunucusu)
 ├── package.json                  # Proje bağımlılıkları ve npm betikleri (ES Modules)
 ├── package-lock.json             # Kilitlenmiş bağımlılık versiyonları
+├── prisma.config.js              # Prisma 7 bağlantı yapılandırması
+├── prisma/                       # Prisma ORM şemaları
+│   └── schema.prisma             # PostgreSQL veritabanı şeması ve domain modelleri
 ├── Dockerfile                    # Docker imajı yapılandırma dosyası
 ├── docker-compose.yml            # Docker Compose servis tanımı
 ├── README.md                     # Kapsamlı proje ve mimari dokümantasyonu
-├── ddd.md                        # Veri tasarımı ve mimari dokümantasyonu
+├── ddd.md                        # Veri tasarımı ve mimari dokümantasyonu (Domain-Driven Design)
 ├── brand.md                      # CONNEXT marka kimliği ve görsel kimlik kılavuzu
-├── design.md                     # Çoklu ilham kaynaklı (Substack, Handshake vb.) sarı-yeşil tasarım sistemi
+├── design.md                     # Emerald Green iOS Glassmorphism tasarım sistemi kılavuzu
 │
 ├── logs/                         # Hata günlükleri dizini
 │   ├── .gitkeep                  # Git takip dosyası
@@ -116,20 +208,44 @@ alumni/
 │   │   ├── environment.js        # Port ve çalışma ortamı değişkenleri
 │   │   └── swagger.js            # OpenAPI 3.0 dokümantasyon şeması (Kullanıcı, Duyuru, İş, Başvuru vb.)
 │   │
-│   ├── middleware/               # MIDDLEWARE KATMANI (İstek/Hata Koruyucuları)
+│   ├── database/                 # VERİTABANI & KALICILIK ALTYAPISI
+│   │   ├── connection.js         # PostgreSQL (pg) bağlantı havuzu
+│   │   ├── prisma.js             # Prisma 7 + PostgreSQL adapter singleton
+│   │   ├── migrate.js / seed.js  # SQL migration & tohum veri araçları
+│   │   └── factories/            # Demo veri üreticileri (User, Job, Announcement)
+│   │
+│   ├── events/                   # DOMAIN EVENTS KATMANI (Olay Güdümlü Mimari)
+│   │   └── domainEvents.js       # DomainEventBus, UserRegisteredEvent vb.
+│   │
+│   ├── services/                 # HARİCİ SERVİSLER & UYGULAMA ADAPTÖRLERİ
+│   │   ├── mail.service.js       # MailService, SmtpMailAdapter & ConsoleMailAdapter
+│   │   └── mail.service.d.ts     # IMailService & MailResult TypeScript sözleşmesi
+│   │
+│   ├── types/                    # TYPESCRIPT TİP TANIMLARI
+│   │   ├── auth.types.ts         # Role, AuthenticatedUser, JwtTokenPayload
+│   │   └── express.d.ts          # Express Request.user tip genişletmesi
+│   │
+│   ├── scripts/                  # YÖNETİCİ CLI ARAÇLARI
+│   │   └── makeAdmin.js / .ts    # npm run make-admin -- <email> CLI betiği
+│   │
+│   ├── middleware/               # MIDDLEWARE & GÜVENLİK KATMANI
 │   │   ├── index.js              # Middleware dışa aktarım merkezi (registry)
+│   │   ├── auth.middleware.js    # authenticate, authorizeRoles, authenticateToken, JWT & çerez
+│   │   ├── auth.middleware.ts    # TypeScript kaynaklı RBAC & JWT doğrulama katmanı
 │   │   ├── logger.middleware.js  # Terminal istek loglayıcısı ve dosya loglayıcı
 │   │   ├── notFoundGuardian.middleware.js   # 404 koruyucusu ve web redirect
 │   │   └── serverErrorGuardian.middleware.js # 5xx merkezi hata yakalayıcısı
 │   │
 │   ├── models/                   # MODEL KATMANI (Veri ve İş Mantığı)
-│   │   ├── user.model.js         # In-memory User modeli ve tam CRUD fonksiyonları
-│   │   ├── announcement.model.js # In-memory Announcement modeli ve tam CRUD
+│   │   ├── user.model.js         # User modeli (Dual-driver: DB + in-memory fallback, KVKK uyumlu)
+│   │   ├── alumniProfile.model.js# Mezun profili modeli (pozisyon, şirket, sosyal linkler)
+│   │   ├── announcement.model.js # Announcement modeli ve tam CRUD
 │   │   ├── jobPosting.model.js   # İş İlanı modeli ve doğrulama kuralları (120 char kısıtı)
 │   │   ├── jobApplication.model.js # N:M Başvuru yaşam döngüsü modeli
 │   │   └── ...                   # Event, Profile, Mentorship modelleri
 │   │
 │   ├── controllers/              # CONTROLLER KATMANI (İstek/Yanıt Yöneticileri)
+│   │   ├── auth.controller.js    # Kimlik doğrulama, giriş, çıkış ve kayıt kontrolcüsü
 │   │   ├── userController.js     # Kullanıcı Web Görünüm Kontrolcüsü (EJS render)
 │   │   ├── apiUserController.js  # Kullanıcı REST API Kontrolcüsü (JSON yanıt)
 │   │   ├── jobController.js      # İş İlanı Web Kontrolcüsü
@@ -140,19 +256,24 @@ alumni/
 │   │
 │   └── routes/                   # ROTA KATMANI (URL Eşleştirmeleri)
 │       ├── index.js              # API rotaları toplayıcısı ve Swagger mount
-│       ├── direct.routes.js      # Statik sayfalar ve /404 Generic hata sayfası rotası
+│       ├── auth.routes.js        # /api/auth kimlik doğrulama, kayıt, giriş ve oturum rotaları
+│       ├── direct.routes.js      # /login, /logout, /register, statik sayfalar ve /404 rotaları
 │       ├── user.routes.js        # /users Web Görünüm rotaları
 │       ├── apiUser.routes.js     # /api/users REST API rotaları
 │       ├── job.routes.js         # /jobs Web rotaları
 │       ├── apiJob.routes.js      # /api/jobs REST API rotaları
 │       └── ...
 │
-├── views/                        # VIEW KATMANI (EJS Şablonları)
+├── views/                        # VIEW KATMANI (EJS Şablonları - Emerald Green iOS Glassmorphism)
+│   ├── auth/                     # Kimlik Doğrulama & Kayıt Arayüzleri
+│   │   ├── login.ejs             # Zümrüt yeşili Liquid Glass temalı Giriş Yap ekranı
+│   │   └── register.ejs          # KVKK uyumlu dinamik öğrenci/mezun kayıt ekranı
+│   ├── admin/                    # Yönetici Kontrol Paneli görünümü (index.ejs)
 │   ├── 404.ejs                   # Özel tasarlanmış Generic 404 Hata Sayfası
 │   ├── error.ejs                 # Genel sunucu hata sayfası (500 vb.)
 │   ├── partials/                 # Yeniden kullanılabilir parçalı şablonlar
-│   │   ├── header.ejs            # HTML başlık, navigasyon çubuğu ve modern CSS stilleri
-│   │   └── footer.ejs            # Sayfa altlığı ve telif/bağlantı alanı
+│   │   ├── header.ejs            # 3 kolonlu rol tabanlı cam navbar & Emerald CSS değişkenleri
+│   │   └── footer.ejs            # Derin orman koyu cam altlık ve hızlı bağlantılar
 │   ├── users/                    # Kullanıcı Yönetimi Görünümleri
 │   ├── jobs/                     # İş ve Staj İlanları Görünümleri
 │   ├── applications/             # Başvuru Yönetimi Görünümleri
@@ -160,11 +281,19 @@ alumni/
 │   └── events/                   # Etkinlik Yönetimi Görünümleri
 │
 ├── public/                       # Statik Web Varlıkları
-│   ├── index.html                # Hoş geldiniz ana sayfası ve bağlantı dizini
+│   ├── index.html                # Hoş geldiniz ana sayfası ve 3 kolonlu cam navbar
+│   ├── login.html                # Statik bağımsız Giriş Yap sayfası
+│   ├── register.html             # Statik bağımsız Kayıt Ol sayfası
+│   ├── admin.html                # Statik bağımsız Yönetici Paneli arayüzü
 │   └── about.html                # Proje ve teknoloji yığını hakkında sayfası
 │
-└── test/                         # Otomatik Test Paketi
-    └── index.test.js             # node:test ile yazılmış 59 adet uçtan uca test
+└── test/                         # Otomatik Test Paketi (Toplam 110 Test)
+    ├── index.test.js             # node:test ile yazılmış 59 adet uçtan uca test
+    ├── registration.test.js      # 9 adet kullanıcı kayıt ve KVKK testi
+    ├── auth.test.js              # 11 adet kimlik doğrulama, JWT/çerez ve oturum testi
+    ├── rbac.test.js              # 11 adet RBAC middleware ve rol yetkilendirme testi
+    ├── admin.test.js             # 16 adet admin API, metrikler, kural koruma ve web testleri
+    └── mail.test.js              # 4 adet MailService (IMailService adapter & fallback) testi
 ```
 
 ---
@@ -182,12 +311,15 @@ alumni/
 | **Routes** | `src/routes/apiUser.routes.js` | `/api/users` altındaki REST API isteklerini `ApiUserController` fonksiyonlarına yönlendirir. |
 | **Config** | `src/config/swagger.js` | Hem `/users` web rotalarını hem de `/api/users` API rotalarını kapsayan OpenAPI 3.0 dokümantasyon şemasını barındırır. |
 | **Entry Point** | `index.js` | EJS motorunu, middleware'leri (`express.json`, `urlencoded`, `methodOverride`, `static`), rotaları bağlar ve sunucuyu başlatır. |
+| **Middleware** | `src/middleware/auth.middleware.js` | JWT token oluşturma (`generateAuthToken`), doğrulama (`verifyAuthToken`), HTTP-Only çerez/Bearer belirteç çözücü (`authenticateToken`), rota koruma bekçisi (`requireAuth`) ve rol yetki denetimi (`requireRole`) işlevlerini sağlar. |
+| **Controller (Auth)** | `src/controllers/auth.controller.js` | Kayıt (`register`), giriş (`login`), oturum sonlandırma (`logout`) ve aktif kullanıcı profilini (`me`) yönetir. Şifre doğrulaması (bcrypt), kullanıcı numaralandırma koruması ve güvenli HTTP-Only çerez yönetimini yürütür. |
 | **Middleware** | `src/middleware/logger.middleware.js` | Her HTTP isteğini terminale `time method route restype duration` formatında (örn: `10:20:30 POST /user 201 18ms`) yazar ve hata durumlarında dosyaya yazma fonksiyonunu (`writeErrorLog`) sağlar. |
 | **Middleware** | `src/middleware/notFoundGuardian.middleware.js` | Tanımsız rotaları yakalayan 404 koruyucusudur. Geçersiz web isteklerini `302 Redirect` ile `/404` generic sayfasına yönlendirir, REST API isteklerine `reason` gerekçeli JSON döner ve `logs/error.logs` dosyasına kaydeder. |
 | **Middleware** | `src/middleware/serverErrorGuardian.middleware.js` | Merkezi 5xx Express hata yakalama ara yazılımıdır. Beklenmeyen istisnaları yakalar, sistem çökmesini engeller, açıklayıcı `reason` üretir ve stack trace ile birlikte `logs/error.logs` dosyasına kaydeder. |
 | **View (404)** | `views/404.ejs` | Özel tasarlanmış Generic 404 Hata Sayfası. İstemcinin yönlendirildiği geçersiz URL'yi, hata gerekçesini ve hızlı gezinti butonlarını sunar. |
 | **Logs** | `logs/error.logs` | Uygulamada meydana gelen 4xx ve 5xx hata olaylarının kronolojik olarak saklandığı günlük dosyasıdır. |
-| **Brand & Design** | `brand.md` & `design.md` | CONNEXT marka kimliğini, Substack/Handshake/School/Threads/SpatialChat/Wizz sentezi sarı-yeşil renk paletini (`#d3fb52`, `#facc15`, `#005b38`), Playfair/Jakarta/Plex Mono tipografi sistemini ve UI bileşen anatomisini belgeler. |
+| **External Service** | `src/services/mail.service.js` | `IMailService` sözleşmesini uygular; üretimde SMTP/Nodemailer (`SmtpMailAdapter`), geliştirmede non-blocking `ConsoleMailAdapter` fallback sağlar. |
+| **Brand & Design** | `brand.md` & `design.md` | CONNEXT marka kimliğini, İstanbul Üniversitesi Zümrüt Yeşili (`#006B54`, `#52A88A`, `#A3D9C5`, `#0C1F1A`) iOS Glassmorphism paletini, `Source Serif 4` / `Inter` / `JetBrains Mono` tipografi sistemini ve 3 kolonlu cam navbar mimarisini belgeler. |
 
 ---
 
@@ -215,7 +347,7 @@ alumni/
 
 ## 📦 Modeller ve Doğrulama Kuralları (Data Models)
 
-### 1. Kullanıcı Modeli (User) ve In-Memory CRUD
+### 1. Kullanıcı Modeli ve Kalıcı Depolama (Hybrid CRUD)
 
 `src/models/user.model.js` dosyası herhangi bir harici veritabanına bağlı olmaksızın çalışan saf JavaScript sınıfıdır. Başlangıçta sistemde 3 adet gerçekçi örnek kullanıcı (Rumeysa Aydın, Ahmet Yılmaz, Zeynep Kaya) ile tohumlanır (seed).
 
@@ -285,7 +417,7 @@ Programatik istemcilere saf JSON yanıtları üretir:
 
 ---
 
-## 🎨 View Katmanı (EJS Templates)
+## 🎨 View Katmanı (EJS Templates & Emerald Glassmorphism)
 
 Uygulamanın arayüz katmanı `views/` dizininde modern, responsive ve CSS bağımlılığı gerektirmeyen gömülü stillerle hazırlanmıştır:
 
@@ -306,9 +438,12 @@ Uygulamanın arayüz katmanı `views/` dizininde modern, responsive ve CSS bağ�
 
 ### 🌐 Web Görünüm Rotaları (MVC View Layer)
 
-#### Kullanıcı Yönetimi
+#### Kullanıcı ve Kayıt Yönetimi
 | HTTP Metodu | Rota | Açıklama | Katman / Sonuç |
 | :--- | :--- | :--- | :--- |
+| `GET` | `/register` | Dinamik cam kayıt arayüzü (Öğrenci/Mezun rol seçimi, KVKK onayı) | View (`views/auth/register.ejs` / `public/register.html`) |
+| `GET` | `/login` | Modern giriş ekranı (Beni Hatırla seçeneği, güvenli JWT çerez teslimi) | View (`views/auth/login.ejs` / `public/login.html`) |
+| `GET` | `/admin` | Yönetici Kontrol Paneli (Metrik kartları, kullanıcı yönetimi, rol düzenleme, silme) | View (`views/admin/index.ejs` / `public/admin.html`) — Sadece `ADMIN` |
 | `GET` | `/users` | Tüm kullanıcıların listesi, arama ve filtreleme | View (`users/index.ejs`) |
 | `GET` | `/users/new` | Yeni kullanıcı oluşturma formu | View (`users/new.ejs`) |
 | `POST` | `/users` | Yeni kullanıcı oluşturma form gönderimi (C) | Controller -> Redirect `/users` |
@@ -365,6 +500,23 @@ Uygulamanın arayüz katmanı `views/` dizininde modern, responsive ve CSS bağ�
 
 ### ⚡ REST API Rotaları (JSON API Layer)
 
+#### Kimlik ve Kullanıcı Kayıt API (Auth Layer)
+| HTTP Metodu | Rota | Açıklama | Yanıt Tipi |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | KVKK onaylı, doğrudan aktif hesap oluşturan kullanıcı kaydı | `201 Created` / `400 Bad Request` / `409 Conflict` |
+| `POST` | `/api/auth/login` | E-posta ve şifre ile güvenli kimlik doğrulama, HTTP-Only çerez ve Bearer JWT token teslimi | `200 OK` / `400 Bad Request` / `401 Unauthorized` |
+| `POST` | `/api/auth/logout` | Aktif oturumu sonlandırma, HTTP-Only `connext_token` çerezini temizleme | `200 OK` (JSON) |
+| `GET` | `/api/auth/me` | Giriş yapmış kullanıcının profil ve rol bilgilerini getirme (JWT / Çerez) | `200 OK` / `401 Unauthorized` |
+
+#### 🛡️ Yönetici Paneli API (Admin Layer — `authenticate` & `authorizeRoles('ADMIN')`)
+| HTTP Metodu | Rota | Açıklama | Yanıt Tipi |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/admin/stats` | Toplam kullanıcı sayısı, rol dağılımı (STUDENT/ALUMNI/ADMIN) ve bölüm istatistikleri | `200 OK` / `401 Unauthorized` / `403 Forbidden` |
+| `GET` | `/api/admin/users` | Arama (`search`) ve filtreleme (`role`, `department`, `graduationYear`) destekli kullanıcı listesi (şifreler hariç) | `200 OK` / `401 Unauthorized` / `403 Forbidden` |
+| `PATCH` | `/api/admin/users/:id` | Kullanıcı profili, departman ve rol güncelleme (Tek aktif admin koruması dahil) | `200 OK` / `400 Bad Request` / `401` / `403` / `404` / `409` |
+| `DELETE` | `/api/admin/users/:id` | Kullanıcı hesabı silme (Kendi hesabını silme & son yönetici silme engeli) | `200 OK` / `400 Bad Request` / `401` / `403` / `404` |
+
+#### Kullanıcı Yönetimi API
 | HTTP Metodu | Rota | Açıklama | Yanıt Tipi |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/users` | Tüm kullanıcıları JSON formatında listele | `200 OK` (JSON) |
@@ -415,6 +567,9 @@ Uygulamanın arayüz katmanı `views/` dizininde modern, responsive ve CSS bağ�
 | HTTP Metodu | Rota | Açıklama |
 | :--- | :--- | :--- |
 | `GET` | `/` | Hoş geldiniz ana sayfası (`public/index.html`) veya API JSON özeti |
+| `GET` | `/login` | Zümrüt yeşili Liquid Glass temalı kullanıcı giriş arayüzü (`views/auth/login.ejs` / `public/login.html`) |
+| `GET` | `/logout` | Oturum çerezini temizleyip giriş sayfasına yönlendirme (`302 Redirect` -> `/login`) |
+| `GET` | `/register` | Öğrenci & Mezun KVKK onaylı kayıt sayfası (`views/auth/register.ejs` / `public/register.html`) |
 | `GET` | `/about` | Proje ve teknoloji yığını sayfası (`public/about.html`) |
 | `GET` | `/hello` | "Hello World" selamlama yanıtı |
 | `GET` | `/hello/:name` | Dinamik isim selamlama yanıtı (`Hello <Name>!`) |
@@ -540,18 +695,17 @@ Projenin ilişkisel veritabanı şeması, E-R modeli, normalizasyon adımları v
 Projenin görsel marka kimliği, renk paleti, tipografi kuralları ve UI bileşen anatomisi iki kapsamlı rehberde detaylandırılmıştır:
 
 - 📘 **[CONNEXT Marka ve Görsel Kimlik Kılavuzu (brand.md)](./brand.md)** — Marka vizyonu, logo kuralları ve renk paletleri.
-- 📗 **[Çoklu İlham Kaynaklı Sarı-Yeşil Tasarım Sistemi (design.md)](./design.md)** — Substack editoryal yoğunluğu, Handshake Voltage Lime neonu, SpatialChat ferah düzeni, School daktilo etiketleri ve Wizz yüzen koyu navigasyon bileşen sistemi.
+- 📗 **[Emerald Green iOS Glassmorphism Tasarım Sistemi (design.md)](./design.md)** — İstanbul Üniversitesi Zümrüt Yeşili (`#006B54`) ve botanik nane/adaçayı tonlarında iOS buzlu cam yüzeyler, sıfır gölge (`box-shadow: none`) kuralı ve 3 kolonlu dinamik navbar mimarisi.
 
 ### Özet Kapsam:
-- **Tasarım Felsefesi:** Substack (editoryal yoğunluk & yalınlık), Handshake (voltage lime & dev tipografi), SpatialChat (ferah yerleşim & %6 hafif gölge), School (parantezli widget etiketleri & harf vurgulama oyunu), Threads (metin odaklı akış & yalın etkileşim) ve Wizz (yüzen koyu hap navigasyon).
-- **Renk Paleti & Degrade:** Neon Voltage Lime (`#d3fb52`), Sıcak Kanarya Sarısı (`#facc15`), Fosforlu Sarı (`#f9f5a2`), Üniversite Zümrüt Yeşili (`#005b38`), Derin Orman Koyu Zemin (`#052326`) ve Karbon Mürekkep (`#14151c`).
-- **Tipografi Sistemi:** Başlıklarda `Playfair Display` (Serif 700-900), gövde metinlerinde `Plus Jakarta Sans` (Sans-serif 400-700), widget etiketlerinde `IBM Plex Mono` (Monospace 400-500).
-- **UI Bileşenleri:** Yüzen koyu navigasyon çubuğu, yastık yumuşaklığında 24px arama çubuğu ve öneri çipleri, parantezli widget kartları `(Y)our [topic].`, 8px zümrüt madde işaretleri ve 2x3 istatistik matrisi.
-- **Tasarım Dalı:** Tasarımın canlı uygulandığı geçici dal: [`temp-homepage-design`](https://github.com/rumeysa478/alumni/tree/temp-homepage-design).
+- **Tasarım Felsefesi:** Editoryal akademik ciddiyet ile modern iOS Glassmorphism birleşimi: 16px–20px `backdrop-filter: blur()`, 1px yarı saydam beyaz kenarlıklar (`rgba(255, 255, 255, 0.65 - 0.85)`) ve keskin gölgesiz kartlar.
+- **Renk Paleti & Ambient Canvas:** Sabit botanik zümrüt zemin (`#A3D9C5` -> `#D9F2E8` -> `#FFFFFF` -> `#52A88A` -> `#006B54`), Ana Eylem (`#006B54`), Mürekkep Metin (`#0C1F1A`) ve Koyu Orman Footer (`rgba(12, 31, 26, 0.96)`).
+- **Tipografi Sistemi:** Başlıklarda `Source Serif 4`, gövde metinlerinde `Inter`, üst etiket ve rozetlerde `JetBrains Mono`.
+- **UI Bileşenleri:** `grid-template-columns: 1fr auto 1fr` yapılı 3 kolonlu dinamik rol uyumlu cam navbar, `16px` yuvarlatılmış form girdileri ve `100px` hap eylem butonları.
 
 ---
 
-## ⚙️ Çevresel Değişkenler (.env ve example.env)
+## ⚙️ Çevresel Değişkenler (.env, .env.example ve example.env)
 
 Uygulama hassas kimlik doğrulama bilgilerini, veritabanı parolalarını ve ortam ayarlarını **çevresel değişkenler (Environment Variables)** üzerinden dinamik olarak yönetir:
 
@@ -580,8 +734,15 @@ cp example.env .env
 | `DATABASE_URL` | `postgresql://...` | Tam veritabanı bağlantı URI dizesi |
 | `JWT_SECRET` | `super_secret_jwt_key...` | JWT token imzalama gizli anahtarı |
 | `JWT_EXPIRES_IN` | `7d` | Token geçerlilik süresi |
+| `USE_LOCAL_STORAGE` | `false` | `true` ise PostgreSQL yerine yerel `data/users.json` depolaması kullanılır |
 | `UPLOAD_DIR` | `./uploads` | Yüklenen dosyaların dizini |
 | `MAX_FILE_SIZE` | `5242880` | Maksimum dosya yükleme boyutu (5MB) |
+| `SMTP_HOST` | `-` | SMTP sunucu adresi (örn: `smtp.gmail.com`, `smtp.resend.com`, boşsa fallback aktif) |
+| `SMTP_PORT` | `587` | SMTP bağlantı portu (`587` STARTTLS, `465` SSL) |
+| `SMTP_SECURE` | `false` | SSL/TLS kullanımı (`465` için `true`) |
+| `SMTP_USER` | `-` | SMTP kullanıcı adı / API kimliği |
+| `SMTP_PASS` | `-` | SMTP şifresi veya uygulama parolası |
+| `MAIL_FROM` | `CONNEXT Alumni <noreply@alumni.edu>` | Gönderen (From) e-posta başlığı |
 
 ---
 
@@ -636,24 +797,48 @@ npm run dev
 ```
 
 Sunucu **5000** portunda dinlemeye başlayacaktır:
+- 🏠 **Ana Sayfa:** [http://localhost:5000/](http://localhost:5000/)
+- 🔑 **Kullanıcı Giriş Arayüzü:** [http://localhost:5000/login](http://localhost:5000/login)
+- 📝 **KVKK Korumalı Kayıt Arayüzü:** [http://localhost:5000/register](http://localhost:5000/register)
 - 👥 **Kullanıcı Web Arayüzü:** [http://localhost:5000/users](http://localhost:5000/users)
 - 📢 **Duyuru Yönetim Arayüzü:** [http://localhost:5000/announcements](http://localhost:5000/announcements)
 - ➕ **Yeni Duyuru Ekleme:** [http://localhost:5000/announcements/new](http://localhost:5000/announcements/new)
 - 📚 **Swagger UI Dokümantasyonu:** [http://localhost:5000/api/swagger](http://localhost:5000/api/swagger)
+- ⚡ **Kimlik & Giriş REST API:** [http://localhost:5000/api/auth/login](http://localhost:5000/api/auth/login)
+- ⚡ **Kimlik & Kayıt REST API:** [http://localhost:5000/api/auth/register](http://localhost:5000/api/auth/register)
 - ⚡ **Kullanıcı REST API:** [http://localhost:5000/api/users](http://localhost:5000/api/users)
 - ⚡ **Duyuru REST API:** [http://localhost:5000/api/announcements](http://localhost:5000/api/announcements)
+- 👑 **Yönetici Paneli (Admin UI):** [http://localhost:5000/admin](http://localhost:5000/admin)
+- ⚡ **Yönetici İstatistikleri API:** [http://localhost:5000/api/admin/stats](http://localhost:5000/api/admin/stats)
+- ⚡ **Yönetici Kullanıcı API:** [http://localhost:5000/api/admin/users](http://localhost:5000/api/admin/users)
 - 🏥 **Sağlık Kontrolü:** [http://localhost:5000/api/health](http://localhost:5000/api/health)
-- 🏠 **Ana Sayfa:** [http://localhost:5000/](http://localhost:5000/)
 
-### 6. Otomatik Testleri Koşun
-Projede yerleşik `node:test` koşucusu ile uçtan uca hazırlanmış **59 adet** otomatik test bulunmaktadır:
+### 6. Hesaba ADMIN Rolü Atama (CLI Betiği)
+Kendi hesabınıza veya herhangi bir kullanıcıya komut satırından güvenli biçimde `ADMIN` rolü atayabilirsiniz:
+
+```bash
+# E-posta adresini belirterek ADMIN rolü atama:
+npm run make-admin -- rumeysa.aydin@alumni.edu
+
+# Alternatif e-posta için:
+npm run make-admin -- admin@alumni.edu
+```
+Bu betik veritabanında (Prisma / PostgreSQL ve model fallback) hedef kullanıcıyı bulur, rolünü `ADMIN` yapar ve renkli onay çıktısı sunar.
+
+### 7. Otomatik Testleri Koşun
+Projede yerleşik `node:test` koşucusu ile uçtan uca hazırlanmış **110 adet** otomatik test bulunmaktadır:
 
 ```bash
 npm test
 ```
 
 Test paketi şunları kapsar:
-- **Kullanıcı & Duyuru CRUD:** Web EJS görünümleri ve REST API yanıtları (200, 201, 302, 404).
+- **Harici E-Posta Servisi & Adapter Pattern (`test/mail.test.js` - 4 Test):** SMTP kimlik bilgileri yokken `ConsoleMailAdapter` fallback loglaması, `SmtpMailAdapter` güvenli düşüş davranışı, `MailService` non-blocking hata yutma garantisi ve `DomainEventBus` (`UserRegistered`) entegrasyonu.
+- **Yönetici Paneli & Güvenlik Değişmezleri (`test/admin.test.js` - 16 Test):** Yetkisiz erişim reddi (401), öğrenci/mezun erişim engeli (403), yönetici için özet metrikler (200, toplam kullanıcı, rol ve bölüm dağılımı), kullanıcı arama ve filtreleme, hassas şifre gizleme, profil ve rol güncelleme, tek kalan aktif yöneticinin yetkisinin alınmasını önleme (Self-Demotion Safeguard - 400), yöneticinin kendi hesabını silmesini engelleme (Self-Deletion Safeguard - 400), normal hesap silme (200), `/admin` web rotası oturum ve rol yönlendirmeleri (302 -> `/login`, 302 -> `/?error=`, 200 HTML).
+- **TypeScript RBAC & Kimlik Doğrulama Katmanı (`test/rbac.test.js` - 11 Test):** Token eksikliği (401 `"Oturum açmanız gerekiyor"`), geçersiz veya süresi dolmuş token (401 `"Geçersiz veya süresi dolmuş oturum"`), aktif olmayan hesap denetimi (401), Bearer token ve HTTP-Only çerez doğrulaması, `req.user` tip güvenliği (`id: string`, `email: string`, `role: Role`), `authorizeRoles('ADMIN')` yönetici koruması (403 vs 200), `authorizeRoles('ALUMNI')` mezun koruması (403 vs 200), `authorizeRoles('ALUMNI', 'ADMIN')` çoklu rol izni ve `authorizeRoles('STUDENT', 'ALUMNI')` aday başvuru yetkisi testleri.
+- **Kimlik Doğrulama & Oturum Yönetimi (`test/auth.test.js` - 11 Test):** Eksik alan kontrolü (400), kullanıcı numaralandırma korumalı genel hata mesajı (401), başarılı giriş ile JWT ve HTTP-Only cookie `connext_token`, Beni Hatırla (30 gün) desteği, `GET /api/auth/me` doğrulaması (Cookie + Bearer token), `requireAuth` rota koruması (401 vs 200), `POST /api/auth/logout` çerez temizliği, `GET /login` HTML arayüz render ve `GET /logout` web redirect akışı.
+- **Kullanıcı Kayıt & KVKK Akışı (`test/registration.test.js` - 9 Test):** Zorunlu KVKK açık rıza onayı (reddedildiğinde 400), dinamik rol gereksinimleri (beklenen mezuniyet yılı ve mezun yılı sınırları), şifre eşleşme kontrolü, bcrypt şifre hashleme, çakışan e-posta koruması (409), doğrudan aktif `VERIFIED` hesap oluşturma, `UserRegisteredEvent` olay yayını ve zümrüt yeşili cam kayıt arayüzü render testi.
+- **Kullanıcı & Duyuru CRUD (`test/index.test.js` - 59 Test):** Web EJS görünümleri ve REST API yanıtları (200, 201, 302, 404).
 - **İlişkisel Bütünlük:** 1:1, 1:N ve N:M (Etkinlik ve Başvuru) ilişkileri.
 - **İş İlanı (JobPosting) Kuralları:** Başlık zorunluluğu, 120 karakter sınırı, firma zorunluluğu, isteğe bağlı şehir ve açıklama alanları.
 - **Logger Middleware:** Terminal log çıktısı formatı (`time method route restype duration`).
