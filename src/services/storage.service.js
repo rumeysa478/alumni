@@ -63,7 +63,7 @@ export class LocalStorageService {
       throw new Error('Geçersiz dosya tamponu (Buffer bekleniyor).');
     }
 
-    const folder = String(options.folder || 'resumes').replace(/^alumly\//, '').replace(/[^a-zA-Z0-9/_-]/g, '');
+    const folder = String(options.folder || 'resumes').replace(/^connext\//, '').replace(/[^a-zA-Z0-9/_-]/g, '');
     const originalName = options.originalName || 'document.pdf';
     const mimeType = options.mimeType || 'application/pdf';
     const { filename, safeBase } = sanitizeFileName(originalName);
@@ -92,7 +92,7 @@ export class LocalStorageService {
     };
   }
 
-  async uploadPdf(file, folder = 'alumly/resumes') {
+  async uploadPdf(file, folder = 'connext/resumes') {
     if (!file || !file.buffer) {
       throw new Error('Yüklenecek PDF dosyası bulunamadı.');
     }
@@ -104,7 +104,7 @@ export class LocalStorageService {
     });
   }
 
-  async uploadAvatar(file, folder = 'alumly/avatars') {
+  async uploadAvatar(file, folder = 'connext/avatars') {
     if (!file || !file.buffer) {
       throw new Error('Yüklenecek görsel dosyası bulunamadı.');
     }
@@ -146,7 +146,7 @@ export class CloudinaryStorageService extends LocalStorageService {
       return super.uploadBuffer(buffer, options);
     }
 
-    const folder = options.folder || 'alumly/resumes';
+    const folder = options.folder || 'connext/resumes';
     const resourceType = options.resourceType || 'auto';
     const originalName = options.originalName || 'document.pdf';
     const mimeType = options.mimeType || 'application/octet-stream';
@@ -226,11 +226,11 @@ export class StorageService {
     return this.adapter.uploadBuffer(buffer, options);
   }
 
-  uploadPdf(file, folder = 'alumly/resumes') {
+  uploadPdf(file, folder = 'connext/resumes') {
     return this.adapter.uploadPdf(file, folder);
   }
 
-  uploadAvatar(file, folder = 'alumly/avatars') {
+  uploadAvatar(file, folder = 'connext/avatars') {
     return this.adapter.uploadAvatar(file, folder);
   }
 }
@@ -243,7 +243,7 @@ export const storageService = new StorageService();
  */
 export async function resolveApplicationCvUrl(req, user = null) {
   if (req?.file && req.file.buffer) {
-    const uploadResult = await storageService.uploadPdf(req.file, 'alumly/resumes');
+    const uploadResult = await storageService.uploadPdf(req.file, 'connext/resumes');
     return uploadResult.url;
   }
 

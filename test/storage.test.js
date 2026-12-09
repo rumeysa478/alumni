@@ -185,7 +185,7 @@ test('POST /api/jobs/:id/apply uploads PDF CV and reuses saved profile CV when r
   try {
     const job = await jobPostingModel.create({
       title: 'Cloud Storage Engineer',
-      company: 'Alumly Tech',
+      company: 'CONNEXT Tech',
       type: 'FULL_TIME',
       work_model: 'REMOTE'
     });
@@ -218,7 +218,7 @@ test('POST /api/jobs/:id/apply uploads PDF CV and reuses saved profile CV when r
     // 2. Saved profile CV reuse on a second job
     const job2 = await jobPostingModel.create({
       title: 'Backend Developer',
-      company: 'Alumly Tech',
+      company: 'CONNEXT Tech',
       type: 'FULL_TIME',
       work_model: 'HYBRID'
     });

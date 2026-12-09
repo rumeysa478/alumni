@@ -115,14 +115,14 @@ function buildEmeraldEmailHtml({ eyebrow, title, bodyHtml, ctaLabel, ctaUrl, foo
     <div style="max-width:560px; margin:0 auto; background:#FFFFFF; border:1px solid #C6E6D8; border-radius:18px; overflow:hidden;">
       <div style="background:#006B54; color:#FFFFFF; padding:20px 24px;">
         <div style="font-size:11px; letter-spacing:1.2px; text-transform:uppercase; opacity:0.88; font-family:monospace;">${eyebrow}</div>
-        <div style="font-size:20px; font-weight:700; margin-top:4px;">Alumly · İstanbul University Alumni Network</div>
+        <div style="font-size:20px; font-weight:700; margin-top:4px;">CONNEXT · İstanbul University Alumni Network</div>
       </div>
       <div style="padding:26px 24px;">
         <h2 style="margin:0 0 12px 0; font-size:19px; color:#0C1F1A;">${title}</h2>
         <div style="font-size:14px; line-height:1.65; color:#2B423C;">${bodyHtml}</div>
         ${ctaBlock}
         <hr style="border:none; border-top:1px solid #E2F1EA; margin:22px 0 14px;" />
-        <p style="margin:0; font-size:12px; color:#4A615B;">${footerNote || 'Bu e-posta Alumly — İstanbul University Alumni Network tarafından otomatik gönderilmiştir.'}</p>
+        <p style="margin:0; font-size:12px; color:#4A615B;">${footerNote || 'Bu e-posta CONNEXT — İstanbul University Alumni Network tarafından otomatik gönderilmiştir.'}</p>
       </div>
     </div>
   </div>`.trim();
@@ -186,12 +186,12 @@ export class ConsoleMailAdapter {
     return this.sendMail({
       to,
       category: 'Welcome',
-      subject: 'Alumly — İstanbul University Alumni Network’e Hoş Geldiniz',
-      text: `Merhaba ${fullName},\n\nAlumly — İstanbul University Alumni Network platformuna ${roleLabel}${deptText} olarak kaydınız başarıyla tamamlandı.\n\nGiriş yapmak için: ${loginUrl}`,
+      subject: 'CONNEXT — İstanbul University Alumni Network’e Hoş Geldiniz',
+      text: `Merhaba ${fullName},\n\nCONNEXT — İstanbul University Alumni Network platformuna ${roleLabel}${deptText} olarak kaydınız başarıyla tamamlandı.\n\nGiriş yapmak için: ${loginUrl}`,
       html: buildEmeraldEmailHtml({
         eyebrow: 'HESAP AKTİVASYONU',
         title: `Hoş Geldiniz, ${fullName}`,
-        bodyHtml: `<p><strong>Alumly — İstanbul University Alumni Network</strong> platformuna <strong>${roleLabel}</strong>${deptText} rolü ile kaydınız başarıyla tamamlandı ve hesabınız aktif edildi.</p><p>Mezun rehberini inceleyebilir, kariyer ve staj ilanlarına erişebilir, duyuruları takip edebilirsiniz.</p>`,
+        bodyHtml: `<p><strong>CONNEXT — İstanbul University Alumni Network</strong> platformuna <strong>${roleLabel}</strong>${deptText} rolü ile kaydınız başarıyla tamamlandı ve hesabınız aktif edildi.</p><p>Mezun rehberini inceleyebilir, kariyer ve staj ilanlarına erişebilir, duyuruları takip edebilirsiniz.</p>`,
         ctaLabel: 'Hesabınıza Giriş Yapın ↗',
         ctaUrl: loginUrl
       })
@@ -209,12 +209,12 @@ export class ConsoleMailAdapter {
     return this.sendMail({
       to,
       category: 'PasswordReset',
-      subject: 'Alumly Şifre Sıfırlama Talebi',
-      text: `Merhaba ${fullName},\n\nAlumly hesabınız için şifre sıfırlama talebinde bulundunuz. Yeni şifrenizi belirlemek için aşağıdaki bağlantıya tıklayın (bu bağlantı 1 saat boyunca geçerlidir):\n\n${resetUrl}\n\nBu talebi siz oluşturmadıysanız bu e-postayı güvenle görmezden gelebilirsiniz.`,
+      subject: 'CONNEXT Şifre Sıfırlama Talebi',
+      text: `Merhaba ${fullName},\n\nCONNEXT hesabınız için şifre sıfırlama talebinde bulundunuz. Yeni şifrenizi belirlemek için aşağıdaki bağlantıya tıklayın (bu bağlantı 1 saat boyunca geçerlidir):\n\n${resetUrl}\n\nBu talebi siz oluşturmadıysanız bu e-postayı güvenle görmezden gelebilirsiniz.`,
       html: buildEmeraldEmailHtml({
         eyebrow: 'GÜVENLİK · ŞİFRE SIFIRLAMA',
         title: 'Şifrenizi Sıfırlayın',
-        bodyHtml: `<p>Merhaba <strong>${fullName}</strong>,</p><p><strong>Alumly — İstanbul University Alumni Network</strong> hesabınız için bir şifre sıfırlama talebi aldık. Yeni şifrenizi belirlemek için aşağıdaki butona tıklayın:</p><p style="font-size:13px; color:#4A615B;">Bu bağlantı güvenlik nedeniyle yalnızca <strong>1 saat</strong> boyunca geçerlidir.</p><p style="font-size:12px; color:#4A615B; word-break:break-all;">Buton çalışmazsa bağlantıyı kopyalayın:<br/><a href="${resetUrl}" style="color:#006B54;">${resetUrl}</a></p>`,
+        bodyHtml: `<p>Merhaba <strong>${fullName}</strong>,</p><p><strong>CONNEXT — İstanbul University Alumni Network</strong> hesabınız için bir şifre sıfırlama talebi aldık. Yeni şifrenizi belirlemek için aşağıdaki butona tıklayın:</p><p style="font-size:13px; color:#4A615B;">Bu bağlantı güvenlik nedeniyle yalnızca <strong>1 saat</strong> boyunca geçerlidir.</p><p style="font-size:12px; color:#4A615B; word-break:break-all;">Buton çalışmazsa bağlantıyı kopyalayın:<br/><a href="${resetUrl}" style="color:#006B54;">${resetUrl}</a></p>`,
         ctaLabel: 'Yeni Şifre Belirle →',
         ctaUrl: resetUrl,
         footerNote: 'Bu talebi siz oluşturmadıysanız şifreniz değiştirilmeyecektir; bu e-postayı görmezden gelebilirsiniz.'
@@ -498,7 +498,7 @@ export class MailService {
         messageId: buildMessageId('error.alumni.local'),
         fallback: true,
         to: recipient,
-        subject: 'Alumly — İstanbul University Alumni Network’e Hoş Geldiniz',
+        subject: 'CONNEXT — İstanbul University Alumni Network’e Hoş Geldiniz',
         timestamp: new Date().toISOString(),
         error: error.message
       };
@@ -516,7 +516,7 @@ export class MailService {
         messageId: buildMessageId('error.alumni.local'),
         fallback: true,
         to: recipient,
-        subject: 'Alumly Şifre Sıfırlama Talebi',
+        subject: 'CONNEXT Şifre Sıfırlama Talebi',
         timestamp: new Date().toISOString(),
         error: error.message
       };

@@ -1,4 +1,4 @@
-# Alumni Tracking System (Alumly / CONNEXT) — Design System & Style Reference
+# Alumni Tracking System (CONNEXT) — Design System & Style Reference
 > Editorial Academic Authority meets Modern iOS Glassmorphism
 
 **Theme:** Light / Ambient Translucent  

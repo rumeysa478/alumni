@@ -432,7 +432,7 @@ export const ApiUserController = {
       }
 
       const [uploadResult, parsedSuggestions] = await Promise.all([
-        storageService.uploadPdf(req.file, 'alumly/resumes'),
+        storageService.uploadPdf(req.file, 'connext/resumes'),
         cvParserService.parseResumeBuffer(req.file.buffer).catch(() => null)
       ]);
 
@@ -502,7 +502,7 @@ export const ApiUserController = {
         });
       }
 
-      const uploadResult = await storageService.uploadAvatar(req.file, 'alumly/avatars');
+      const uploadResult = await storageService.uploadAvatar(req.file, 'connext/avatars');
       await userModel.patch(userId, {
         avatar_url: uploadResult.url,
         avatarUrl: uploadResult.url

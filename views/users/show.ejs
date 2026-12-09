@@ -259,7 +259,7 @@
 
       <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
         <div style="border: 1px solid rgba(0, 107, 84, 0.28); background: rgba(217, 242, 232, 0.6); padding: 0.45rem 0.95rem; border-radius: 100px; font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: 0.08em; color: #006B54; display: flex; align-items: center; gap: 0.4rem;">
-          🏛️ ALUMLY İÜ
+          🏛️ CONNEXT İÜ
         </div>
       </div>
     </div>
@@ -388,7 +388,7 @@
           Hakkında &amp; Kariyer Özeti
         </h3>
         <p style="color: var(--color-slate-body); line-height: 1.72; font-size: 0.98rem; max-width: 780px;">
-          <%= bioText || 'İstanbul Üniversitesi bünyesinde yetişmiş, mezunlar ağı Alumly üzerinde aktif bir topluluk üyesidir. Kariyer fırsatları, teknik işbirlikleri ve öğrenci mentorluğu konularında destek vermektedir.' %>
+          <%= bioText || 'İstanbul Üniversitesi bünyesinde yetişmiş, mezunlar ağı CONNEXT üzerinde aktif bir topluluk üyesidir. Kariyer fırsatları, teknik işbirlikleri ve öğrenci mentorluğu konularında destek vermektedir.' %>
         </p>
 
         <div style="margin-top: 1.75rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem;">
@@ -805,7 +805,7 @@
         e.preventDefault();
         const text = dmInput.value.trim();
         if (!text) return;
-        const subject = encodeURIComponent('Alumly İÜ Mesaj: <%= displayName %>');
+        const subject = encodeURIComponent('CONNEXT İÜ Mesaj: <%= displayName %>');
         const body = encodeURIComponent(text);
         showToast('✉️ Mesaj taslağınız e-posta istemciniz için hazırlandı.');
         dmDrawer.style.display = 'none';

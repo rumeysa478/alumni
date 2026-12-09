@@ -166,8 +166,8 @@ flowchart LR
 
 | Yükleme Türü | Uç Noktalar | İzin Verilen MIME / Uzantılar | Maksimum Boyut | Hedef Klasör |
 | :--- | :--- | :--- | :--- | :--- |
-| **CV / Özgeçmiş (PDF)** | `POST /api/users/me/cv`, `POST /api/jobs/:id/apply`, `POST /jobs/:id/apply`, `POST /applications` | `application/pdf` (`.pdf`) | **5 MB** | `alumly/resumes` |
-| **Profil Fotoğrafı (Avatar)** | `POST /api/users/me/avatar` | `image/jpeg`, `image/png`, `image/webp` | **2 MB** | `alumly/avatars` |
+| **CV / Özgeçmiş (PDF)** | `POST /api/users/me/cv`, `POST /api/jobs/:id/apply`, `POST /jobs/:id/apply`, `POST /applications` | `application/pdf` (`.pdf`) | **5 MB** | `connext/resumes` |
+| **Profil Fotoğrafı (Avatar)** | `POST /api/users/me/avatar` | `image/jpeg`, `image/png`, `image/webp` | **2 MB** | `connext/avatars` |
 
 #### Adapter Mimarisi ve Güvenli Yerel Fallback
 - **`CloudinaryStorageService`:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` ve `CLOUDINARY_API_SECRET` değerleri tanımlandığında `cloudinary.uploader.upload_stream` (`resource_type: 'auto'`) kullanarak dosyayı doğrudan bellek tamponundan (`req.file.buffer`) Cloudinary'ye yükler ve temiz HTTPS `secure_url` döndürür.

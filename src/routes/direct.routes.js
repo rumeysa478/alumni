@@ -102,7 +102,7 @@ directRouter.get('/logout', (req, res) => {
 directRouter.get('/forgot-password', (req, res) => {
   if (req.accepts('html')) {
     return res.render('auth/forgot-password', {
-      title: 'Şifremi Unuttum | Alumly',
+      title: 'Şifremi Unuttum | CONNEXT',
       successMessage: req.query.success || null,
       errorMessage: req.query.error || null
     });
@@ -119,7 +119,7 @@ directRouter.get('/forgot-password', (req, res) => {
 directRouter.get('/reset-password', (req, res) => {
   if (req.accepts('html')) {
     return res.render('auth/reset-password', {
-      title: 'Şifre Sıfırla | Alumly',
+      title: 'Şifre Sıfırla | CONNEXT',
       token: req.query.token || '',
       successMessage: req.query.success || null,
       errorMessage: req.query.error || null
@@ -144,7 +144,7 @@ directRouter.get('/profile', authenticate, async (req, res) => {
 
     const profile = await alumniProfileModel.getByUserId(userId).catch(() => null);
     return res.render('profile/index', {
-      title: 'Profilim & CV Yönetimi | Alumly',
+      title: 'Profilim & CV Yönetimi | CONNEXT',
       user,
       profile,
       currentUser: req.user,
