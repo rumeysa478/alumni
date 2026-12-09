@@ -4,10 +4,12 @@
  * @author Rumeysa Aydın
  */
 
-import { PrismaClient } from '@prisma/client';
+import pkg from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { pool } from './connection.js';
 import { config } from '../config/environment.js';
+
+const { PrismaClient } = pkg;
 
 let prismaInstance = null;
 

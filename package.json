@@ -5,6 +5,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "postinstall": "prisma generate",
     "build": "prisma generate",
     "start": "node index.js",
     "dev": "nodemon index.js",
@@ -45,6 +46,7 @@
     "nodemailer": "^10.6.2",
     "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
+    "prisma": "^7.10.1",
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
@@ -55,7 +57,6 @@
     "@types/node": "^26.6.9",
     "newman": "^6.2.2",
     "nodemon": "^3.1.9",
-    "prisma": "^7.10.1",
     "typescript": "^7.0.2"
   }
 }
