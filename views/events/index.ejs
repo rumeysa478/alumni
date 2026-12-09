@@ -15,7 +15,7 @@
       </p>
     </div>
     <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
-      <a href="/events/new" class="pill-btn pill-lime">
+      <a href="/events/new" class="pill-btn btn-primary">
         <span>➕</span> Yeni Etkinlik Oluştur
       </a>
       <a href="/api/events" target="_blank" class="pill-btn" style="font-family: var(--font-mono); font-size: 0.82rem;">
@@ -48,7 +48,7 @@
       </div>
 
       <div style="display: flex; gap: 0.5rem;">
-        <button type="submit" class="pill-btn pill-yellow">Ara</button>
+        <button type="submit" class="pill-btn pill-ghost">Ara</button>
         <% if (filters && filters.search) { %>
           <a href="/events" class="pill-btn" style="background: var(--color-mist-surface);">Temizle</a>
         <% } %>
@@ -70,7 +70,7 @@
         <!-- Post Header -->
         <div style="padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--color-ash-hairline); background: #ffffff;">
           <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-voltage-lime); color: var(--color-forest-abyss); border: 1.5px solid var(--color-forest-abyss); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 800;">
+            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); border: 1.5px solid var(--color-forest-abyss); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; font-weight: 800;">
               🎓
             </div>
             <div>
@@ -84,19 +84,19 @@
           </div>
 
           <div style="display: flex; gap: 0.5rem; align-items: center;">
-            <a href="/events/<%= evt.id %>/edit" class="pill-btn pill-yellow" style="font-size: 0.78rem; padding: 0.25rem 0.75rem;">
+            <a href="/events/<%= evt.id %>/edit" class="pill-btn pill-ghost" style="font-size: 0.78rem; padding: 0.25rem 0.75rem;">
               Düzenle
             </a>
           </div>
         </div>
 
         <!-- Poster Banner: Cyber Emerald Aurora with Voltage Lime Lettering -->
-        <div style="background: radial-gradient(at 75% 35%, #7af3ff 0%, #d3fb52 40%, #005b38 85%, #052326 100%); padding: 3rem 2rem; text-align: center; border-bottom: 1.5px solid var(--color-forest-abyss); color: #ffffff;">
+        <div style="background: radial-gradient(at 75% 35%, #7af3ff 0%, #006B54 40%, #005b38 85%, #052326 100%); padding: 3rem 2rem; text-align: center; border-bottom: 1.5px solid var(--color-forest-abyss); color: #ffffff;">
           <h2 style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; line-height: 1.1; letter-spacing: -0.01em; color: #ffffff; text-transform: uppercase; margin: 0 0 1.25rem 0; text-shadow: 0 2px 8px rgba(0,0,0,0.4);">
             <%= evt.title %>
           </h2>
 
-          <div style="display: flex; justify-content: center; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--color-voltage-lime); text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
+          <div style="display: flex; justify-content: center; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--ambient-emerald-deep); text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
             <div>📅 <%= formattedDate %></div>
             <div>🕒 <%= formattedTime %></div>
             <div>📍 <%= (evt.location || 'İSTANBUL ÜNİVERSİTESİ BEYAZIT KAMPÜSÜ').toUpperCase() %></div>
@@ -119,7 +119,7 @@
           </div>
 
           <div style="display: flex; gap: 0.5rem;">
-            <a href="/events/<%= evt.id %>" class="pill-btn pill-lime" style="padding: 0.45rem 1.25rem; font-size: 0.88rem;">
+            <a href="/events/<%= evt.id %>" class="pill-btn btn-primary" style="padding: 0.45rem 1.25rem; font-size: 0.88rem;">
               Etkinlik Detayı &amp; Katıl &rarr;
             </a>
           </div>
@@ -137,7 +137,7 @@
     <p style="color: var(--color-stone-neutral); font-size: 0.95rem; margin-bottom: 1.25rem;">
       Yeni bir mezun buluşması veya panel oluşturmak için aşağıdaki butona tıklayın.
     </p>
-    <a href="/events/new" class="pill-btn pill-lime">+ Yeni Etkinlik Oluştur</a>
+    <a href="/events/new" class="pill-btn btn-primary">+ Yeni Etkinlik Oluştur</a>
   </div>
 <% } %>
 

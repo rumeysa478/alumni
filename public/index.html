@@ -8,7 +8,7 @@
   <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Spectral, IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;0,8..60,900;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -16,53 +16,65 @@
        Synthesis: Voltage Lime + Canary Yellow + Heritage Emerald + Frosted Glass
        ========================================================================== */
     :root {
-      /* Chromatic Accents */
-      --color-voltage-lime: #d3fb52;
-      --color-voltage-lime-hover: #c4ee3a;
-      --color-canary-yellow: #facc15;
-      --color-highlight-yellow: #f9f5a2;
-      --color-highlight-lime: #d9f99d;
-      --color-univ-emerald: #005b38;
-      --color-univ-emerald-light: #059669;
-      --color-forest-abyss: #052326;
-      --color-forest-surface: #0a3337;
+      /* Pure Istanbul University Emerald Green iOS Glassmorphism Design Tokens */
+      --ambient-emerald-deep: #006B54;
+      --ambient-emerald-mid: #52A88A;
+      --ambient-emerald-soft: #A3D9C5;
+      --ambient-emerald-light: #D9F2E8;
 
-      /* Monochromes & Inks */
-      --color-carbon-ink: #14151c;
-      --color-warm-ink: #363737;
-      --color-stone-neutral: #71717a;
-      --color-ash-hairline: rgba(229, 231, 235, 0.7);
-      --color-mist-surface: rgba(243, 244, 246, 0.7);
-      --color-paper-canvas: #ffffff;
-      --color-canvas-bg: #f8faf8;
+      --color-ink-black: #0C1F1A;
+      --color-primary-cta: #006B54;
+      --color-primary-cta-hover: #00513F;
+      --color-slate-body: #4A615B;
+      --color-slate-dark: #2B423C;
+      --color-accent-emerald: #008568;
+      --footer-bg: rgba(12, 31, 26, 0.96);
+      --color-paper-canvas: #FFFFFF;
 
-      /* Liquid Glass Tokens */
-      --glass-bg-subtle: rgba(255, 255, 255, 0.55);
-      --glass-bg-card: rgba(255, 255, 255, 0.74);
-      --glass-bg-card-hover: rgba(255, 255, 255, 0.88);
-      --glass-bg-nav: rgba(5, 35, 38, 0.75);
-      --glass-border-light: rgba(255, 255, 255, 0.8);
-      --glass-border-dark: rgba(255, 255, 255, 0.22);
-      --glass-specular-edge: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95);
-      --glass-specular-bottom: inset 0 -1px 1px 0 rgba(0, 0, 0, 0.04);
-      --glass-blur-sm: blur(14px) saturate(180%);
-      --glass-blur-md: blur(24px) saturate(190%);
-      --glass-blur-lg: blur(36px) saturate(200%);
-      --glass-shadow: 0 14px 40px -8px rgba(5, 35, 38, 0.08), 0 4px 16px rgba(0, 0, 0, 0.03);
-      --glass-shadow-hover: 0 22px 50px -10px rgba(0, 91, 56, 0.16), 0 8px 24px rgba(0, 0, 0, 0.06);
+      /* Backward Compatibility Aliases */
+      
+      
+      
+      
+      
+      --color-univ-emerald: #006B54;
+      --color-univ-emerald-light: #52A88A;
+      --color-forest-abyss: #0C1F1A;
+      --color-forest-surface: #142822;
+      --color-carbon-ink: #0C1F1A;
+      --color-warm-ink: #4A615B;
+      --color-stone-neutral: #4A615B;
+      --color-ash-hairline: rgba(255, 255, 255, 0.65);
+      --color-mist-surface: rgba(217, 242, 232, 0.4);
+
+      /* Glass Tokens */
+      --glass-bg-subtle: rgba(255, 255, 255, 0.60);
+      --glass-bg-card: rgba(255, 255, 255, 0.78);
+      --glass-bg-card-hover: rgba(255, 255, 255, 0.90);
+      --glass-bg-nav: rgba(255, 255, 255, 0.75);
+      --glass-bg-pill: rgba(255, 255, 255, 0.60);
+      --glass-border-light: rgba(255, 255, 255, 0.75);
+      --glass-border-subtle: rgba(255, 255, 255, 0.50);
+      --glass-border-dark: rgba(255, 255, 255, 0.65);
+      --glass-blur-sm: blur(14px);
+      --glass-blur-md: blur(16px);
+      --glass-blur-lg: blur(20px);
+      --glass-shadow: none !important;
+      --glass-shadow-hover: none !important;
 
       /* Typography Families */
-      --font-display-serif: 'Playfair Display', Charter, Georgia, serif;
-      --font-primary-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-editorial-serif: 'Spectral', Charter, Georgia, serif;
-      --font-mono: 'IBM Plex Mono', 'JetBrains Mono', Menlo, monospace;
+      --font-display-serif: 'Source Serif 4', Charter, Georgia, serif;
+      --font-primary-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-editorial-serif: 'Source Serif 4', Charter, Georgia, serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
 
       /* Shapes & Radii */
-      --radius-pill: 9999px;
-      --radius-hero-input: 26px;
-      --radius-card-lg: 24px;
-      --radius-card-md: 18px;
-      --radius-btn: 10px;
+      --radius-pill: 100px;
+      --radius-hero-input: 100px;
+      --radius-card-lg: 20px;
+      --radius-card-md: 16px;
+      --radius-btn: 100px;
+      --radius-form: 16px;
     }
 
     * {
@@ -73,257 +85,293 @@
 
     body {
       font-family: var(--font-primary-sans);
-      background-color: var(--color-canvas-bg);
-      color: var(--color-carbon-ink);
+      background: linear-gradient(135deg, #A3D9C5 0%, #D9F2E8 28%, #FFFFFF 52%, #52A88A 78%, #006B54 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: var(--color-ink-black);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      line-height: 1.54;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       position: relative;
     }
 
     /* ==========================================================================
-       AMBIENT LIQUID MESH BACKGROUND (Animated glowing fluid orbs)
+       1. DYNAMIC ROLE-BASED 3-COLUMN GLASS NAVBAR (design.md Section 6.1)
+       Layout: grid-template-columns: 1fr auto 1fr
        ========================================================================== */
-    .liquid-background-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .liquid-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.65;
-      mix-blend-mode: multiply;
-      animation: floatOrb 22s infinite alternate ease-in-out;
-    }
-
-    .liquid-orb-1 {
-      width: 580px;
-      height: 580px;
-      background: radial-gradient(circle, rgba(211, 251, 82, 0.85) 0%, rgba(211, 251, 82, 0.1) 70%);
-      top: -120px;
-      left: -100px;
-      animation-duration: 24s;
-    }
-
-    .liquid-orb-2 {
-      width: 620px;
-      height: 620px;
-      background: radial-gradient(circle, rgba(122, 243, 255, 0.75) 0%, rgba(122, 243, 255, 0.1) 70%);
-      top: 15%;
-      right: -150px;
-      animation-duration: 28s;
-      animation-delay: -6s;
-    }
-
-    .liquid-orb-3 {
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.65) 0%, rgba(250, 204, 21, 0.08) 70%);
-      top: 55%;
-      left: 10%;
-      animation-duration: 20s;
-      animation-delay: -10s;
-    }
-
-    .liquid-orb-4 {
-      width: 650px;
-      height: 650px;
-      background: radial-gradient(circle, rgba(0, 91, 56, 0.45) 0%, rgba(0, 91, 56, 0.05) 75%);
-      bottom: -150px;
-      right: 5%;
-      animation-duration: 30s;
-      animation-delay: -4s;
-    }
-
-    @keyframes floatOrb {
-      0% {
-        transform: translate(0, 0) scale(1) rotate(0deg);
-      }
-      50% {
-        transform: translate(60px, 40px) scale(1.12) rotate(15deg);
-      }
-      100% {
-        transform: translate(-40px, 70px) scale(0.95) rotate(-10deg);
-      }
-    }
-
-    /* ==========================================================================
-       1. LIQUID GLASS FLOATING PILL NAVBAR
-       ========================================================================== */
-    .nav-wrapper {
+    .navbar-outer-wrapper {
       position: sticky;
       top: 16px;
       z-index: 1000;
       width: 100%;
-      padding: 0 1.5rem;
-      pointer-events: none;
+      padding: 0 1.25rem;
+      margin-bottom: 1.5rem;
     }
 
-    .floating-nav-pill {
-      pointer-events: auto;
-      max-width: 1220px;
+    .connext-navbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 1280px;
       margin: 0 auto;
+      padding: 0.6rem 1.4rem;
       background: var(--glass-bg-nav);
       backdrop-filter: var(--glass-blur-md);
       -webkit-backdrop-filter: var(--glass-blur-md);
-      border: 1.5px solid var(--glass-border-dark);
+      border: 1px solid var(--glass-border-light);
       border-radius: var(--radius-pill);
-      padding: 0.65rem 1.4rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-      box-shadow: 0 20px 45px -10px rgba(5, 35, 38, 0.35), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .floating-nav-pill:hover {
-      box-shadow: 0 24px 55px -10px rgba(5, 35, 38, 0.45), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.6);
-      border-color: rgba(211, 251, 82, 0.4);
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none;
-      color: #ffffff;
-    }
-
-    .iu-seal-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #10b981 100%);
-      border: 2px solid #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      color: var(--color-forest-abyss);
-      font-weight: 900;
-      box-shadow: 0 4px 14px rgba(211, 251, 82, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.8);
-      transition: transform 0.25s ease;
-    }
-
-    .nav-brand:hover .iu-seal-circle {
-      transform: scale(1.08) rotate(5deg);
-    }
-
-    .brand-title-text {
-      font-family: var(--font-display-serif);
-      font-size: 1.65rem;
-      font-weight: 900;
-      letter-spacing: 0.22em;
-      color: #ffffff;
-      text-transform: uppercase;
-      line-height: 1;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #f1f5f9;
-      text-decoration: none;
-      padding: 0.45rem 0.95rem;
-      border-radius: var(--radius-pill);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--color-voltage-lime);
-      transform: translateY(-1px);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .btn-ghost-white {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.48rem 1.15rem;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
+      box-shadow: none !important;
       transition: all 0.25s ease;
     }
 
-    .btn-ghost-white:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: #ffffff;
-      transform: translateY(-1px);
+    .connext-navbar:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(0, 107, 84, 0.25);
     }
 
-    .btn-voltage-lime {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--color-forest-abyss);
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #bcf336 100%);
+    /* Left Column: Brand (1fr) */
+    .nav-col-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       text-decoration: none;
-      padding: 0.52rem 1.35rem;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 24px -2px rgba(211, 251, 82, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.9);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      color: var(--color-ink-black);
+    }
+
+    .nav-logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-brand-group:hover .nav-logo-box {
+      transform: scale(1.06);
+    }
+
+    .nav-brand-title {
+      font-family: var(--font-display-serif);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--color-ink-black);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--color-slate-body);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* Center Column: Floating Frosted Pill Menu (auto) */
+    .nav-col-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pill-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      padding: 4px 6px;
+      margin: 0;
+      list-style: none;
+      box-shadow: none !important;
+    }
+
+    .nav-pill-menu li {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-pill-link {
+      font-family: var(--font-primary-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--color-slate-body);
+      text-decoration: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 100px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .nav-pill-link:hover {
+      color: var(--ambient-emerald-deep);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-pill-link.active {
+      color: var(--ambient-emerald-deep);
+      background: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-pill-admin {
+      background: var(--ambient-emerald-deep) !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-pill-admin:hover {
+      background: var(--color-primary-cta-hover) !important;
+    }
+
+    /* Right Column: Contextual Auth Actions (1fr) */
+    .nav-col-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.32rem 0.85rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: none !important;
+    }
+
+    .nav-user-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--color-ink-black);
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-profile-link {
+      font-family: var(--font-primary-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ambient-emerald-deep);
+      background: rgba(217, 242, 232, 0.75);
+      border: 1px solid rgba(0, 107, 84, 0.2);
+      border-radius: 100px;
+      padding: 0.18rem 0.65rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-profile-link:hover {
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+    }
+
+    .pill-btn, .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1.15rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      color: var(--color-ink-black);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover, .btn-pill:hover {
+      background: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
+      color: var(--ambient-emerald-deep);
+    }
+
+    .pill-ghost {
+      background: rgba(255, 255, 255, 0.55) !important;
+      border: 1px solid rgba(0, 107, 84, 0.22) !important;
+      color: var(--color-ink-black) !important;
+    }
+
+    .pill-ghost:hover {
+      background: #FFFFFF !important;
+      border-color: var(--ambient-emerald-deep) !important;
+      color: var(--ambient-emerald-deep) !important;
+    }
+
+    .btn-primary, .btn-emerald {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #FFFFFF !important;
+      background: var(--ambient-emerald-deep) !important;
+      text-decoration: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px !important;
+      border: 1px solid rgba(255, 255, 255, 0.35) !important;
+      box-shadow: none !important;
+      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
+      white-space: nowrap;
     }
 
-    .btn-voltage-lime:hover {
-      background: linear-gradient(135deg, #e2ff6b 0%, var(--color-voltage-lime) 100%);
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 30px rgba(211, 251, 82, 0.65), inset 0 1.5px 2px rgba(255, 255, 255, 1);
+    .btn-primary:hover, .btn-emerald:hover {
+      background: var(--color-primary-cta-hover) !important;
+      transform: translateY(-1px);
+      box-shadow: none !important;
     }
 
     /* ==========================================================================
-       2. HERO SECTION (Cyber Emerald Aurora with Liquid Glass Prism)
+       2. HERO SECTION (Seamless Emerald Ambient Canvas — Zero Nested Frames)
        ========================================================================== */
     .hero-aurora-section {
       position: relative;
-      overflow: hidden;
-      padding: 6rem 2rem 5.5rem;
-      margin-top: -75px;
-      background: radial-gradient(at 50% 30%, rgba(122, 243, 255, 0.4) 0%, rgba(211, 251, 82, 0.3) 40%, rgba(0, 91, 56, 0.15) 80%, rgba(248, 250, 248, 0.8) 100%);
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.6);
+      padding: 3.5rem 2rem 3.5rem;
+      margin-top: 0;
+      background: transparent;
+      border-bottom: none;
       text-align: center;
-    }
-
-    .hero-aurora-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' width='1200' height='600'%3E%3Cdefs%3E%3CradialGradient id='aurora' cx='50%25' cy='30%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%237af3ff' stop-opacity='0.6'/%3E%3Cstop offset='45%25' stop-color='%23d3fb52' stop-opacity='0.45'/%3E%3Cstop offset='80%25' stop-color='%23005b38' stop-opacity='0.2'/%3E%3Cstop offset='100%25' stop-color='%23052326' stop-opacity='0.02'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1200' height='600' fill='url(%23aurora)'/%3E%3C!-- Historical Beyazit Gate Silhouette --%3E%3Cpath d='M260,560 L260,220 Q260,150 330,150 L870,150 Q940,150 940,220 L940,560 Z' fill='%23005b38' opacity='0.08'/%3E%3Cpath d='M420,560 L420,310 Q600,220 780,310 L780,560 Z' fill='%23005b38' opacity='0.12'/%3E%3Ccircle cx='600' cy='110' r='48' fill='%23052326' opacity='0.07'/%3E%3Ctext x='600' y='185' font-family='serif' font-size='22' fill='%23005b38' text-anchor='middle' font-weight='bold' opacity='0.25'%3EISTANBUL UNIVERSITESI 1453%3C/text%3E%3C/svg%3E");
-      background-size: cover;
-      background-position: center;
-      opacity: 0.85;
-      z-index: 1;
     }
 
     .hero-content {
@@ -333,65 +381,45 @@
       z-index: 10;
     }
 
-    /* Wizz-Style Glass Eyebrow */
+    /* Frosted Glass Eyebrow */
     .hero-eyebrow-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: rgba(5, 35, 38, 0.75);
+      background: rgba(255, 255, 255, 0.65);
       backdrop-filter: var(--glass-blur-sm);
       -webkit-backdrop-filter: var(--glass-blur-sm);
-      color: var(--color-voltage-lime);
+      color: var(--ambient-emerald-deep);
       font-size: 0.78rem;
       font-family: var(--font-mono);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.4rem 1.15rem;
+      padding: 0.42rem 1.15rem;
       border-radius: var(--radius-pill);
       margin-bottom: 1.5rem;
-      border: 1px solid rgba(211, 251, 82, 0.35);
-      box-shadow: 0 8px 24px rgba(5, 35, 38, 0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: none !important;
     }
 
-    /* Giant Playfair Headline with Glass Light Reflections */
+    /* Giant Source Serif 4 Headline */
     .hero-title {
       font-family: var(--font-display-serif);
-      font-size: 3.6rem;
+      font-size: 3.5rem;
       font-weight: 900;
-      letter-spacing: -0.015em;
-      color: var(--color-forest-abyss);
+      letter-spacing: -0.02em;
+      color: var(--color-ink-black);
       line-height: 1.08;
       text-transform: uppercase;
       margin-bottom: 1.35rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    }
-
-    /* Highlighted Letter Blocks */
-    .highlight-letter {
-      display: inline-block;
-      padding: 0 5px;
-      margin: 0 1px;
-      line-height: 1.05;
-      font-weight: 900;
-      border-radius: 4px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .highlight-letter.yellow {
-      background-color: var(--color-canary-yellow);
-      color: var(--color-forest-abyss);
-    }
-    .highlight-letter.lime {
-      background-color: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
     }
 
     .hero-subtitle {
-      font-size: 1.18rem;
-      color: var(--color-warm-ink);
+      font-size: 1.15rem;
+      color: var(--color-slate-dark);
       max-width: 740px;
       margin: 0 auto 2.25rem;
-      line-height: 1.6;
+      line-height: 1.65;
       font-weight: 500;
     }
 
@@ -408,13 +436,13 @@
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      box-shadow: 0 14px 40px -4px rgba(0, 91, 56, 0.12), inset 0 2px 4px 0 rgba(255, 255, 255, 0.95);
+      box-shadow: none !important;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .search-hero-box:focus-within, .search-hero-box:hover {
-      box-shadow: 0 20px 48px -4px rgba(0, 91, 56, 0.2), 0 0 0 3px rgba(211, 251, 82, 0.4);
-      border-color: var(--color-voltage-lime);
+      box-shadow: none !important;
+      border-color: var(--ambient-emerald-deep);
       background: rgba(255, 255, 255, 0.88);
       transform: translateY(-2px);
     }
@@ -434,26 +462,26 @@
     }
 
     .btn-search-trigger {
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #bcf336 100%);
-      color: var(--color-forest-abyss);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: var(--radius-pill);
       padding: 0.7rem 1.75rem;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 0.94rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      box-shadow: 0 4px 16px rgba(211, 251, 82, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      box-shadow: none !important;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn-search-trigger:hover {
-      background: linear-gradient(135deg, var(--color-canary-yellow) 0%, var(--color-voltage-lime) 100%);
-      transform: scale(1.03);
-      box-shadow: 0 8px 24px rgba(211, 251, 82, 0.6);
+      background: var(--color-primary-cta-hover);
+      transform: scale(1.02);
+      box-shadow: none !important;
     }
 
     /* Frosted Suggestion Chips */
@@ -477,46 +505,48 @@
       padding: 0.4rem 1rem;
       border-radius: var(--radius-pill);
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      box-shadow: none !important;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .suggestion-chip:hover {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      border-color: rgba(255, 255, 255, 0.9);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(211, 251, 82, 0.4);
+      box-shadow: none !important;
     }
 
     .suggestion-chip.active {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      border-color: rgba(255, 255, 255, 0.9);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
     }
 
-    /* Test Invariant Ribbon in Frosted Capsule */
+    /* Status Pill in Frosted Capsule */
     .system-status-ribbon {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
-      background: rgba(255, 255, 255, 0.75);
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.72);
       backdrop-filter: var(--glass-blur-sm);
       -webkit-backdrop-filter: var(--glass-blur-sm);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      padding: 0.4rem 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      padding: 0.45rem 1.35rem;
       border-radius: var(--radius-pill);
       font-size: 0.82rem;
-      color: var(--color-stone-neutral);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      color: var(--color-slate-dark);
+      box-shadow: none !important;
     }
 
     .badge-test {
-      background: rgba(211, 251, 82, 0.35);
-      color: var(--color-univ-emerald);
-      border: 1px solid var(--color-voltage-lime);
-      font-weight: 800;
-      padding: 3px 9px;
+      background: rgba(0, 107, 84, 0.12);
+      color: var(--ambient-emerald-deep);
+      border: 1px solid rgba(0, 107, 84, 0.25);
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
       font-size: 0.74rem;
       font-family: var(--font-mono);
@@ -557,16 +587,16 @@
       border: 1.5px solid var(--glass-border-light);
       border-radius: var(--radius-card-lg);
       padding: 1.75rem;
-      box-shadow: var(--glass-shadow), var(--glass-specular-edge), var(--glass-specular-bottom);
+      box-shadow: none !important;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
     }
 
     .desktop-card:hover {
       background: var(--glass-bg-card-hover);
-      box-shadow: var(--glass-shadow-hover), var(--glass-specular-edge);
+      box-shadow: none !important;
       transform: translateY(-3px);
-      border-color: rgba(211, 251, 82, 0.7);
+      border-color: rgba(0, 107, 84, 0.35);
     }
 
     /* Profile mini header */
@@ -583,13 +613,13 @@
       width: 60px;
       height: 60px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #a3e635 100%);
+      background: linear-gradient(135deg, var(--ambient-emerald-deep) 0%, var(--ambient-emerald-mid) 100%);
       border: 2px solid #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.85rem;
-      box-shadow: 0 6px 18px rgba(211, 251, 82, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      box-shadow: none !important;
       flex-shrink: 0;
     }
 
@@ -614,7 +644,7 @@
       color: #fff;
       font-size: 0.65rem;
       font-weight: 900;
-      box-shadow: 0 2px 6px rgba(0, 91, 56, 0.3);
+      box-shadow: none !important;
     }
 
     /* 3x5 Interactive Pills Grid (Frosted Glass Buttons) */
@@ -637,22 +667,22 @@
       padding: 0.45rem 0.25rem;
       text-align: center;
       text-decoration: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      box-shadow: none !important;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .matrix-pill:hover {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      border-color: rgba(255, 255, 255, 0.95);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(211, 251, 82, 0.4);
+      box-shadow: none !important;
     }
 
     .matrix-pill.active {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      border-color: rgba(255, 255, 255, 0.95);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
     }
 
     /* Column 2: Center Newsfeed */
@@ -764,9 +794,9 @@
 
     .compact-job-card:hover {
       background: rgba(255, 255, 255, 0.9);
-      border-color: var(--color-voltage-lime);
+      border-color: var(--ambient-emerald-deep);
       transform: translateX(4px);
-      box-shadow: 0 8px 20px rgba(0, 91, 56, 0.1);
+      box-shadow: none !important;
     }
 
     .job-top-meta {
@@ -785,11 +815,11 @@
     .job-badge-tag {
       font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      box-shadow: 0 2px 6px rgba(211, 251, 82, 0.3);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      box-shadow: none !important;
     }
 
     .job-title-line {
@@ -826,7 +856,7 @@
       border: 1.5px solid var(--glass-border-light);
       border-radius: var(--radius-card-lg);
       padding: 3.25rem;
-      box-shadow: var(--glass-shadow), var(--glass-specular-edge);
+      box-shadow: none !important;
       position: relative;
     }
 
@@ -873,10 +903,10 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--color-voltage-lime);
+      background: var(--ambient-emerald-deep);
       border: 2px solid var(--color-univ-emerald);
       flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(211, 251, 82, 0.6);
+      box-shadow: none !important;
     }
 
     /* 2x3 Stat Grid */
@@ -904,32 +934,31 @@
       margin-top: 0.3rem;
     }
 
-    /* Right UI Showcase Card */
+    /* Right UI Status List */
     .ui-showcase-card {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: var(--glass-blur-sm);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: var(--radius-card-md);
-      padding: 1.85rem;
-      box-shadow: 0 12px 32px rgba(0, 91, 56, 0.1), inset 0 1px 2px rgba(255, 255, 255, 1);
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none !important;
     }
 
     .mockup-header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     .mockup-tag {
-      background: var(--color-forest-abyss);
-      color: var(--color-voltage-lime);
+      background: rgba(0, 107, 84, 0.1);
+      color: var(--ambient-emerald-deep);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(211, 251, 82, 0.3);
+      border: 1px solid rgba(0, 107, 84, 0.2);
     }
 
     .app-status-tracker {
@@ -939,15 +968,15 @@
     }
 
     .status-step-row {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.8);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
       padding: 0.85rem 1.1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      box-shadow: none !important;
     }
 
     .status-step-title {
@@ -957,19 +986,20 @@
     }
 
     .status-pill-badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: var(--radius-pill);
       font-family: var(--font-mono);
     }
     .status-pill-badge.green {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
     }
     .status-pill-badge.yellow {
-      background: var(--color-canary-yellow);
-      color: var(--color-forest-abyss);
+      background: var(--ambient-emerald-light);
+      color: var(--ambient-emerald-deep);
+      border: 1px solid var(--ambient-emerald-soft);
     }
 
     /* ==========================================================================
@@ -1012,7 +1042,7 @@
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: var(--glass-shadow), var(--glass-specular-edge);
+      box-shadow: none !important;
       position: relative;
       overflow: hidden;
     }
@@ -1031,26 +1061,26 @@
     .module-card:hover {
       transform: translateY(-4px);
       background: var(--glass-bg-card-hover);
-      box-shadow: var(--glass-shadow-hover), var(--glass-specular-edge);
-      border-color: rgba(211, 251, 82, 0.8);
+      box-shadow: none !important;
+      border-color: rgba(0, 107, 84, 0.35);
     }
 
     .module-card:hover::before {
-      background: linear-gradient(90deg, var(--color-voltage-lime) 0%, var(--color-canary-yellow) 100%);
+      background: linear-gradient(90deg, var(--ambient-emerald-deep) 0%, var(--ambient-emerald-mid) 100%);
     }
 
     .module-icon-wrap {
       width: 52px;
       height: 52px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(211, 251, 82, 0.4) 0%, rgba(122, 243, 255, 0.3) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: var(--ambient-emerald-light);
+      border: 1px solid var(--ambient-emerald-soft);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.75rem;
       margin-bottom: 1.15rem;
-      box-shadow: 0 4px 14px rgba(0, 91, 56, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+      box-shadow: none !important;
     }
 
     .module-card h3 {
@@ -1087,11 +1117,11 @@
     }
 
     .system-dock-card {
-      background: var(--glass-bg-nav);
+      background: var(--glass-bg-card);
       backdrop-filter: var(--glass-blur-md);
       -webkit-backdrop-filter: var(--glass-blur-md);
-      color: #ffffff;
-      border: 1.5px solid var(--glass-border-dark);
+      color: var(--color-ink-black);
+      border: 1px solid var(--glass-border-light);
       border-radius: var(--radius-card-md);
       padding: 1.35rem 2.25rem;
       display: flex;
@@ -1099,21 +1129,22 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1.25rem;
-      box-shadow: 0 18px 45px -8px rgba(5, 35, 38, 0.35), inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+      box-shadow: none !important;
     }
 
     .dock-status-indicator {
       display: flex;
       align-items: center;
       gap: 0.95rem;
+      color: var(--color-ink-black);
     }
 
     .pulsing-emerald-dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--color-voltage-lime);
-      box-shadow: 0 0 14px rgba(211, 251, 82, 0.9);
+      background: var(--ambient-emerald-deep);
+      box-shadow: none !important;
       animation: pulse-glow 2s infinite ease-in-out;
     }
 
@@ -1133,38 +1164,39 @@
       font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--ambient-emerald-deep);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 107, 84, 0.22);
       border-radius: var(--radius-pill);
       padding: 0.4rem 0.95rem;
       text-decoration: none;
       transition: all 0.2s ease;
-      backdrop-filter: blur(8px);
     }
 
     .dock-pill-btn:hover {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      border-color: var(--color-voltage-lime);
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
       transform: translateY(-1px);
     }
 
     /* ==========================================================================
-       7. FOOTER (Deep Forest Abyss with Liquid Gloss)
+       7. FOOTER (Deep Forest-Emerald Architectural Footer)
        ========================================================================== */
     footer {
-      background: var(--color-forest-abyss);
-      color: #94a3b8;
-      border-top: 1.5px solid rgba(255, 255, 255, 0.15);
-      padding: 2.75rem 2rem;
+      background: var(--footer-bg);
+      color: #D9F2E8;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2.5rem 2rem;
       margin-top: auto;
       font-size: 0.88rem;
       position: relative;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .footer-inner {
-      max-width: 1220px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -1182,18 +1214,19 @@
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
+      flex-wrap: wrap;
     }
 
     .footer-links a {
-      color: #f1f5f9;
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: 600;
       transition: color 0.15s;
     }
 
     .footer-links a:hover {
-      color: var(--color-voltage-lime);
+      color: var(--ambient-emerald-soft);
     }
 
     /* Responsive Queries */
@@ -1208,10 +1241,25 @@
       }
     }
 
+    @media (max-width: 960px) {
+      .connext-navbar {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        padding: 0.85rem 1rem;
+        border-radius: 24px;
+      }
+      .nav-col-left, .nav-col-center, .nav-col-right {
+        justify-content: center;
+      }
+      .nav-pill-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero-title { font-size: 2.4rem; }
-      .search-hero-box { flex-direction: column; padding: 0.85rem; }
+      .hero-title { font-size: 2.25rem; }
+      .search-hero-box { flex-direction: column; padding: 0.85rem; border-radius: 20px; }
       .btn-search-trigger { width: 100%; justify-content: center; }
       .stats-2x3-grid { grid-template-columns: 1fr; }
       .system-dock-card { flex-direction: column; text-align: center; }
@@ -1220,39 +1268,39 @@
 </head>
 <body>
 
-  <!-- Ambient Liquid Mesh Background Canvas -->
-  <div class="liquid-background-canvas">
-    <div class="liquid-orb liquid-orb-1"></div>
-    <div class="liquid-orb liquid-orb-2"></div>
-    <div class="liquid-orb liquid-orb-3"></div>
-    <div class="liquid-orb liquid-orb-4"></div>
-  </div>
-
   <!-- ========================================================================
-       1. FLOATING DARK NAVIGATION PILL (Wizz + Liquid Glass)
+       1. DYNAMIC ROLE-BASED 3-COLUMN GLASS NAVBAR (design.md Section 6.1)
        ======================================================================== -->
-  <div class="nav-wrapper">
-    <header class="floating-nav-pill">
-      <a href="/" class="nav-brand">
-        <div class="iu-seal-circle">🎓</div>
-        <span class="brand-title-text">CONNEXT</span>
-      </a>
-
-      <nav>
-        <ul class="nav-links">
-          <li><a href="/users">Mezunlar</a></li>
-          <li><a href="/jobs">İş &amp; Staj</a></li>
-          <li><a href="/applications">Başvurular</a></li>
-          <li><a href="/events">Buluşmalar</a></li>
-          <li><a href="/announcements">Duyurular</a></li>
-          <li><a href="/api/swagger" target="_blank">Swagger API</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <a href="/jobs/new" class="btn-ghost-white">+ İlan Ver</a>
-        <a href="/users/new" class="btn-voltage-lime">Ağa Katıl ↗</a>
+  <div class="navbar-outer-wrapper">
+    <header class="connext-navbar" id="main-glass-navbar">
+      
+      <!-- Left Column: Brand (1fr) -->
+      <div class="nav-col-left">
+        <a href="/" class="nav-brand-group">
+          <div class="nav-logo-box" title="İstanbul Üniversitesi Alumni">🎓</div>
+          <div>
+            <div class="nav-brand-title">Alumly</div>
+            <div class="nav-brand-subtitle">İSTANBUL ÜNİVERSİTESİ</div>
+          </div>
+        </a>
       </div>
+
+      <!-- Center Column: Floating Frosted Pill Menu (auto) -->
+      <div class="nav-col-center">
+        <ul class="nav-pill-menu" id="home-center-menu">
+          <li><a href="/" class="nav-pill-link active">Ana Sayfa</a></li>
+          <li><a href="/about" class="nav-pill-link">Hakkında</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Contextual Auth Actions (1fr) -->
+      <div class="nav-col-right" id="home-nav-actions">
+        <div id="home-guest-container" style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="/login" class="pill-btn pill-ghost" id="home-login-link">Giriş Yap</a>
+          <a href="/register" class="pill-btn btn-primary" id="home-register-link">Kayıt Ol ↗</a>
+        </div>
+      </div>
+
     </header>
   </div>
 
@@ -1266,17 +1314,16 @@
         🏛️ İSTANBUL ÜNİVERSİTESİ &bull; CAREER ACCELERATION &bull; 2026
       </div>
 
-      <!-- Giant Playfair Title with School-Style Character Highlight -->
+      <!-- Giant Source Serif 4 Title -->
       <h1 class="hero-title">
         İSTANBUL UNIVERSITY ALUMNI WEB PAGE
       </h1>
 
       <p class="hero-subtitle">
-        İstanbul University is <span class="highlight-letter yellow">(y)</span>our lifelong academic springboard.
-        C<span class="highlight-letter lime">(o)</span>nnext with 12,450+ verified alumni, discover career opportunities, and bridge student talent with industry leaders.
+        Istanbul University is your lifelong academic springboard. Connect with 12,450+ verified alumni, discover career opportunities, and bridge student talent with industry leaders.
       </p>
 
-      <!-- Handshake Pillow-Soft Search Bar -->
+      <!-- Pillow-Soft Glass Search Bar -->
       <div class="search-hero-box">
         <span style="font-size: 1.25rem;">🔍</span>
         <input type="text" placeholder="Pozisyon, yetenek, mezun veya şirket adı arayın..." readonly onclick="window.location.href='/jobs'">
@@ -1293,15 +1340,13 @@
         <a href="/events" class="suggestion-chip">🎉 Reunion Buluşması</a>
       </div>
 
-      <!-- Test Required Invariant Ribbon -->
+      <!-- Clean Emerald Status Pill -->
       <div class="system-status-ribbon">
-        <span class="badge-test">temporary home page</span>
+        <span class="badge-test">İstanbul University Alumni Network &bull; Emerald Glassmorphism</span>
         <span>&bull;</span>
         <strong>Alumni Tracking System</strong>
         <span>&bull;</span>
         <span>Lead Developer: <strong>Rumeysa Aydın</strong></span>
-        <span>&bull;</span>
-        <span>Theme: <strong>Liquid Glass &amp; Yellow-Green Chromatic</strong></span>
       </div>
     </div>
   </section>
@@ -1431,7 +1476,7 @@
           <a href="/jobs" class="compact-job-card">
             <div class="job-top-meta">
               <span class="job-company">FinTech Lab</span>
-              <span class="job-badge-tag" style="background: var(--color-canary-yellow);">INTERNSHIP</span>
+              <span class="job-badge-tag" style="background: var(--ambient-emerald-mid);">INTERNSHIP</span>
             </div>
             <div class="job-title-line">Veri Analitiği Stajyeri</div>
             <div class="job-loc-salary">📍 Remote / Uzaktan &bull; Dönemsel Staj</div>
@@ -1446,7 +1491,7 @@
             <div class="job-loc-salary">📍 Gebze Teknopark &bull; ₺95.000+</div>
           </a>
 
-          <a href="/jobs/new" class="btn-voltage-lime" style="justify-content: center; width: 100%; font-size: 0.84rem; margin-top: 0.5rem;">
+          <a href="/jobs/new" class="btn-primary" style="justify-content: center; width: 100%; font-size: 0.84rem; margin-top: 0.5rem;">
             + İlan Yayınla
           </a>
         </div>
@@ -1536,7 +1581,7 @@
         </div>
 
         <div style="margin-top: 1.5rem; text-align: center;">
-          <a href="/applications" class="btn-voltage-lime" style="font-size: 0.84rem; padding: 0.5rem 1.35rem;">
+          <a href="/applications" class="btn-primary" style="font-size: 0.84rem; padding: 0.5rem 1.35rem;">
             Tüm Başvuruları İncele &rarr;
           </a>
         </div>
@@ -1617,14 +1662,14 @@
   </section>
 
   <!-- ========================================================================
-       6. SYSTEM HEALTH & GUARDIAN STATUS DOCK (Liquid Glass Dock)
+       6. SYSTEM HEALTH & GUARDIAN STATUS DOCK (Emerald Glass Dock)
        ======================================================================== -->
   <section class="system-dock-section">
     <div class="system-dock-card">
       <div class="dock-status-indicator">
         <span class="pulsing-emerald-dot" title="Sistem Aktif"></span>
         <span style="font-weight: 700; font-size: 0.92rem;">
-          Sistem Durumu: <strong>UP (Çalışıyor)</strong> &bull; 59/59 Test Başarılı &bull; Node.js Express ES Modules
+          Sistem Durumu: <strong>UP (Çalışıyor)</strong> &bull; 114/114 Test Başarılı &bull; Node.js Express ES Modules
         </span>
       </div>
 
@@ -1638,13 +1683,13 @@
   </section>
 
   <!-- ========================================================================
-       7. FOOTER (Deep Forest Abyss with Liquid Gloss)
+       7. FOOTER (Deep Forest-Emerald Architectural Footer)
        ======================================================================== -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand-meta">
-        <div class="iu-seal-circle" style="width: 32px; height: 32px; font-size: 1rem;">🎓</div>
-        <span>&copy; 2026 <strong>CONNEXT</strong> &bull; İstanbul Üniversitesi Mezun Takip Sistemi &bull; Geliştirici: <strong>Rumeysa Aydın</strong></span>
+        <div class="nav-logo-box" style="width: 34px; height: 34px; font-size: 1rem;">🎓</div>
+        <span>&copy; 2026 <strong>Alumly</strong> &bull; İstanbul Üniversitesi Mezun Takip Sistemi &bull; Geliştirici: <strong>Rumeysa Aydın</strong></span>
       </div>
 
       <div class="footer-links">
@@ -1656,6 +1701,75 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    async function handleHomeLogout(e) {
+      if (e) e.preventDefault();
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (err) {
+        console.warn('Logout hatası:', err);
+      }
+      localStorage.removeItem('connext_token');
+      localStorage.removeItem('connext_user');
+      window.location.href = '/login?success=' + encodeURIComponent('Başarıyla çıkış yapıldı.');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      let u = null;
+      const storedUserStr = localStorage.getItem('connext_user');
+      if (storedUserStr) {
+        try { u = JSON.parse(storedUserStr); } catch (e) {}
+      }
+
+      if (!u) {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.user) {
+              u = data.user;
+              localStorage.setItem('connext_user', JSON.stringify(u));
+            }
+          }
+        } catch (e) {}
+      }
+
+      const centerMenu = document.getElementById('home-center-menu');
+      const actions = document.getElementById('home-nav-actions');
+
+      if (u && (u.fullName || u.email)) {
+        if (centerMenu) {
+          const isAdmin = u.role === 'ADMIN';
+          centerMenu.innerHTML = `
+            <li><a href="/" class="nav-pill-link active">Ana Sayfa</a></li>
+            <li><a href="/users" class="nav-pill-link">Mezun Rehberi</a></li>
+            <li><a href="/jobs" class="nav-pill-link">Kariyer &amp; İlanlar</a></li>
+            <li><a href="/announcements" class="nav-pill-link">Duyurular</a></li>
+            ${isAdmin ? '<li><a href="/admin" class="nav-pill-link nav-pill-admin" id="home-nav-admin-link">🛡️ Admin Panel</a></li>' : ''}
+          `;
+        }
+
+        if (actions) {
+          let roleBadge = '<span class="badge badge-student" style="background:#D9F2E8;color:#006B54;border:1px solid #A3D9C5;padding:2px 8px;border-radius:100px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;">ÖĞRENCİ</span>';
+          if (u.role === 'ADMIN') {
+            roleBadge = '<span class="badge badge-admin" style="background:#006B54;color:#FFFFFF;border:1px solid #00513F;padding:2px 8px;border-radius:100px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;">YÖNETİCİ</span>';
+          } else if (u.role === 'ALUMNI') {
+            roleBadge = '<span class="badge badge-alumni" style="background:rgba(82,168,138,0.2);color:#0C1F1A;border:1px solid #52A88A;padding:2px 8px;border-radius:100px;font-family:var(--font-mono);font-size:0.7rem;font-weight:700;">MEZUN</span>';
+          }
+
+          actions.innerHTML = `
+            <div class="nav-user-pill">
+              <span class="nav-user-name">👤 ${u.fullName || u.email}</span>
+              ${roleBadge}
+              <a href="/profile" class="nav-profile-link">Profilim</a>
+            </div>
+            <a href="/logout" onclick="handleHomeLogout(event)" class="pill-btn pill-ghost">Çıkış Yap ↗</a>
+          `;
+        }
+      }
+    });
+  </script>
 
 </body>
 </html>

@@ -5,13 +5,19 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "build": "prisma generate",
     "start": "node index.js",
     "dev": "nodemon index.js",
     "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "make-admin": "node src/scripts/makeAdmin.js",
     "db:migrate": "node src/database/migrate.js",
     "db:seed": "node src/database/seed.js",
     "db:factory": "node src/database/factories/index.js",
     "db:reset": "node src/database/reset.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "keywords": [
     "alumni",
@@ -23,17 +29,33 @@
   "author": "Rumeysa Aydın",
   "license": "MIT",
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "ejs": "^7.0.1",
     "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mailtrap": "^6.2.1",
     "method-override": "^3.0.0",
     "multer": "^2.4.0",
+    "nodemailer": "^10.6.2",
+    "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.9",
     "newman": "^6.2.2",
-    "nodemon": "^3.1.9"
+    "nodemon": "^3.1.9",
+    "prisma": "^7.10.1",
+    "typescript": "^7.0.2"
   }
 }

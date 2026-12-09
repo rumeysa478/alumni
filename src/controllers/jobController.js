@@ -5,6 +5,7 @@
  */
 
 import { jobPostingModel, applicationModel, userModel } from '../models/index.js';
+import { resolveApplicationCvUrl } from '../services/storage.service.js';
 
 export const JobController = {
   /**
@@ -164,6 +165,7 @@ export const JobController = {
       const poster = await jobPostingModel.getPoster(job.id);
       const applicants = await jobPostingModel.getApplicants(job.id);
       const allUsers = await userModel.getAll();
+      const activeUserRecord = req.user ? await userModel.getById(req.user.id || req.user.userId).catch(() => null) : null;
 
       res.render('jobs/show', {
         title: `${job.title} | ${job.company}`,
@@ -171,6 +173,7 @@ export const JobController = {
         poster,
         applicants,
         allUsers,
+        activeUserRecord,
         successMessage: req.query.success || null,
         errorMessage: req.query.error || null
       });
@@ -273,18 +276,22 @@ export const JobController = {
    */
   applyToJob: async (req, res) => {
     try {
-      const { user_id, cover_letter, resume_url, portfolio_url, expected_salary } = req.body;
+      const { cover_letter, portfolio_url, expected_salary } = req.body || {};
+      const userId = req.body?.user_id || req.user?.id || req.user?.userId;
       const jobId = req.params.id;
 
-      if (!user_id) {
-        return res.redirect(`/jobs/${jobId}?error=` + encodeURIComponent('Lütfen başvuran kullanıcı seçiniz.'));
+      if (!userId) {
+        return res.redirect(`/jobs/${jobId}?error=` + encodeURIComponent('Lütfen başvuran kullanıcı seçiniz veya giriş yapınız.'));
       }
+
+      const applicant = await userModel.getById(userId);
+      const finalResumeUrl = await resolveApplicationCvUrl(req, applicant);
 
       await applicationModel.apply({
         job_id: jobId,
-        user_id,
+        user_id: userId,
         cover_letter,
-        resume_url,
+        resume_url: finalResumeUrl,
         portfolio_url,
         expected_salary
       });

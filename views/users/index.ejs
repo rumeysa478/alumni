@@ -15,7 +15,7 @@
       </p>
     </div>
     <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
-      <a href="/users/new" class="pill-btn pill-lime">
+      <a href="/users/new" class="pill-btn btn-primary">
         <span>➕</span> Yeni Kullanıcı Ekle
       </a>
       <a href="/api/users" target="_blank" class="pill-btn" style="font-family: var(--font-mono); font-size: 0.82rem;">
@@ -61,7 +61,7 @@
       </div>
 
       <div style="display: flex; gap: 0.5rem; align-items: center;">
-        <button type="submit" class="pill-btn pill-yellow">Filtrele</button>
+        <button type="submit" class="pill-btn pill-ghost">Filtrele</button>
         <% if (filters && (filters.search || filters.role || filters.department)) { %>
           <a href="/users" class="pill-btn" style="background: var(--color-mist-surface);">Temizle</a>
         <% } %>
@@ -76,7 +76,7 @@
       <a href="/users?role=ALUMNI" class="badge badge-alumni" style="text-decoration: none; padding: 0.35rem 0.8rem;">🎓 Tüm Mezunlar</a>
       <a href="/users?role=STUDENT" class="badge badge-student" style="text-decoration: none; padding: 0.35rem 0.8rem;">🎒 Öğrenciler</a>
       <a href="/users?department=Management+Information+Systems" class="badge" style="background: #f8faf8; color: var(--color-forest-abyss); text-decoration: none; padding: 0.35rem 0.8rem;">💻 Yönetim Bilişim Sistemleri</a>
-      <a href="/users?search=Rumeysa" class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); text-decoration: none; padding: 0.35rem 0.8rem;">⚡ Rumeysa</a>
+      <a href="/users?search=Rumeysa" class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); text-decoration: none; padding: 0.35rem 0.8rem;">⚡ Rumeysa</a>
     </div>
   </div>
 </div>
@@ -89,7 +89,7 @@
       <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--color-forest-abyss);">
         Kayıtlı Profiller
       </div>
-      <span class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); font-weight: 800;">
+      <span class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); font-weight: 800;">
         <%= users ? users.length : 0 %> Kullanıcı
       </span>
     </div>
@@ -158,7 +158,7 @@
                     <a href="/users/<%= u.id %>" class="pill-btn" style="padding: 0.25rem 0.7rem; font-size: 0.78rem;">
                       Görüntüle
                     </a>
-                    <a href="/users/<%= u.id %>/edit" class="pill-btn pill-yellow" style="padding: 0.25rem 0.7rem; font-size: 0.78rem;">
+                    <a href="/users/<%= u.id %>/edit" class="pill-btn pill-ghost" style="padding: 0.25rem 0.7rem; font-size: 0.78rem;">
                       Düzenle
                     </a>
                   </div>
@@ -177,7 +177,7 @@
         <p style="color: var(--color-stone-neutral); font-size: 0.95rem; margin-bottom: 1.25rem;">
           Aradığınız kriterlere uygun mezun veya öğrenci profili bulunamadı.
         </p>
-        <a href="/users" class="pill-btn pill-lime">Filtreleri Sıfırla</a>
+        <a href="/users" class="pill-btn btn-primary">Filtreleri Sıfırla</a>
       </div>
     <% } %>
   </div>

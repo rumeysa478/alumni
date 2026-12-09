@@ -4,6 +4,7 @@
  */
 
 import userModel from '../models/user.model.js';
+import buildUserProfileContext from '../services/userProfileContext.js';
 
 export const UserController = {
   /**
@@ -48,9 +49,23 @@ export const UserController = {
         });
       }
 
+      const profileContext = await buildUserProfileContext(user);
+      const displayName = user.fullName || user.full_name || `${user.first_name || ''} ${user.last_name || ''}`.trim() || 'Üye Profili';
+
       res.render('users/show', {
-        title: `${user.first_name} ${user.last_name} | Profil`,
-        user,
+        title: `${displayName} | Profil`,
+        user: {
+          ...user,
+          cvUrl: profileContext.cvUrl,
+          skills: profileContext.skills,
+          educations: profileContext.educations,
+          experiences: profileContext.experiences,
+          bio: profileContext.bio,
+          linkedinUrl: profileContext.linkedinUrl
+        },
+        alumniProfile: profileContext.alumniProfile,
+        referralJobs: profileContext.referralJobs,
+        events: profileContext.events,
         successMessage: req.query.success || null
       });
     } catch (error) {

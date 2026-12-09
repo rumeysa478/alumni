@@ -1,0 +1,228 @@
+<%- include('../partials/header') %>
+
+<div style="max-width: 520px; margin: 1.5rem auto 4rem; width: 100%;">
+  
+  <!-- Header Eyebrow & Title -->
+  <div style="margin-bottom: 2rem; text-align: center;">
+    <div class="parenthetical-eyebrow" style="margin-bottom: 0.5rem; justify-content: center;">
+      <span>(Y)our</span> alumni &amp; student community &middot; Sign In Portal
+    </div>
+    <h1 style="font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; color: var(--color-ink-black); margin-bottom: 0.5rem; line-height: 1.15;">
+      🔑 CONNEXT Giriş Paneli
+    </h1>
+    <p style="color: var(--color-slate-body); font-size: 0.96rem; max-width: 440px; margin: 0 auto;">
+      İstanbul Üniversitesi Öğrenci ve Mezun Ağı &bull; Hesabınıza Güvenle Giriş Yapın
+    </p>
+  </div>
+
+  <!-- Login Glass Card -->
+  <div class="card glass-card" style="border: 1px solid rgba(255, 255, 255, 0.75); border-radius: var(--radius-xl); box-shadow: none !important; background: var(--glass-bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow: hidden;">
+    
+    <!-- Top Decorative Banner -->
+    <div style="background: rgba(0, 107, 84, 0.05); padding: 1.25rem 2rem; border-bottom: 1px solid rgba(255, 255, 255, 0.7); display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="width: 36px; height: 36px; border-radius: 10px; background: var(--ambient-emerald-deep); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: #FFFFFF; flex-shrink: 0;">
+          🎓
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--color-ink-black);">
+            Oturum Aç
+          </div>
+          <div style="font-size: 0.76rem; color: var(--color-slate-body); font-family: var(--font-mono);">
+            Öğrenci &amp; Mezun Portalı
+          </div>
+        </div>
+      </div>
+      <span class="badge badge-admin">GÜVENLİ</span>
+    </div>
+
+    <!-- Alert / Feedback Area -->
+    <div style="padding: 1.5rem 2rem 0;" id="feedback-alert-area">
+      <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+        <div class="alert alert-success" style="display: flex; margin-bottom: 0;">
+          ✓ <%= successMessage %>
+        </div>
+      <% } %>
+      <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <div class="alert alert-error" style="display: flex; margin-bottom: 0;">
+          ⚠ <%= errorMessage %>
+        </div>
+      <% } %>
+      <div id="login-alert" style="display: none;" class="alert"></div>
+    </div>
+
+    <!-- Login Form Body -->
+    <div class="card-body" style="padding: 1.75rem 2rem 2.25rem;" id="form-container">
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <input type="hidden" id="redirectInput" value="<%= typeof redirectUrl !== 'undefined' ? redirectUrl : '/users' %>">
+
+        <!-- E-Posta -->
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label class="form-label" for="email">E-Posta Adresi *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="form-control"
+            placeholder="ornek@ogr.iu.edu.tr veya ornek@alumni.iu.edu.tr"
+            autocomplete="email"
+            style="border-radius: 16px;"
+          >
+          <div class="form-text">Kayıtlı üniversite veya şahsi e-posta adresiniz.</div>
+        </div>
+
+        <!-- Şifre -->
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <label class="form-label" for="password" style="margin-bottom: 0;">Şifre *</label>
+          </div>
+          <div style="position: relative;">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              required
+              class="form-control"
+              placeholder="Şifrenizi giriniz"
+              autocomplete="current-password"
+              style="padding-right: 2.75rem; border-radius: 16px;"
+            >
+            <button
+              type="button"
+              onclick="togglePasswordVisibility('password', this)"
+              style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-slate-body); padding: 4px;"
+              title="Şifreyi Göster/Gizle"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <!-- Beni Hatırla & Şifremi Unuttum -->
+        <div style="margin-bottom: 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+          <label style="display: flex; align-items: center; gap: 0.55rem; cursor: pointer; user-select: none; font-size: 0.88rem; color: var(--color-ink-black);">
+            <input
+              type="checkbox"
+              id="rememberMe"
+              name="rememberMe"
+              style="width: 17px; height: 17px; accent-color: var(--ambient-emerald-deep); cursor: pointer;"
+            >
+            <span>Beni Hatırla (30 gün)</span>
+          </label>
+          <a href="/forgot-password" id="forgot-password-link" style="font-size: 0.86rem; font-weight: 600; color: var(--ambient-emerald-deep); text-decoration: underline;">
+            Şifremi Unuttum?
+          </a>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <button
+            type="submit"
+            id="submitLoginBtn"
+            class="pill-btn btn-primary"
+            style="padding: 0.85rem 2rem; font-size: 1rem; font-weight: 700; border-radius: 100px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.2s;"
+          >
+            <span id="btn-text">🚀 Giriş Yap</span>
+            <span id="btn-spinner" style="display: none; width: 18px; height: 18px; border: 2.5px solid #FFFFFF; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></span>
+          </button>
+          
+          <div style="text-align: center; font-size: 0.88rem; color: var(--color-slate-body); margin-top: 0.5rem;">
+            Henüz hesabınız yok mu? 
+            <a href="/register" style="color: var(--ambient-emerald-deep); font-weight: 700; text-decoration: underline;">
+              Hemen Kayıt Olun ↗
+            </a>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<script>
+  function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.innerText = '🙈';
+    } else {
+      input.type = 'password';
+      btn.innerText = '👁️';
+    }
+  }
+
+  async function handleLoginSubmit(event) {
+    event.preventDefault();
+
+    const submitBtn = document.getElementById('submitLoginBtn');
+    const btnText = document.getElementById('btn-text');
+    const btnSpinner = document.getElementById('btn-spinner');
+    const alertBox = document.getElementById('login-alert');
+    const redirectUrl = document.getElementById('redirectInput').value || '/users';
+
+    submitBtn.setAttribute('disabled', 'true');
+    btnText.innerText = 'Giriş Yapılıyor...';
+    btnSpinner.style.display = 'inline-block';
+    alertBox.style.display = 'none';
+
+    const payload = {
+      email: document.getElementById('email').value.trim(),
+      password: document.getElementById('password').value,
+      rememberMe: document.getElementById('rememberMe').checked
+    };
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        if (result.token) {
+          localStorage.setItem('connext_token', result.token);
+        }
+        if (result.user) {
+          localStorage.setItem('connext_user', JSON.stringify(result.user));
+        }
+
+        alertBox.className = 'alert alert-success';
+        alertBox.style.display = 'flex';
+        alertBox.innerText = `✓ Hoş geldiniz, ${result.user.fullName}! Yönlendiriliyorsunuz...`;
+
+        setTimeout(() => {
+          window.location.href = redirectUrl;
+        }, 500);
+
+      } else {
+        alertBox.className = 'alert alert-error';
+        alertBox.style.display = 'flex';
+        alertBox.innerText = `⚠ ${result.message || 'E-posta veya şifre hatalı.'}`;
+      }
+    } catch (err) {
+      console.error('Giriş hatası:', err);
+      alertBox.className = 'alert alert-error';
+      alertBox.style.display = 'flex';
+      alertBox.innerText = '⚠ Sunucuyla bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol ediniz.';
+    } finally {
+      submitBtn.removeAttribute('disabled');
+      btnText.innerText = '🚀 Giriş Yap';
+      btnSpinner.style.display = 'none';
+    }
+  }
+</script>
+
+<%- include('../partials/footer') %>

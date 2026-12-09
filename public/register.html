@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kayıt Ol | CONNEXT - İstanbul Üniversitesi Mezun ve Öğrenci Ağı</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;0,8..60,900;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ambient-emerald-deep: #006B54;  --color-primary-cta: #006B54;
+      --ambient-emerald-mid: #52A88A; 
+      --ambient-emerald-soft: #A3D9C5; 
+      --color-univ-emerald: #005b38;
+      --color-forest-abyss: #0C1F1A; --color-ink-black: #0C1F1A;
+      --color-carbon-ink: #14151c;
+      --color-warm-ink: #363737;
+      --color-stone-neutral: #71717a;
+      --color-ash-hairline: rgba(229, 231, 235, 0.7);
+      --color-mist-surface: rgba(243, 244, 246, 0.7);
+      --color-butter-tint: #D9F2E8;
+      --color-canvas-bg: #f8faf8;
+      
+      --glass-bg-card: rgba(255, 255, 255, 0.78);
+      --glass-bg-nav: rgba(5, 35, 38, 0.75);
+      --glass-border-dark: rgba(255, 255, 255, 0.22);
+      --glass-blur-md: blur(24px) saturate(190%);
+      --glass-shadow: none !important;
+
+      --font-display: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-pill: 9999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #A3D9C5 0%, #D9F2E8 28%, #FFFFFF 52%, #52A88A 78%, #006B54 100%); background-attachment: fixed; background-size: cover; background-repeat: no-repeat;
+      color: var(--color-carbon-ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Ambient Liquid Mesh Canvas */
+    .liquid-background-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .liquid-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.42;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .liquid-orb-1 { width: 450px; height: 450px; background: radial-gradient(circle, var(--ambient-emerald-deep) 0%, rgba(0, 107, 84, 0.35) 70%); top: -80px; left: -80px; }
+    .liquid-orb-2 { width: 550px; height: 550px; background: radial-gradient(circle, #a7f3d0 0%, rgba(167, 243, 208, 0.1) 70%); bottom: -120px; right: -120px; animation-duration: 22s; }
+    .liquid-orb-3 { width: 380px; height: 380px; background: radial-gradient(circle, var(--ambient-emerald-mid) 0%, rgba(82, 168, 138, 0.25) 70%); top: 40%; right: 15%; animation-duration: 26s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.08); }
+      100% { transform: translate(-30px, 50px) scale(0.95); }
+    }
+
+    /* Floating Pill Navbar */
+    .navbar-outer-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 1000;
+      width: 100%;
+      padding: 0 1.5rem;
+    }
+    .connext-navbar {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: var(--glass-bg-nav);
+      backdrop-filter: var(--glass-blur-md);
+      -webkit-backdrop-filter: var(--glass-blur-md);
+      border: 1.5px solid var(--glass-border-dark);
+      border-radius: var(--radius-pill);
+      padding: 0.75rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: none !important;
+    }
+    .brand-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .brand-symbol-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ambient-emerald-deep) 0%, var(--ambient-emerald-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-forest-abyss);
+      font-weight: 900;
+      font-size: 1.15rem;
+      font-family: var(--font-display);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+    }
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+    .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--ambient-emerald-deep); }
+    
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-pill);
+      padding: 0.6rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1.5px solid var(--color-forest-abyss);
+    }
+    .btn-primary {
+      background: var(--ambient-emerald-deep);
+      color: var(--color-forest-abyss);
+      box-shadow: 0 4px 14px rgba(0, 107, 84, 0.35);
+    }
+    .btn-primary:hover {
+      background: #c3f532;
+      transform: translateY(-1px);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .form-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-forest-abyss);
+    }
+    .form-control, .form-select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--color-carbon-ink);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--color-univ-emerald);
+      box-shadow: none !important;
+    }
+    .form-text {
+      font-size: 0.78rem;
+      color: var(--color-stone-neutral);
+    }
+
+    .parenthetical-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-univ-emerald);
+      font-weight: 700;
+    }
+    .parenthetical-eyebrow span { color: var(--color-stone-neutral); font-weight: 500; }
+
+    .alert {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .alert-error {
+      background: #fef2f2;
+      border: 1.5px solid #f87171;
+      color: #991b1b;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  
+    /* ==========================================================================
+       Dynamic Role-Based 3-Column Glass Navbar (design.md Section 6.1)
+       ========================================================================== */
+    .navbar-outer-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 1000;
+      padding: 0 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .connext-navbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      box-shadow: none !important;
+      transition: all 0.25s ease;
+    }
+
+    .connext-navbar:hover {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(0, 107, 84, 0.25);
+    }
+
+    .nav-col-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #0C1F1A;
+    }
+
+    .nav-logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #006B54;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-brand-group:hover .nav-logo-box {
+      transform: scale(1.06);
+    }
+
+    .nav-brand-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0C1F1A;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: #4A615B;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .nav-col-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pill-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      padding: 4px 6px;
+      margin: 0;
+      list-style: none;
+      box-shadow: none !important;
+    }
+
+    .nav-pill-link {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #4A615B;
+      text-decoration: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 100px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .nav-pill-link:hover {
+      color: #006B54;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-pill-link.active {
+      color: #006B54;
+      background: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-pill-admin {
+      background: #006B54 !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-col-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .nav-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.32rem 0.85rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: none !important;
+    }
+
+    .nav-user-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0C1F1A;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pill-btn, .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      color: #0C1F1A;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover, .btn-pill:hover {
+      background: #FFFFFF;
+      border-color: #006B54;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #006B54 !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      font-weight: 700 !important;
+      border-radius: 100px !important;
+      box-shadow: none !important;
+    }
+
+    .btn-primary:hover {
+      background: #00513F !important;
+    }
+
+    .pill-ghost {
+      background: transparent !important;
+      border: 1px solid rgba(0, 107, 84, 0.25) !important;
+      color: #0C1F1A !important;
+    }
+
+    .pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border-color: #006B54 !important;
+    }
+
+    @media (max-width: 960px) {
+      .connext-navbar {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        border-radius: 24px;
+      }
+      .nav-col-left, .nav-col-center, .nav-col-right {
+        justify-content: center;
+      }
+      .nav-pill-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="liquid-orb liquid-orb-2"></div>
+    <div class="liquid-orb liquid-orb-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <!-- Dynamic Role-Based 3-Column Glass Navbar -->
+  <div class="navbar-outer-wrapper">
+    <header class="connext-navbar" id="main-glass-navbar">
+      
+      <!-- Left Column: Brand (1fr) -->
+      <div class="nav-col-left">
+        <a href="/" class="nav-brand-group">
+          <div class="nav-logo-box" title="İstanbul Üniversitesi Alumni">🎓</div>
+          <div>
+            <div class="nav-brand-title">Alumly</div>
+            <div class="nav-brand-subtitle">İSTANBUL ÜNİVERSİTESİ</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center Column: Floating Frosted Pill Menu (auto) -->
+      <div class="nav-col-center">
+        <ul class="nav-pill-menu" id="shared-center-menu">
+          <li><a href="/" class="nav-pill-link ">Ana Sayfa</a></li>
+          <li><a href="/about" class="nav-pill-link ">Hakkında</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Contextual Auth Actions (1fr) -->
+      <div class="nav-col-right" id="shared-nav-actions">
+        <div id="shared-guest-container" style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="/login" class="pill-btn pill-ghost" id="nav-login-link">Giriş Yap</a>
+          <a href="/register" class="pill-btn btn-primary" id="nav-register-link">Kayıt Ol ↗</a>
+        </div>
+      </div>
+
+    </header>
+  </div>
+
+  <!-- Main Container -->
+  <main style="flex: 1; max-width: 860px; width: 100%; margin: 3rem auto 4rem; padding: 0 1.5rem;">
+    
+    <!-- Title Section -->
+    <div style="margin-bottom: 2rem; text-align: center;">
+      <div class="parenthetical-eyebrow" style="margin-bottom: 0.5rem;">
+        <span>(Y)our</span> alumni &amp; student community &middot; Direct Registration Desk
+      </div>
+      <h1 style="font-family: var(--font-display); font-size: 2.5rem; font-weight: 900; color: var(--color-forest-abyss); margin-bottom: 0.5rem; line-height: 1.15;">
+        🎓 CONNEXT Kayıt Masası
+      </h1>
+      <p style="color: var(--color-warm-ink); font-size: 1.05rem; max-width: 620px; margin: 0 auto;">
+        İstanbul Üniversitesi Öğrenci ve Mezun Ağı &bull; Hızlı, Güvenli ve KVKK Korumalı Doğrudan Kayıt
+      </p>
+    </div>
+
+    <!-- Registration Glass Card -->
+    <div style="border: 2px solid var(--color-forest-abyss); border-radius: var(--radius-xl); box-shadow: var(--glass-shadow); background: var(--glass-bg-card); backdrop-filter: var(--glass-blur-md); -webkit-backdrop-filter: var(--glass-blur-md); overflow: hidden;">
+      
+      <!-- Role Switcher -->
+      <div style="background: rgba(5, 35, 38, 0.04); padding: 1.5rem 2rem; border-bottom: 1.5px solid var(--color-ash-hairline);">
+        <div style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; color: var(--color-stone-neutral); font-weight: 700; margin-bottom: 0.75rem; letter-spacing: 0.06em;">
+          1. Adım &mdash; Kayıt Rolünüzü Seçiniz
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;" id="role-selector-container">
+          <!-- Student Option -->
+          <div id="role-tab-student" onclick="setRegistrationRole('STUDENT')" style="cursor: pointer; padding: 1.15rem 1.4rem; border-radius: var(--radius-lg); border: 2px solid var(--ambient-emerald-deep); background: #ffffff; box-shadow: 0 4px 14px rgba(0, 107, 84, 0.35); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); display: flex; align-items: center; gap: 1rem;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--ambient-emerald-deep); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; color: var(--color-forest-abyss); flex-shrink: 0;">
+              🎓
+            </div>
+            <div>
+              <div style="font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; color: var(--color-forest-abyss);">
+                Öğrenci (Student)
+              </div>
+              <div style="font-size: 0.8rem; color: var(--color-stone-neutral); margin-top: 2px;">
+                Beklenen mezuniyet yılı ile doğrudan kayıt
+              </div>
+            </div>
+            <div class="active-indicator" style="margin-left: auto; width: 12px; height: 12px; border-radius: 50%; background: var(--color-univ-emerald);"></div>
+          </div>
+
+          <!-- Alumni Option -->
+          <div id="role-tab-alumni" onclick="setRegistrationRole('ALUMNI')" style="cursor: pointer; padding: 1.15rem 1.4rem; border-radius: var(--radius-lg); border: 1.5px solid rgba(209, 213, 219, 0.8); background: rgba(255, 255, 255, 0.6); transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); display: flex; align-items: center; gap: 1rem;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(243, 244, 246, 0.9); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; color: var(--color-forest-abyss); flex-shrink: 0;">
+              🏛️
+            </div>
+            <div>
+              <div style="font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; color: var(--color-forest-abyss);">
+                Mezun (Alumni)
+              </div>
+              <div style="font-size: 0.8rem; color: var(--color-stone-neutral); margin-top: 2px;">
+                Mezuniyet yılı ve kariyer bilgileri ile doğrudan kayıt
+              </div>
+            </div>
+            <div class="active-indicator" style="margin-left: auto; width: 12px; height: 12px; border-radius: 50%; background: transparent; border: 1.5px solid #cbd5e1;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback Area -->
+      <div style="padding: 1.5rem 2.5rem 0;" id="feedback-alert-area">
+        <div id="register-alert" style="display: none;" class="alert"></div>
+      </div>
+
+      <!-- Form Body -->
+      <div style="padding: 2rem 2.5rem 2.5rem;" id="form-container">
+        <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)">
+          <input type="hidden" id="roleInput" name="role" value="STUDENT">
+
+          <!-- Section 1 -->
+          <div style="margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; background: var(--color-forest-abyss); color: var(--ambient-emerald-deep); padding: 0.18rem 0.55rem; border-radius: 6px;">01</span>
+              <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--color-forest-abyss); margin: 0;">
+                Temel Kimlik ve Hesap Bilgileri
+              </h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+              <div class="form-group" style="grid-column: span 2;">
+                <label class="form-label" for="fullName">Ad Soyad (Tam İsim) *</label>
+                <input type="text" id="fullName" name="fullName" required class="form-control" placeholder="Örn: Ayşe Kaya" autocomplete="name" oninput="validateFormInputs()">
+                <div class="form-text">Üniversite kayıtlarınızda yer alan ad ve soyadınız.</div>
+              </div>
+
+              <div class="form-group" style="grid-column: span 2;">
+                <label class="form-label" for="email">E-Posta Adresi *</label>
+                <input type="email" id="email" name="email" required class="form-control" placeholder="ornek@ogr.iu.edu.tr veya ornek@alumni.iu.edu.tr" autocomplete="email" oninput="validateFormInputs()">
+                <div class="form-text">Üniversite uzantılı veya aktif şahsi e-posta adresiniz.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="password">Şifre *</label>
+                <div style="position: relative;">
+                  <input type="password" id="password" name="password" required minlength="6" class="form-control" placeholder="En az 6 karakter" autocomplete="new-password" oninput="checkPasswordStrength()" style="padding-right: 2.75rem;">
+                  <button type="button" onclick="togglePasswordVisibility('password', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-stone-neutral); padding: 4px;">👁️</button>
+                </div>
+                <div id="password-strength-bar" style="height: 4px; border-radius: 2px; margin-top: 6px; background: #e2e8f0; transition: all 0.3s;"></div>
+                <div id="password-strength-text" style="font-size: 0.74rem; font-family: var(--font-mono); color: var(--color-stone-neutral); margin-top: 3px;"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="confirmPassword">Şifre Tekrarı *</label>
+                <div style="position: relative;">
+                  <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" class="form-control" placeholder="Şifrenizi tekrar giriniz" autocomplete="new-password" oninput="checkPasswordMatch()" style="padding-right: 2.75rem;">
+                  <button type="button" onclick="togglePasswordVisibility('confirmPassword', this)" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; font-size: 1.1rem; cursor: pointer; color: var(--color-stone-neutral); padding: 4px;">👁️</button>
+                </div>
+                <div id="password-match-text" style="font-size: 0.74rem; font-family: var(--font-mono); margin-top: 3px;"></div>
+              </div>
+
+              <div class="form-group" style="grid-column: span 2;">
+                <label class="form-label" for="department">Üniversite Bölümü *</label>
+                <select id="department" name="department" class="form-select" required onchange="validateFormInputs()">
+                  <option value="">-- Bölümünüzü Seçiniz --</option>
+                  <option value="Yönetim Bilişim Sistemleri">Yönetim Bilişim Sistemleri</option>
+                  <option value="Bilgisayar Mühendisliği">Bilgisayar Mühendisliği</option>
+                  <option value="Yazılım Mühendisliği">Yazılım Mühendisliği</option>
+                  <option value="Elektrik-Elektronik Mühendisliği">Elektrik-Elektronik Mühendisliği</option>
+                  <option value="Endüstri Mühendisliği">Endüstri Mühendisliği</option>
+                  <option value="İşletme">İşletme</option>
+                  <option value="İktisat">İktisat</option>
+                  <option value="Hukuk">Hukuk</option>
+                  <option value="İletişim Fakültesi">İletişim Fakültesi</option>
+                  <option value="İstanbul Tıp Fakültesi">İstanbul Tıp Fakültesi</option>
+                  <option value="Diğer">Diğer / Lisansüstü Program</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Dinamik Rol Alanları -->
+          <div style="margin-bottom: 2rem; padding: 1.5rem; border-radius: var(--radius-lg); background: rgba(0, 107, 84, 0.35); border: 1.5px dashed var(--ambient-emerald-deep);">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); padding: 0.18rem 0.55rem; border-radius: 6px; border: 1px solid var(--color-forest-abyss);">02</span>
+              <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--color-forest-abyss); margin: 0;" id="dynamic-section-title">
+                Öğrenim &amp; Mezuniyet Bilgileri
+              </h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr; gap: 1.25rem;">
+              <div class="form-group" id="grad-year-group">
+                <label class="form-label" for="graduationYear" id="gradYearLabel">Beklenen Mezuniyet Yılı *</label>
+                <select id="graduationYear" name="graduationYear" class="form-select" required onchange="validateFormInputs()"></select>
+                <div class="form-text" id="gradYearHelp">Lisans/lisansüstü eğitiminizi tamamlamayı hedeflediğiniz yıl.</div>
+              </div>
+
+              <!-- Alumni Career Group -->
+              <div id="alumni-career-group" style="display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 0.25rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="currentCompany">Mevcut Şirket / Kurum (Opsiyonel)</label>
+                    <input type="text" id="currentCompany" name="currentCompany" class="form-control" placeholder="Örn: Trendyol Tech, Havelsan, Google">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="currentPosition">Mevcut Pozisyon / Görev (Opsiyonel)</label>
+                    <input type="text" id="currentPosition" name="currentPosition" class="form-control" placeholder="Örn: Frontend Engineer, Product Manager">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Opsiyonel Alanlar -->
+          <div style="margin-bottom: 2rem;">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+              <span style="font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700; background: #e2e8f0; color: #334155; padding: 0.18rem 0.55rem; border-radius: 6px;">03</span>
+              <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--color-forest-abyss); margin: 0;">
+                İsteğe Bağlı Profil Detayları
+              </h2>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+              <div class="form-group">
+                <label class="form-label" for="studentNumber">Öğrenci Numarası (Varsa)</label>
+                <input type="text" id="studentNumber" name="studentNumber" class="form-control" placeholder="Örn: 1301010045" style="font-family: var(--font-mono);">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="linkedinUrl">LinkedIn Profil Bağlantısı</label>
+                <input type="url" id="linkedinUrl" name="linkedinUrl" class="form-control" placeholder="https://linkedin.com/in/profiliniz">
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: KVKK -->
+          <div style="margin-bottom: 2.25rem; padding: 1.35rem 1.6rem; border-radius: var(--radius-lg); background: #ffffff; border: 1.5px solid var(--color-forest-abyss);">
+            <label style="display: flex; align-items: flex-start; gap: 0.85rem; cursor: pointer;">
+              <input type="checkbox" id="kvkkAccepted" name="kvkkAccepted" required onchange="handleKvkkToggle()" style="width: 20px; height: 20px; margin-top: 3px; accent-color: var(--color-univ-emerald); cursor: pointer; flex-shrink: 0;">
+              <span style="font-size: 0.92rem; color: var(--color-carbon-ink); line-height: 1.5;">
+                <strong>6698 Sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</strong> uyarınca hazırlanan 
+                <a href="javascript:void(0)" onclick="openKvkkModal(event)" style="color: var(--color-univ-emerald); font-weight: 700; text-decoration: underline;">Açık Rıza ve Aydınlatma Metni'ni</a> 
+                okudum, anladım. Kayıt bilgilerimin alumni ağında profilimin açılması ve topluluk içi etkileşim amacıyla işlenmesini onaylıyorum. *
+              </span>
+            </label>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <button type="submit" id="submitRegisterBtn" class="pill-btn btn-primary" disabled style="padding: 0.95rem 2rem; font-size: 1.08rem; font-weight: 800; border-radius: var(--radius-pill); cursor: not-allowed; opacity: 0.6; display: flex; align-items: center; justify-content: center; gap: 0.5rem; transition: all 0.25s;">
+              <span id="btn-text">🚀 Hesabımı Oluştur ve Kayıt Ol</span>
+              <span id="btn-spinner" style="display: none; width: 18px; height: 18px; border: 2.5px solid var(--color-forest-abyss); border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite;"></span>
+            </button>
+            <div style="text-align: center; font-size: 0.88rem; color: var(--color-stone-neutral);">
+              Zaten hesabınız var mı? <a href="/login" style="color: var(--color-univ-emerald); font-weight: 700;">Giriş Yap &rarr;</a>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation Screen -->
+      <div id="confirmation-card" style="display: none; padding: 3rem 2.5rem; text-align: center;">
+        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--ambient-emerald-deep) 0%, #10b981 100%); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: var(--color-forest-abyss);">
+          ✓
+        </div>
+        <div class="parenthetical-eyebrow" style="margin-bottom: 0.5rem;">
+          <span>(S)uccess</span> &middot; Registration Completed
+        </div>
+        <h2 style="font-family: var(--font-display); font-size: 2rem; font-weight: 900; color: var(--color-forest-abyss); margin-bottom: 0.75rem;">
+          Tebrikler, Kaydınız Başarıyla Tamamlandı!
+        </h2>
+        <div style="display: inline-block; padding: 0.4rem 1.2rem; border-radius: var(--radius-pill); background: rgba(16, 185, 129, 0.15); border: 1.5px solid #10b981; color: #065f46; font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700; margin-bottom: 1.5rem;">
+          ✅ HESAP DURUMU: AKTİF (VERIFIED)
+        </div>
+        <p style="color: var(--color-warm-ink); font-size: 1rem; max-width: 580px; margin: 0 auto 2rem; line-height: 1.6;">
+          Hesabınız başarıyla oluşturuldu ve doğrudan aktif edildi. İstanbul Üniversitesi CONNEXT mezun ve öğrenci topluluğuna hoş geldiniz!
+        </p>
+
+        <div style="max-width: 540px; margin: 0 auto 2.5rem; background: #ffffff; border: 1.5px solid var(--color-ash-hairline); border-radius: var(--radius-lg); padding: 1.5rem; text-align: left; font-size: 0.9rem;">
+          <div style="display: flex; justify-content: space-between; padding-bottom: 0.6rem; border-bottom: 1px solid #f1f5f9;">
+            <span style="color: var(--color-stone-neutral);">Ad Soyad:</span>
+            <strong id="conf-name" style="color: var(--color-forest-abyss);">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9;">
+            <span style="color: var(--color-stone-neutral);">E-Posta:</span>
+            <strong id="conf-email" style="color: var(--color-forest-abyss);">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9;">
+            <span style="color: var(--color-stone-neutral);">Kayıt Rolü:</span>
+            <strong id="conf-role" style="color: var(--color-forest-abyss);">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9;">
+            <span style="color: var(--color-stone-neutral);">Bölüm:</span>
+            <strong id="conf-dept" style="color: var(--color-forest-abyss);">-</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding-top: 0.6rem;">
+            <span style="color: var(--color-stone-neutral);">Mezuniyet Yılı:</span>
+            <strong id="conf-year" style="font-family: var(--font-mono); color: var(--color-univ-emerald);">-</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <a href="/login" class="pill-btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 0.95rem;">🔑 Giriş Yap</a>
+          <a href="/users" class="pill-btn" style="padding: 0.75rem 1.75rem; font-size: 0.95rem; background: #ffffff;">👥 Kullanıcı Listesini Gör</a>
+          <a href="/" class="pill-btn" style="padding: 0.75rem 1.75rem; font-size: 0.95rem; background: #ffffff;">🏠 Ana Sayfaya Dön</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- KVKK Modal -->
+  <div id="kvkkModal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(5, 35, 38, 0.65); backdrop-filter: blur(10px); z-index: 2000; align-items: center; justify-content: center; padding: 1.5rem;">
+    <div style="background: #ffffff; max-width: 680px; width: 100%; border-radius: var(--radius-xl); border: 2px solid var(--color-forest-abyss); overflow: hidden; max-height: 85vh; display: flex; flex-direction: column;">
+      <div style="padding: 1.25rem 2rem; background: var(--color-forest-abyss); color: #ffffff; display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800;">📜 KVKK Açık Rıza ve Aydınlatma Metni</div>
+        <button onclick="closeKvkkModal()" style="background: transparent; border: none; color: #ffffff; font-size: 1.4rem; cursor: pointer;">&times;</button>
+      </div>
+      <div style="padding: 2rem; overflow-y: auto; font-size: 0.92rem; line-height: 1.65; color: var(--color-warm-ink);">
+        <h3 style="font-size: 1.05rem; color: var(--color-forest-abyss); margin-bottom: 0.5rem;">1. Veri Sorumlusunun Kimliği</h3>
+        <p style="margin-bottom: 1rem;">6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, İstanbul Üniversitesi Alumni Takip Sistemi (CONNEXT) olarak, kişisel verilerinizi mevzuata uygun şekilde işlemekteyiz.</p>
+        <h3 style="font-size: 1.05rem; color: var(--color-forest-abyss); margin-bottom: 0.5rem;">2. İşlenen Kişisel Veriler ve Toplama Amacı</h3>
+        <p style="margin-bottom: 1rem;">Kayıt esnasında alınan Ad, Soyad, E-Posta, Üniversite Bölümü ve Mezuniyet/Beklenen Mezuniyet Yılı verileri; üyeliğinizin oluşturulması, topluluk iletişiminin sağlanması ve platform içi kariyer/mentörlük etkileşimlerinin yürütülmesi amacıyla işlenmektedir.</p>
+        <h3 style="font-size: 1.05rem; color: var(--color-forest-abyss); margin-bottom: 0.5rem;">3. Veri Güvenliği ve Gizlilik</h3>
+        <p>Verileriniz yüksek güvenlikli standartlarla korunmakta olup, yasal yükümlülükler haricinde üçüncü şahıslara veya reklam ortaklarına aktarılmaz.</p>
+      </div>
+      <div style="padding: 1.25rem 2rem; background: #f8fafc; border-top: 1px solid var(--color-ash-hairline); display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button onclick="closeKvkkModal()" class="pill-btn" style="padding: 0.5rem 1.25rem; font-size: 0.88rem; background: #ffffff;">Kapat</button>
+        <button onclick="acceptKvkkFromModal()" class="pill-btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.88rem; font-weight: 800;">✓ Okudum ve Onaylıyorum</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRole = 'STUDENT';
+    document.addEventListener('DOMContentLoaded', () => { populateGraduationYears(currentRole); });
+
+    function setRegistrationRole(role) {
+      currentRole = role;
+      document.getElementById('roleInput').value = role;
+      const studentTab = document.getElementById('role-tab-student');
+      const alumniTab = document.getElementById('role-tab-alumni');
+      const dynamicTitle = document.getElementById('dynamic-section-title');
+      const gradLabel = document.getElementById('gradYearLabel');
+      const gradHelp = document.getElementById('gradYearHelp');
+      const careerGroup = document.getElementById('alumni-career-group');
+
+      if (role === 'STUDENT') {
+        studentTab.style.borderColor = 'var(--ambient-emerald-deep)';
+        studentTab.style.background = '#ffffff';
+        studentTab.querySelector('.active-indicator').style.background = 'var(--color-univ-emerald)';
+        alumniTab.style.borderColor = 'rgba(209, 213, 219, 0.8)';
+        alumniTab.style.background = 'rgba(255, 255, 255, 0.6)';
+        alumniTab.querySelector('.active-indicator').style.background = 'transparent';
+
+        dynamicTitle.innerText = 'Öğrenim & Beklenen Mezuniyet Bilgileri';
+        gradLabel.innerText = 'Beklenen Mezuniyet Yılı *';
+        gradHelp.innerText = 'Lisans/lisansüstü eğitiminizi tamamlamayı hedeflediğiniz yıl.';
+        careerGroup.style.display = 'none';
+        populateGraduationYears('STUDENT');
+      } else {
+        alumniTab.style.borderColor = 'var(--ambient-emerald-deep)';
+        alumniTab.style.background = '#ffffff';
+        alumniTab.querySelector('.active-indicator').style.background = 'var(--color-univ-emerald)';
+        studentTab.style.borderColor = 'rgba(209, 213, 219, 0.8)';
+        studentTab.style.background = 'rgba(255, 255, 255, 0.6)';
+        studentTab.querySelector('.active-indicator').style.background = 'transparent';
+
+        dynamicTitle.innerText = 'Mezuniyet & Kariyer Bilgileri';
+        gradLabel.innerText = 'Mezuniyet Yılı *';
+        gradHelp.innerText = 'Üniversiteden resmi olarak mezun olduğunuz yıl.';
+        careerGroup.style.display = 'block';
+        populateGraduationYears('ALUMNI');
+      }
+      validateFormInputs();
+    }
+
+    function populateGraduationYears(role) {
+      const select = document.getElementById('graduationYear');
+      const currentYear = new Date().getFullYear();
+      select.innerHTML = '<option value="">-- Yıl Seçiniz --</option>';
+      if (role === 'STUDENT') {
+        for (let y = currentYear; y <= currentYear + 8; y++) select.innerHTML += `<option value="${y}">${y}</option>`;
+      } else {
+        for (let y = currentYear; y >= 1970; y--) select.innerHTML += `<option value="${y}">${y}</option>`;
+      }
+    }
+
+    function togglePasswordVisibility(id, btn) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') { input.type = 'text'; btn.innerText = '🙈'; }
+      else { input.type = 'password'; btn.innerText = '👁️'; }
+    }
+
+    function checkPasswordStrength() {
+      const val = document.getElementById('password').value;
+      const bar = document.getElementById('password-strength-bar');
+      const text = document.getElementById('password-strength-text');
+      if (!val) { bar.style.width = '0%'; text.innerText = ''; return; }
+      let score = 0;
+      if (val.length >= 6) score += 25;
+      if (val.length >= 10) score += 25;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 25;
+      if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score += 25;
+      bar.style.width = score + '%';
+      if (score <= 25) { bar.style.background = '#ef4444'; text.innerText = 'Zayıf şifre'; text.style.color = '#ef4444'; }
+      else if (score <= 50) { bar.style.background = '#f59e0b'; text.innerText = 'Orta şifre'; text.style.color = '#f59e0b'; }
+      else { bar.style.background = '#10b981'; text.innerText = 'Güçlü şifre ✓'; text.style.color = '#10b981'; }
+      validateFormInputs();
+    }
+
+    function checkPasswordMatch() {
+      const p1 = document.getElementById('password').value;
+      const p2 = document.getElementById('confirmPassword').value;
+      const text = document.getElementById('password-match-text');
+      if (!p2) { text.innerText = ''; return; }
+      if (p1 === p2) { text.innerText = '✓ Şifreler eşleşiyor'; text.style.color = '#10b981'; }
+      else { text.innerText = '⚠ Şifreler eşleşmiyor'; text.style.color = '#ef4444'; }
+      validateFormInputs();
+    }
+
+    function handleKvkkToggle() { validateFormInputs(); }
+
+    function validateFormInputs() {
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const department = document.getElementById('department').value;
+      const gradYear = document.getElementById('graduationYear').value;
+      const kvkk = document.getElementById('kvkkAccepted').checked;
+      const submitBtn = document.getElementById('submitRegisterBtn');
+
+      const isValid = fullName && email && password && password.length >= 6 &&
+                      password === confirmPassword && department && gradYear && kvkk;
+
+      if (isValid) {
+        submitBtn.removeAttribute('disabled');
+        submitBtn.style.cursor = 'pointer';
+        submitBtn.style.opacity = '1';
+      } else {
+        submitBtn.setAttribute('disabled', 'true');
+        submitBtn.style.cursor = 'not-allowed';
+        submitBtn.style.opacity = '0.6';
+      }
+    }
+
+    async function handleRegistrationSubmit(event) {
+      event.preventDefault();
+      const submitBtn = document.getElementById('submitRegisterBtn');
+      const btnText = document.getElementById('btn-text');
+      const btnSpinner = document.getElementById('btn-spinner');
+      const alertBox = document.getElementById('register-alert');
+
+      submitBtn.setAttribute('disabled', 'true');
+      btnText.innerText = 'Kaydediliyor ve Aktif Ediliyor...';
+      btnSpinner.style.display = 'inline-block';
+      alertBox.style.display = 'none';
+
+      const formData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+        confirmPassword: document.getElementById('confirmPassword').value,
+        role: document.getElementById('roleInput').value,
+        department: document.getElementById('department').value,
+        graduationYear: document.getElementById('graduationYear').value,
+        studentNumber: document.getElementById('studentNumber').value.trim(),
+        linkedinUrl: document.getElementById('linkedinUrl').value.trim(),
+        currentCompany: document.getElementById('currentCompany') ? document.getElementById('currentCompany').value.trim() : '',
+        currentPosition: document.getElementById('currentPosition') ? document.getElementById('currentPosition').value.trim() : '',
+        kvkkAccepted: document.getElementById('kvkkAccepted').checked
+      };
+
+      try {
+        const response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          document.getElementById('form-container').style.display = 'none';
+          document.getElementById('feedback-alert-area').style.display = 'none';
+          document.getElementById('role-selector-container').parentElement.style.display = 'none';
+          
+          const confCard = document.getElementById('confirmation-card');
+          confCard.style.display = 'block';
+          document.getElementById('conf-name').innerText = result.data.fullName || formData.fullName;
+          document.getElementById('conf-email').innerText = result.data.email || formData.email;
+          document.getElementById('conf-role').innerText = result.data.role === 'STUDENT' ? 'Öğrenci (Student)' : 'Mezun (Alumni)';
+          document.getElementById('conf-dept').innerText = result.data.department || formData.department;
+          document.getElementById('conf-year').innerText = result.data.graduationYear || formData.graduationYear;
+        } else {
+          alertBox.className = 'alert alert-error';
+          alertBox.style.display = 'flex';
+          alertBox.innerText = `⚠ ${result.message || 'Kayıt sırasında bir hata oluştu.'}`;
+        }
+      } catch (err) {
+        alertBox.className = 'alert alert-error';
+        alertBox.style.display = 'flex';
+        alertBox.innerText = '⚠ Sunucuyla bağlantı kurulamadı. Lütfen tekrar deneyiniz.';
+      } finally {
+        submitBtn.removeAttribute('disabled');
+        btnText.innerText = '🚀 Hesabımı Oluştur ve Kayıt Ol';
+        btnSpinner.style.display = 'none';
+        validateFormInputs();
+      }
+    }
+
+    function openKvkkModal(e) { if (e) e.preventDefault(); document.getElementById('kvkkModal').style.display = 'flex'; }
+    function closeKvkkModal() { document.getElementById('kvkkModal').style.display = 'none'; }
+    function acceptKvkkFromModal() { document.getElementById('kvkkAccepted').checked = true; closeKvkkModal(); validateFormInputs(); }
+  </script>
+
+  <script>
+    async function handleSharedLogout(e) {
+      if (e) e.preventDefault();
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (err) {}
+      localStorage.removeItem('connext_token');
+      localStorage.removeItem('connext_user');
+      window.location.href = '/login?success=' + encodeURIComponent('Başarıyla çıkış yapıldı.');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      let u = null;
+      const storedUserStr = localStorage.getItem('connext_user');
+      if (storedUserStr) {
+        try { u = JSON.parse(storedUserStr); } catch (e) {}
+      }
+
+      if (!u) {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.user) {
+              u = data.user;
+              localStorage.setItem('connext_user', JSON.stringify(u));
+            }
+          }
+        } catch (e) {}
+      }
+
+      const centerMenu = document.getElementById('shared-center-menu');
+      const actions = document.getElementById('shared-nav-actions');
+
+      if (u && (u.fullName || u.email)) {
+        if (centerMenu) {
+          const isAdmin = u.role === 'ADMIN';
+          const curPath = window.location.pathname;
+          centerMenu.innerHTML = `
+            <li><a href="/" class="nav-pill-link ${curPath === '/' ? 'active' : ''}">Ana Sayfa</a></li>
+            <li><a href="/users" class="nav-pill-link ${curPath.startsWith('/users') ? 'active' : ''}">Mezun Rehberi</a></li>
+            <li><a href="/jobs" class="nav-pill-link ${curPath.startsWith('/jobs') ? 'active' : ''}">Kariyer &amp; İlanlar</a></li>
+            <li><a href="/announcements" class="nav-pill-link ${curPath.startsWith('/announcements') ? 'active' : ''}">Duyurular</a></li>
+            ${isAdmin ? `<li><a href="/admin" class="nav-pill-link nav-pill-admin ${curPath.startsWith('/admin') ? 'active' : ''}" id="nav-admin-link">🛡️ Admin Panel</a></li>` : ''}
+          `;
+        }
+
+        if (actions) {
+          let roleBadge = '<span class="badge badge-student" style="background:#D9F2E8;color:#006B54;border:1px solid #A3D9C5;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">ÖĞRENCİ</span>';
+          if (u.role === 'ADMIN') {
+            roleBadge = '<span class="badge badge-admin" style="background:#006B54;color:#FFFFFF;border:1px solid #00513F;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">YÖNETİCİ</span>';
+          } else if (u.role === 'ALUMNI') {
+            roleBadge = '<span class="badge badge-alumni" style="background:rgba(82,168,138,0.2);color:#0C1F1A;border:1px solid #52A88A;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">MEZUN</span>';
+          }
+
+          const profileHref = u.id ? `/users/${u.id}` : '/users';
+          actions.innerHTML = `
+            <div class="nav-user-pill" style="display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);padding:0.32rem 0.85rem;border-radius:100px;border:1px solid rgba(255,255,255,0.75);">
+              <span class="nav-user-name" style="font-size:0.86rem;font-weight:700;color:#0C1F1A;">👤 ${u.fullName || u.email}</span>
+              ${roleBadge}
+              <a href="${profileHref}" style="font-size:0.78rem;font-weight:700;color:#006B54;background:rgba(217,242,232,0.75);border:1px solid rgba(0,107,84,0.2);border-radius:100px;padding:0.18rem 0.65rem;text-decoration:none;white-space:nowrap;">Profilim</a>
+            </div>
+            <a href="/logout" onclick="handleSharedLogout(event)" class="pill-btn pill-ghost" style="padding:0.4rem 1rem;font-size:0.82rem;">Çıkış Yap ↗</a>
+          `;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

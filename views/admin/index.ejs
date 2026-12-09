@@ -1,0 +1,662 @@
+<%- include('../partials/header') %>
+
+<div class="content-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem 1rem;">
+  
+  <!-- Breadcrumb & Eyebrow Header -->
+  <div style="margin-bottom: 2rem;">
+    <div class="parenthetical-eyebrow">
+      <span class="letter-highlight">(A)</span>dmin [system]. &bull; <span>Platform Yönetimi & RBAC Denetimi</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; color: var(--color-forest-abyss); margin: 0 0 0.35rem 0;">
+          Yönetici Kontrol Paneli
+        </h1>
+        <p style="color: var(--color-stone-neutral); font-size: 1rem; margin: 0;">
+          Tüm kullanıcı hesaplarını, sistem rollerini (Student / Alumni / Admin) ve profil verilerini yönetin.
+        </p>
+      </div>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <button onclick="loadAdminDashboard()" class="pill-btn" style="background: rgba(255, 255, 255, 0.7); color: var(--color-forest-abyss); border: 1.5px solid var(--color-ash-hairline); cursor: pointer; padding: 0.55rem 1.15rem; font-size: 0.88rem; font-weight: 600;">
+          🔄 Verileri Yenile
+        </button>
+        <a href="/users/new" class="pill-btn btn-primary" style="padding: 0.55rem 1.25rem; font-size: 0.88rem;">
+          + Yeni Kullanıcı Ekle
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Banner -->
+  <div id="admin-alert-banner" style="display: none; padding: 1rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; backdrop-filter: blur(10px); font-size: 0.92rem; font-weight: 600;"></div>
+
+  <!-- 1. Top Summary Cards (4 Metrik Kartı) -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+    
+    <!-- Toplam Kullanıcı -->
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-left: 4px solid var(--color-forest-abyss);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-stone-neutral); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">
+            Toplam Kullanıcı
+          </div>
+          <div id="stat-total-users" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-forest-abyss);">
+            --
+          </div>
+        </div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(5, 35, 38, 0.08); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+          👥
+        </div>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--color-stone-neutral); margin-top: 0.6rem; display: flex; align-items: center; gap: 0.4rem;">
+        <span style="color: var(--color-univ-emerald); font-weight: 700;">Aktif Hesaplar</span> &bull; <span id="stat-active-count">--</span> aktif
+      </div>
+    </div>
+
+    <!-- Mezun Sayısı -->
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-left: 4px solid var(--color-univ-emerald);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-stone-neutral); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">
+            Kayıtlı Mezun (Alumni)
+          </div>
+          <div id="stat-alumni-count" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-univ-emerald);">
+            --
+          </div>
+        </div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(0, 91, 56, 0.1); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+          🎓
+        </div>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--color-stone-neutral); margin-top: 0.6rem;">
+        İlan verme ve mentörlük ayrıcalıklı
+      </div>
+    </div>
+
+    <!-- Öğrenci Sayısı -->
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-left: 4px solid var(--ambient-emerald-mid); box-shadow: none !important;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-slate-body); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">
+            Aktif Öğrenci (Student)
+          </div>
+          <div id="stat-student-count" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--ambient-emerald-deep);">
+            --
+          </div>
+        </div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--ambient-emerald-light); color: var(--ambient-emerald-deep); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+          🎒
+        </div>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--color-slate-body); margin-top: 0.6rem;">
+        Başvuru ve staj arayışındaki adaylar
+      </div>
+    </div>
+
+    <!-- Yönetici Sayısı -->
+    <div class="card" style="margin-bottom: 0; padding: 1.5rem; border-left: 4px solid var(--ambient-emerald-deep); background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(217,242,232,0.4) 100%); box-shadow: none !important;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-ink-black); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">
+            Sistem Yöneticisi (Admin)
+          </div>
+          <div id="stat-admin-count" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-ink-black);">
+            --
+          </div>
+        </div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--ambient-emerald-deep); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+          🛡️
+        </div>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--color-slate-body); margin-top: 0.6rem;">
+        Tam yetkili platform operatörleri
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 2. Search & Filter Bar Card -->
+  <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;">
+    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+      
+      <!-- Arama -->
+      <div style="flex: 2; min-width: 240px; position: relative;">
+        <span style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1rem; color: var(--color-stone-neutral);">🔍</span>
+        <input 
+          type="text" 
+          id="admin-search-input" 
+          placeholder="İsim veya e-posta ile gerçek zamanlı ara..." 
+          class="form-control"
+          style="padding-left: 2.6rem; border-radius: var(--radius-pill); background: #ffffff;"
+          oninput="handleFilterDebounced()"
+        >
+      </div>
+
+      <!-- Rol Filtresi -->
+      <div style="flex: 1; min-width: 170px;">
+        <select id="admin-role-filter" class="form-select" style="border-radius: var(--radius-pill); background: #ffffff;" onchange="loadUsers()">
+          <option value="">Tüm Sistem Rolleri</option>
+          <option value="ALUMNI">🎓 Mezun (Alumni)</option>
+          <option value="STUDENT">🎒 Öğrenci (Student)</option>
+          <option value="ADMIN">🛡️ Yönetici (Admin)</option>
+        </select>
+      </div>
+
+      <!-- Bölüm Filtresi -->
+      <div style="flex: 1; min-width: 200px;">
+        <select id="admin-dept-filter" class="form-select" style="border-radius: var(--radius-pill); background: #ffffff;" onchange="loadUsers()">
+          <option value="">Tüm Akademik Bölümler</option>
+        </select>
+      </div>
+
+      <!-- Filtre Temizle -->
+      <div>
+        <button onclick="resetFilters()" class="pill-btn" style="background: rgba(255, 255, 255, 0.8); border: 1.5px solid var(--color-ash-hairline); color: var(--color-stone-neutral); padding: 0.65rem 1rem; font-size: 0.88rem; cursor: pointer;">
+          ✕ Temizle
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. Users Management Table Card -->
+  <div class="card" style="padding: 0; overflow: hidden;">
+    <div style="padding: 1.25rem 1.75rem; border-bottom: 1px solid var(--color-ash-hairline); display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.65);">
+      <div>
+        <h2 style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--color-carbon-ink); margin: 0;">
+          Kullanıcı Hesapları & Rol Yönetimi
+        </h2>
+        <span id="users-count-badge" style="font-size: 0.82rem; color: var(--color-stone-neutral); font-family: var(--font-mono);">
+          Yükleniyor...
+        </span>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table" style="margin-bottom: 0;">
+        <thead>
+          <tr>
+            <th>Kullanıcı (Ad Soyad & E-posta)</th>
+            <th>Sistem Rolü</th>
+            <th>Bölüm</th>
+            <th>Mezuniyet</th>
+            <th>Kariyer (Şirket & Pozisyon)</th>
+            <th>Durum</th>
+            <th style="text-align: right;">Aksiyonlar</th>
+          </tr>
+        </thead>
+        <tbody id="admin-users-table-body">
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 3rem; color: var(--color-stone-neutral);">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                <div style="font-size: 2rem;">⏳</div>
+                <div>Kullanıcı verileri yükleniyor, lütfen bekleyiniz...</div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- 4. Edit User Modal (Liquid Glass Drawer) -->
+<div id="edit-user-modal" style="display: none; position: fixed; inset: 0; background: rgba(5, 35, 38, 0.6); backdrop-filter: blur(12px); z-index: 2000; align-items: center; justify-content: center; padding: 1rem;">
+  <div class="card" style="width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; margin: 0; background: #ffffff; border: 1.5px solid rgba(255,255,255,0.9); box-shadow: 0 25px 60px rgba(0,0,0,0.3); border-radius: var(--radius-xl);">
+    
+    <div style="padding: 1.5rem 1.75rem; border-bottom: 1.5px solid var(--color-ash-hairline); display: flex; justify-content: space-between; align-items: center; background: rgba(248, 250, 248, 0.9);">
+      <div>
+        <div class="parenthetical-eyebrow" style="font-size: 0.75rem; margin-bottom: 0.2rem;">
+          <span class="letter-highlight">(E)</span>dit User &bull; <span>RBAC Yönetimi</span>
+        </div>
+        <h3 id="edit-modal-title" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--color-forest-abyss); margin: 0;">
+          Kullanıcı Profilini Düzenle
+        </h3>
+      </div>
+      <button onclick="closeEditModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--color-stone-neutral); line-height: 1;">
+        &times;
+      </button>
+    </div>
+
+    <form id="edit-user-form" onsubmit="handleEditFormSubmit(event)" style="padding: 1.75rem;">
+      <input type="hidden" id="edit-user-id">
+
+      <div id="modal-error-alert" style="display: none; padding: 0.85rem 1.15rem; border-radius: var(--radius-md); background: #fee2e2; border: 1px solid #f87171; color: #991b1b; font-size: 0.88rem; margin-bottom: 1.25rem;"></div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">Ad Soyad (Full Name) *</label>
+          <input type="text" id="edit-full-name" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">E-Posta Adresi *</label>
+          <input type="email" id="edit-email" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Sistem Rolü (Role) *</label>
+          <select id="edit-role" class="form-select" style="font-weight: 700;">
+            <option value="STUDENT">🎒 Öğrenci (STUDENT)</option>
+            <option value="ALUMNI">🎓 Mezun (ALUMNI)</option>
+            <option value="ADMIN">🛡️ Sistem Yöneticisi (ADMIN)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Akademik Bölüm</label>
+          <input type="text" id="edit-department" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mezuniyet Yılı</label>
+          <input type="number" id="edit-graduation-year" class="form-control" min="1950" max="2035">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Öğrenci Numarası</label>
+          <input type="text" id="edit-student-number" class="form-control" placeholder="Örn: 130101001">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Hesap Durumu</label>
+          <select id="edit-is-active" class="form-select">
+            <option value="true">Aktif Hesap</option>
+            <option value="false">Askıya Alınmış / Pasif</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mevcut Şirket</label>
+          <input type="text" id="edit-current-company" class="form-control" placeholder="Örn: Google, Hepsiburada...">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pozisyon / Unvan</label>
+          <input type="text" id="edit-current-position" class="form-control" placeholder="Örn: Senior Software Engineer">
+        </div>
+
+        <div class="form-group" style="grid-column: span 2;">
+          <label class="form-label">LinkedIn Profili URL</label>
+          <input type="url" id="edit-linkedin-url" class="form-control" placeholder="https://linkedin.com/in/username">
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--color-ash-hairline);">
+        <button type="button" onclick="closeEditModal()" class="pill-btn" style="background: rgba(243, 244, 246, 0.9); color: var(--color-carbon-ink); border: 1.5px solid var(--color-ash-hairline); cursor: pointer; padding: 0.6rem 1.25rem;">
+          Vazgeç
+        </button>
+        <button type="submit" id="edit-submit-btn" class="pill-btn btn-primary" style="padding: 0.6rem 1.5rem; cursor: pointer;">
+          Değişiklikleri Kaydet
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 5. Delete Confirmation Modal -->
+<div id="delete-user-modal" style="display: none; position: fixed; inset: 0; background: rgba(5, 35, 38, 0.65); backdrop-filter: blur(12px); z-index: 2000; align-items: center; justify-content: center; padding: 1rem;">
+  <div class="card" style="width: 100%; max-width: 480px; margin: 0; background: #ffffff; border: 1.5px solid rgba(239, 68, 68, 0.4); box-shadow: 0 25px 60px rgba(0,0,0,0.35); border-radius: var(--radius-xl); padding: 1.75rem;">
+    
+    <div style="text-align: center; margin-bottom: 1.25rem;">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 0.75rem;">
+        ⚠️
+      </div>
+      <h3 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--color-forest-abyss); margin: 0 0 0.4rem 0;">
+        Kullanıcıyı Silmek İstiyor musunuz?
+      </h3>
+      <p style="color: var(--color-stone-neutral); font-size: 0.92rem; margin: 0;">
+        Bu işlem kullanıcının hesabını ve bağlı profilini kalıcı olarak silecektir. Bu işlem geri alınamaz.
+      </p>
+    </div>
+
+    <div style="background: #f8faf8; border: 1.5px solid var(--color-ash-hairline); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.5rem;">
+      <div style="font-size: 0.8rem; color: var(--color-stone-neutral); font-family: var(--font-mono); text-transform: uppercase;">Silinecek Hesap:</div>
+      <div id="delete-user-name" style="font-weight: 700; color: var(--color-carbon-ink); font-size: 1.05rem;">--</div>
+      <div id="delete-user-email" style="font-size: 0.88rem; color: var(--color-stone-neutral); font-family: var(--font-mono);">--</div>
+    </div>
+
+    <input type="hidden" id="delete-user-id">
+
+    <div style="display: flex; justify-content: center; gap: 0.75rem;">
+      <button type="button" onclick="closeDeleteModal()" class="pill-btn" style="background: rgba(243, 244, 246, 0.9); color: var(--color-carbon-ink); border: 1.5px solid var(--color-ash-hairline); cursor: pointer; padding: 0.6rem 1.25rem;">
+        Vazgeç
+      </button>
+      <button type="button" id="confirm-delete-btn" onclick="executeDeleteUser()" class="pill-btn" style="background: #dc2626; color: #ffffff; border: 1.5px solid #b91c1c; cursor: pointer; padding: 0.6rem 1.5rem; font-weight: 700; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);">
+        Evet, Hesabı Sil
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Admin Panel JavaScript -->
+<script>
+  let cachedUsers = [];
+  let filterDebounceTimer = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadAdminDashboard();
+  });
+
+  async function loadAdminDashboard() {
+    await Promise.all([
+      loadStats(),
+      loadUsers()
+    ]);
+  }
+
+  // 1. İstatistikleri Getir ve Göster
+  async function loadStats() {
+    try {
+      const res = await fetch('/api/admin/stats');
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = '/?error=Yönetici+paneline+yalnızca+ADMIN+hesapları+erişebilir';
+          return;
+        }
+        throw new Error('İstatistikler alınamadı.');
+      }
+
+      const { data } = await res.json();
+
+      document.getElementById('stat-total-users').textContent = data.totalUsers ?? 0;
+      document.getElementById('stat-alumni-count').textContent = data.roles?.ALUMNI ?? 0;
+      document.getElementById('stat-student-count').textContent = data.roles?.STUDENT ?? 0;
+      document.getElementById('stat-admin-count').textContent = data.roles?.ADMIN ?? 0;
+      document.getElementById('stat-active-count').textContent = data.activeCount ?? data.totalUsers ?? 0;
+
+      // Bölüm dropdown'ını dinamik besle
+      const deptSelect = document.getElementById('admin-dept-filter');
+      const currentSelected = deptSelect.value;
+      deptSelect.innerHTML = '<option value="">Tüm Akademik Bölümler</option>';
+      if (Array.isArray(data.departments)) {
+        data.departments.forEach(dept => {
+          if (dept.name && dept.name !== 'Belirtilmemiş') {
+            const opt = document.createElement('option');
+            opt.value = dept.name;
+            opt.textContent = `${dept.name} (${dept.count})`;
+            if (dept.name === currentSelected) opt.selected = true;
+            deptSelect.appendChild(opt);
+          }
+        });
+      }
+    } catch (err) {
+      console.error('loadStats Hatası:', err);
+    }
+  }
+
+  // 2. Kullanıcı Listesini Getir ve Render Et
+  async function loadUsers() {
+    const search = document.getElementById('admin-search-input')?.value || '';
+    const role = document.getElementById('admin-role-filter')?.value || '';
+    const department = document.getElementById('admin-dept-filter')?.value || '';
+
+    const params = new URLSearchParams();
+    if (search) params.set('search', search);
+    if (role) params.set('role', role);
+    if (department) params.set('department', department);
+
+    try {
+      const res = await fetch(`/api/admin/users?${params.toString()}`);
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          window.location.href = '/?error=Yetkisiz+erişim';
+          return;
+        }
+        throw new Error('Kullanıcı listesi alınamadı.');
+      }
+
+      const data = await res.json();
+      cachedUsers = data.users || [];
+      renderUsersTable(cachedUsers);
+
+      const countBadge = document.getElementById('users-count-badge');
+      if (countBadge) {
+        countBadge.textContent = `${cachedUsers.length} kullanıcı listelendi`;
+      }
+    } catch (err) {
+      console.error('loadUsers Hatası:', err);
+      renderTableError('Kullanıcılar yüklenirken bir hata oluştu.');
+    }
+  }
+
+  function handleFilterDebounced() {
+    clearTimeout(filterDebounceTimer);
+    filterDebounceTimer = setTimeout(() => {
+      loadUsers();
+    }, 280);
+  }
+
+  function resetFilters() {
+    document.getElementById('admin-search-input').value = '';
+    document.getElementById('admin-role-filter').value = '';
+    document.getElementById('admin-dept-filter').value = '';
+    loadUsers();
+  }
+
+  // 3. Tabloyu Ekrana Bas
+  function renderUsersTable(users) {
+    const tbody = document.getElementById('admin-users-table-body');
+    if (!tbody) return;
+
+    if (!users || users.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--color-stone-neutral);">
+            🔍 Seçilen kriterlere uygun kullanıcı bulunamadı.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = users.map(u => {
+      const role = String(u.role || '').toUpperCase();
+      let roleBadge = '';
+      if (role === 'ADMIN') {
+        roleBadge = '<span class="badge badge-admin">🛡️ YÖNETİCİ</span>';
+      } else if (role === 'ALUMNI') {
+        roleBadge = '<span class="badge badge-alumni">🎓 MEZUN</span>';
+      } else {
+        roleBadge = '<span class="badge badge-student">🎒 ÖĞRENCİ</span>';
+      }
+
+      const activeBadge = u.isActive === false
+        ? '<span class="badge badge-inactive">PASİF</span>'
+        : '<span class="badge badge-active">AKTİF</span>';
+
+      const companyPos = u.currentCompany || u.currentPosition
+        ? `<div style="font-weight: 600; color: var(--color-carbon-ink);">${escapeHtml(u.currentPosition || '')}</div>
+           <div style="font-size: 0.8rem; color: var(--color-stone-neutral);">${escapeHtml(u.currentCompany || '')}</div>`
+        : '<span style="color: #9ca3af; font-size: 0.85rem;">—</span>';
+
+      return `
+        <tr id="user-row-${u.id}">
+          <td>
+            <div style="font-weight: 700; color: var(--color-forest-abyss);">${escapeHtml(u.fullName || 'İsimsiz')}</div>
+            <div style="font-size: 0.82rem; color: var(--color-stone-neutral); font-family: var(--font-mono);">${escapeHtml(u.email)}</div>
+          </td>
+          <td>${roleBadge}</td>
+          <td><span style="font-size: 0.88rem;">${escapeHtml(u.department || '—')}</span></td>
+          <td><span style="font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600;">${u.graduationYear || '—'}</span></td>
+          <td>${companyPos}</td>
+          <td>${activeBadge}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <button onclick="openEditModal(${u.id})" class="pill-btn" style="background: rgba(255, 255, 255, 0.85); border: 1.5px solid var(--color-ash-hairline); color: var(--color-univ-emerald); padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-right: 0.35rem;">
+              ✏️ Düzenle
+            </button>
+            <button onclick="openDeleteModal(${u.id})" class="pill-btn" style="background: rgba(254, 242, 242, 0.9); border: 1.5px solid #fecaca; color: #dc2626; padding: 0.35rem 0.75rem; font-size: 0.8rem; font-weight: 700; cursor: pointer;">
+              🗑️ Sil
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function renderTableError(msg) {
+    const tbody = document.getElementById('admin-users-table-body');
+    if (tbody) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 2.5rem; color: #b91c1c;">⚠️ ${escapeHtml(msg)}</td></tr>`;
+    }
+  }
+
+  // 4. Düzenleme Modal Mantığı
+  function openEditModal(userId) {
+    const user = cachedUsers.find(u => u.id === userId);
+    if (!user) return;
+
+    document.getElementById('edit-user-id').value = user.id;
+    document.getElementById('edit-full-name').value = user.fullName || '';
+    document.getElementById('edit-email').value = user.email || '';
+    document.getElementById('edit-role').value = user.role || 'STUDENT';
+    document.getElementById('edit-department').value = user.department || '';
+    document.getElementById('edit-graduation-year').value = user.graduationYear || '';
+    document.getElementById('edit-student-number').value = user.studentNumber || '';
+    document.getElementById('edit-is-active').value = user.isActive === false ? 'false' : 'true';
+    document.getElementById('edit-current-company').value = user.currentCompany || '';
+    document.getElementById('edit-current-position').value = user.currentPosition || '';
+    document.getElementById('edit-linkedin-url').value = user.linkedinUrl || '';
+
+    const errBox = document.getElementById('modal-error-alert');
+    errBox.style.display = 'none';
+    errBox.textContent = '';
+
+    const modal = document.getElementById('edit-user-modal');
+    modal.style.display = 'flex';
+  }
+
+  function closeEditModal() {
+    document.getElementById('edit-user-modal').style.display = 'none';
+  }
+
+  async function handleEditFormSubmit(e) {
+    e.preventDefault();
+    const userId = document.getElementById('edit-user-id').value;
+    const submitBtn = document.getElementById('edit-submit-btn');
+    const errBox = document.getElementById('modal-error-alert');
+
+    const payload = {
+      fullName: document.getElementById('edit-full-name').value.trim(),
+      email: document.getElementById('edit-email').value.trim(),
+      role: document.getElementById('edit-role').value,
+      department: document.getElementById('edit-department').value.trim(),
+      graduationYear: document.getElementById('edit-graduation-year').value ? parseInt(document.getElementById('edit-graduation-year').value, 10) : null,
+      studentNumber: document.getElementById('edit-student-number').value.trim() || null,
+      isActive: document.getElementById('edit-is-active').value === 'true',
+      currentCompany: document.getElementById('edit-current-company').value.trim() || null,
+      currentPosition: document.getElementById('edit-current-position').value.trim() || null,
+      linkedinUrl: document.getElementById('edit-linkedin-url').value.trim() || null
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Kaydediliyor...';
+    errBox.style.display = 'none';
+
+    try {
+      const res = await fetch(`/api/admin/users/${userId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || 'Kullanıcı güncellenemedi.');
+      }
+
+      closeEditModal();
+      showAlertBanner('success', `✅ ${data.message || 'Kullanıcı başarıyla güncellendi.'}`);
+      loadAdminDashboard();
+    } catch (err) {
+      errBox.textContent = `❌ ${err.message}`;
+      errBox.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Değişiklikleri Kaydet';
+    }
+  }
+
+  // 5. Silme Modal Mantığı
+  function openDeleteModal(userId) {
+    const user = cachedUsers.find(u => u.id === userId);
+    if (!user) return;
+
+    document.getElementById('delete-user-id').value = user.id;
+    document.getElementById('delete-user-name').textContent = user.fullName || 'İsimsiz Kullanıcı';
+    document.getElementById('delete-user-email').textContent = user.email || '';
+
+    const modal = document.getElementById('delete-user-modal');
+    modal.style.display = 'flex';
+  }
+
+  function closeDeleteModal() {
+    document.getElementById('delete-user-modal').style.display = 'none';
+  }
+
+  async function executeDeleteUser() {
+    const userId = document.getElementById('delete-user-id').value;
+    const btn = document.getElementById('confirm-delete-btn');
+
+    btn.disabled = true;
+    btn.textContent = 'Siliniyor...';
+
+    try {
+      const res = await fetch(`/api/admin/users/${userId}`, {
+        method: 'DELETE'
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || 'Kullanıcı silinemedi.');
+      }
+
+      closeDeleteModal();
+      showAlertBanner('success', `🗑️ ${data.message || 'Kullanıcı hesabı başarıyla silindi.'}`);
+      loadAdminDashboard();
+    } catch (err) {
+      alert(`Hata: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Evet, Hesabı Sil';
+    }
+  }
+
+  function showAlertBanner(type, message) {
+    const banner = document.getElementById('admin-alert-banner');
+    if (!banner) return;
+
+    if (type === 'success') {
+      banner.style.backgroundColor = 'rgba(240, 253, 244, 0.9)';
+      banner.style.color = '#15803d';
+      banner.style.border = '1.5px solid #86efac';
+    } else {
+      banner.style.backgroundColor = 'rgba(254, 242, 242, 0.9)';
+      banner.style.color = '#b91c1c';
+      banner.style.border = '1.5px solid #fca5a5';
+    }
+
+    banner.textContent = message;
+    banner.style.display = 'block';
+
+    setTimeout(() => {
+      banner.style.display = 'none';
+    }, 4500);
+  }
+
+  function escapeHtml(text) {
+    if (!text) return '';
+    return String(text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,9 +1,13 @@
+import 'dotenv/config';
 import express from 'express';
 import path from 'path';
 import cors from 'cors';
+import cookieParser from 'cookie-parser';
 import methodOverride from 'method-override';
 import { fileURLToPath } from 'url';
-import { loggerMiddleware, notFoundGuardian, serverErrorGuardian } from './middleware/index.js';
+import { loggerMiddleware, notFoundGuardian, serverErrorGuardian, authenticateToken } from './middleware/index.js';
+import domainEventBus from './events/domainEvents.js';
+import mailService, { registerMailEventHandlers } from './services/mail.service.js';
 import directRouter from './routes/direct.routes.js';
 import apiRouter from './routes/index.js';
 import userRoutes from './routes/user.routes.js';
@@ -17,6 +21,13 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
 const app = express();
+app.set('trust proxy', 1);
+
+// Domain Event -> Mailtrap / E-Posta Bildirim Dinleyicilerini Başlat (Idempotent & Non-blocking)
+registerMailEventHandlers(domainEventBus, mailService, {
+  handleUserRegistered: false,
+  handleRoleAssigned: true
+});
 
 // View engine setup (EJS)
 app.set('view engine', 'ejs');
@@ -28,10 +39,12 @@ app.set('views', [
 // Middlewares
 app.use(loggerMiddleware);
 app.use(cors());
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.use(express.static(path.join(rootDir, 'public')));
+app.use(authenticateToken);
 
 // 1. Mount Direct & Informational Routes (/, /about, /hello, /sum, /health)
 app.use('/', directRouter);

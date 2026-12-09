@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetici Paneli (Admin Panel) | CONNEXT</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;0,8..60,900;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ambient-emerald-deep: #006B54;  --color-primary-cta: #006B54; --color-primary-cta-hover: #00513F;
+      --ambient-emerald-mid: #52A88A; 
+      --color-univ-emerald: #005b38;
+      --color-forest-abyss: #0C1F1A; --color-ink-black: #0C1F1A;
+      --color-carbon-ink: #14151c;
+      --color-stone-neutral: #71717a;
+      --color-ash-hairline: rgba(229, 231, 235, 0.7);
+      --glass-bg-card: rgba(255, 255, 255, 0.74);
+      --glass-bg-card-hover: rgba(255, 255, 255, 0.9);
+      --glass-blur-md: blur(24px) saturate(190%);
+      --radius-md: 16px; --radius-form: 16px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+      --font-display: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #A3D9C5 0%, #D9F2E8 28%, #FFFFFF 52%, #52A88A 78%, #006B54 100%); background-attachment: fixed; background-size: cover; background-repeat: no-repeat;
+      color: var(--color-carbon-ink);
+      min-height: 100vh;
+    }
+
+    .card {
+      background: var(--glass-bg-card);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-lg);
+      backdrop-filter: var(--glass-blur-md);
+      box-shadow: none !important;
+      transition: all 0.25s;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--ambient-emerald-deep);
+      color: var(--color-forest-abyss);
+      border: 1.5px solid var(--color-forest-abyss);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 4px 14px rgba(0, 107, 84, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-alumni { background-color: rgba(220, 252, 231, 0.85); color: var(--color-univ-emerald); border: 1px solid #86efac; }
+    .badge-student { background-color: rgba(217, 242, 232, 0.5); color: #006B54; border: 1px solid #52A88A; }
+    .badge-admin { background-color: var(--color-forest-abyss); color: var(--ambient-emerald-deep); border: 1px solid var(--color-forest-abyss); }
+    .badge-active { background-color: rgba(220, 252, 231, 0.85); color: #15803d; border: 1px solid #86efac; }
+    .badge-inactive { background-color: rgba(254, 226, 226, 0.85); color: #b91c1c; border: 1px solid #fca5a5; }
+
+    .form-control, .form-select {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(209, 213, 219, 0.8);
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #ffffff;
+      outline: none;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--ambient-emerald-deep);
+      box-shadow: 0 0 0 3px rgba(0, 107, 84, 0.35);
+    }
+
+    .table-responsive { overflow-x: auto; width: 100%; }
+    .table { width: 100%; border-collapse: collapse; text-align: left; }
+    .table th {
+      padding: 0.95rem 1.35rem;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-stone-neutral);
+      border-bottom: 1.5px solid var(--color-ash-hairline);
+      background-color: rgba(251, 252, 251, 0.6);
+    }
+    .table td {
+      padding: 1.05rem 1.35rem;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--color-ash-hairline);
+      vertical-align: middle;
+    }
+    .table tr:hover td { background-color: rgba(255, 255, 255, 0.6); }
+  
+    /* ==========================================================================
+       Dynamic Role-Based 3-Column Glass Navbar (design.md Section 6.1)
+       ========================================================================== */
+    .navbar-outer-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 1000;
+      padding: 0 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .connext-navbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      box-shadow: none !important;
+      transition: all 0.25s ease;
+    }
+
+    .connext-navbar:hover {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(0, 107, 84, 0.25);
+    }
+
+    .nav-col-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #0C1F1A;
+    }
+
+    .nav-logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #006B54;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-brand-group:hover .nav-logo-box {
+      transform: scale(1.06);
+    }
+
+    .nav-brand-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0C1F1A;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: #4A615B;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .nav-col-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pill-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      padding: 4px 6px;
+      margin: 0;
+      list-style: none;
+      box-shadow: none !important;
+    }
+
+    .nav-pill-link {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #4A615B;
+      text-decoration: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 100px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .nav-pill-link:hover {
+      color: #006B54;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-pill-link.active {
+      color: #006B54;
+      background: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-pill-admin {
+      background: #006B54 !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-col-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .nav-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.32rem 0.85rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: none !important;
+    }
+
+    .nav-user-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0C1F1A;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pill-btn, .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      color: #0C1F1A;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover, .btn-pill:hover {
+      background: #FFFFFF;
+      border-color: #006B54;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #006B54 !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      font-weight: 700 !important;
+      border-radius: 100px !important;
+      box-shadow: none !important;
+    }
+
+    .btn-primary:hover {
+      background: #00513F !important;
+    }
+
+    .pill-ghost {
+      background: transparent !important;
+      border: 1px solid rgba(0, 107, 84, 0.25) !important;
+      color: #0C1F1A !important;
+    }
+
+    .pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border-color: #006B54 !important;
+    }
+
+    @media (max-width: 960px) {
+      .connext-navbar {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        border-radius: 24px;
+      }
+      .nav-col-left, .nav-col-center, .nav-col-right {
+        justify-content: center;
+      }
+      .nav-pill-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Floating Nav -->
+  <!-- Dynamic Role-Based 3-Column Glass Navbar -->
+  <div class="navbar-outer-wrapper">
+    <header class="connext-navbar" id="main-glass-navbar">
+      
+      <!-- Left Column: Brand (1fr) -->
+      <div class="nav-col-left">
+        <a href="/" class="nav-brand-group">
+          <div class="nav-logo-box" title="İstanbul Üniversitesi Alumni">🎓</div>
+          <div>
+            <div class="nav-brand-title">Alumly</div>
+            <div class="nav-brand-subtitle">İSTANBUL ÜNİVERSİTESİ</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center Column: Floating Frosted Pill Menu (auto) -->
+      <div class="nav-col-center">
+        <ul class="nav-pill-menu" id="shared-center-menu">
+          <li><a href="/" class="nav-pill-link ">Ana Sayfa</a></li>
+          <li><a href="/about" class="nav-pill-link ">Hakkında</a></li>
+        </ul>
+      </div>
+
+      <!-- Right Column: Contextual Auth Actions (1fr) -->
+      <div class="nav-col-right" id="shared-nav-actions">
+        <div id="shared-guest-container" style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="/login" class="pill-btn pill-ghost" id="nav-login-link">Giriş Yap</a>
+          <a href="/register" class="pill-btn btn-primary" id="nav-register-link">Kayıt Ol ↗</a>
+        </div>
+      </div>
+
+    </header>
+  </div>
+
+  <div class="content-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1rem 1.25rem 3rem 1.25rem;">
+    
+    <!-- Title Area -->
+    <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--color-univ-emerald); margin-bottom: 0.35rem;">
+          <span style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); padding: 0 4px; border-radius: 4px; font-weight: 800;">(A)</span>dmin [system].
+        </div>
+        <h1 style="font-family: var(--font-display); font-size: 2.3rem; font-weight: 900; color: var(--color-forest-abyss); margin: 0 0 0.4rem 0;">
+          Yönetici Kontrol Paneli
+        </h1>
+        <p style="color: var(--color-stone-neutral); margin: 0; font-size: 0.95rem;">
+          Platform istatistiklerini izleyin, kullanıcı hesaplarını düzenleyin ve sistem rollerini yönetin.
+        </p>
+      </div>
+      <div>
+        <button onclick="loadAdminDashboard()" class="pill-btn" style="background: #ffffff; border: 1.5px solid var(--color-ash-hairline); padding: 0.55rem 1.15rem; cursor: pointer;">
+          🔄 Yenile
+        </button>
+      </div>
+    </div>
+
+    <!-- Alert Banner -->
+    <div id="admin-alert-banner" style="display: none; padding: 1rem 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; font-weight: 600;"></div>
+
+    <!-- 1. Top Summary Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
+      <div class="card" style="padding: 1.5rem; border-left: 4px solid var(--color-forest-abyss);">
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-stone-neutral); text-transform: uppercase;">Toplam Kullanıcı</div>
+        <div id="stat-total-users" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-forest-abyss);">--</div>
+      </div>
+      <div class="card" style="padding: 1.5rem; border-left: 4px solid var(--color-univ-emerald);">
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-stone-neutral); text-transform: uppercase;">Mezun (Alumni)</div>
+        <div id="stat-alumni-count" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-univ-emerald);">--</div>
+      </div>
+      <div class="card" style="padding: 1.5rem; border-left: 4px solid var(--ambient-emerald-mid);">
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-stone-neutral); text-transform: uppercase;">Öğrenci (Student)</div>
+        <div id="stat-student-count" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: #006B54;">--</div>
+      </div>
+      <div class="card" style="padding: 1.5rem; border-left: 4px solid var(--ambient-emerald-deep);">
+        <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-stone-neutral); text-transform: uppercase;">Yönetici (Admin)</div>
+        <div id="stat-admin-count" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-forest-abyss);">--</div>
+      </div>
+    </div>
+
+    <!-- 2. Search & Filter Bar -->
+    <div class="card" style="padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;">
+      <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <div style="flex: 2; min-width: 240px;">
+          <input type="text" id="admin-search-input" placeholder="🔍 İsim veya e-posta ile ara..." class="form-control" oninput="handleFilterDebounced()">
+        </div>
+        <div style="flex: 1; min-width: 170px;">
+          <select id="admin-role-filter" class="form-select" onchange="loadUsers()">
+            <option value="">Tüm Sistem Rolleri</option>
+            <option value="ALUMNI">Mezun (ALUMNI)</option>
+            <option value="STUDENT">Öğrenci (STUDENT)</option>
+            <option value="ADMIN">Yönetici (ADMIN)</option>
+          </select>
+        </div>
+        <div style="flex: 1; min-width: 200px;">
+          <select id="admin-dept-filter" class="form-select" onchange="loadUsers()">
+            <option value="">Tüm Akademik Bölümler</option>
+          </select>
+        </div>
+        <div>
+          <button onclick="resetFilters()" class="pill-btn" style="background: #fff; border: 1.5px solid var(--color-ash-hairline); padding: 0.65rem 1rem; cursor: pointer;">
+            ✕ Temizle
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Users Table -->
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div class="table-responsive">
+        <table class="table" style="margin: 0;">
+          <thead>
+            <tr>
+              <th>Kullanıcı (Ad Soyad & E-posta)</th>
+              <th>Sistem Rolü</th>
+              <th>Bölüm</th>
+              <th>Mezuniyet</th>
+              <th>Kariyer (Şirket & Pozisyon)</th>
+              <th>Durum</th>
+              <th style="text-align: right;">Aksiyonlar</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-table-body">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 2.5rem; color: var(--color-stone-neutral);">Yükleniyor...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="edit-user-modal" style="display: none; position: fixed; inset: 0; background: rgba(5,35,38,0.6); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; padding: 1rem;">
+    <div class="card" style="width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; background: #fff; padding: 1.75rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <h3 style="font-family: var(--font-display); margin: 0; font-size: 1.4rem;">Kullanıcı Profilini Düzenle</h3>
+        <button onclick="closeEditModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+      </div>
+      <form id="edit-user-form" onsubmit="handleEditFormSubmit(event)">
+        <input type="hidden" id="edit-user-id">
+        <div id="modal-error-alert" style="display: none; padding: 0.75rem; background: #fee2e2; color: #991b1b; border-radius: 6px; margin-bottom: 1rem;"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem;">
+          <div style="grid-column: span 2;">
+            <label style="font-weight: 700; font-size: 0.85rem;">Ad Soyad *</label>
+            <input type="text" id="edit-full-name" class="form-control" required>
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">E-Posta *</label>
+            <input type="email" id="edit-email" class="form-control" required>
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Sistem Rolü *</label>
+            <select id="edit-role" class="form-select">
+              <option value="STUDENT">Öğrenci (STUDENT)</option>
+              <option value="ALUMNI">Mezun (ALUMNI)</option>
+              <option value="ADMIN">Yönetici (ADMIN)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Bölüm</label>
+            <input type="text" id="edit-department" class="form-control">
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Mezuniyet Yılı</label>
+            <input type="number" id="edit-graduation-year" class="form-control">
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Öğrenci No</label>
+            <input type="text" id="edit-student-number" class="form-control">
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Hesap Durumu</label>
+            <select id="edit-is-active" class="form-select">
+              <option value="true">Aktif</option>
+              <option value="false">Pasif</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Mevcut Şirket</label>
+            <input type="text" id="edit-current-company" class="form-control">
+          </div>
+          <div>
+            <label style="font-weight: 700; font-size: 0.85rem;">Pozisyon / Unvan</label>
+            <input type="text" id="edit-current-position" class="form-control">
+          </div>
+          <div style="grid-column: span 2;">
+            <label style="font-weight: 700; font-size: 0.85rem;">LinkedIn URL</label>
+            <input type="url" id="edit-linkedin-url" class="form-control">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem;">
+          <button type="button" onclick="closeEditModal()" class="pill-btn" style="background: #e5e7eb; padding: 0.55rem 1.15rem; cursor: pointer;">Vazgeç</button>
+          <button type="submit" id="edit-submit-btn" class="pill-btn btn-primary" style="padding: 0.55rem 1.35rem; cursor: pointer;">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div id="delete-user-modal" style="display: none; position: fixed; inset: 0; background: rgba(5,35,38,0.65); backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center; padding: 1rem;">
+    <div class="card" style="width: 100%; max-width: 440px; background: #fff; padding: 1.75rem; text-align: center;">
+      <div style="font-size: 2rem; margin-bottom: 0.5rem;">⚠️</div>
+      <h3 style="margin: 0 0 0.5rem 0; font-family: var(--font-display);">Kullanıcı Silme Onayı</h3>
+      <p style="color: var(--color-stone-neutral); font-size: 0.9rem; margin-bottom: 1.25rem;">
+        <strong id="delete-user-name"></strong> kullanıcısını kalıcı olarak silmek istediğinizden emin misiniz?
+      </p>
+      <input type="hidden" id="delete-user-id">
+      <div style="display: flex; justify-content: center; gap: 0.75rem;">
+        <button onclick="closeDeleteModal()" class="pill-btn" style="background: #e5e7eb; padding: 0.55rem 1.15rem; cursor: pointer;">İptal</button>
+        <button id="confirm-delete-btn" onclick="executeDeleteUser()" class="pill-btn" style="background: #dc2626; color: #fff; padding: 0.55rem 1.35rem; cursor: pointer;">Evet, Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cachedUsers = [];
+    let filterDebounceTimer = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Auth Guard Kontrolü
+      try {
+        const meRes = await fetch('/api/auth/me');
+        if (!meRes.ok) {
+          window.location.href = '/login?redirect=/admin';
+          return;
+        }
+        const meData = await meRes.json();
+        if (!meData.user || meData.user.role !== 'ADMIN') {
+          window.location.href = '/?error=Yönetici+paneline+yalnızca+ADMIN+hesapları+erişebilir';
+          return;
+        }
+        const badge = document.getElementById('nav-user-badge');
+        if (badge) badge.textContent = `${meData.user.fullName || meData.user.email} (ADMIN)`;
+      } catch (err) {
+        window.location.href = '/login?redirect=/admin';
+        return;
+      }
+
+      loadAdminDashboard();
+    });
+
+    async function loadAdminDashboard() {
+      await Promise.all([loadStats(), loadUsers()]);
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/admin/stats');
+        if (!res.ok) return;
+        const { data } = await res.json();
+        document.getElementById('stat-total-users').textContent = data.totalUsers ?? 0;
+        document.getElementById('stat-alumni-count').textContent = data.roles?.ALUMNI ?? 0;
+        document.getElementById('stat-student-count').textContent = data.roles?.STUDENT ?? 0;
+        document.getElementById('stat-admin-count').textContent = data.roles?.ADMIN ?? 0;
+
+        const deptSelect = document.getElementById('admin-dept-filter');
+        deptSelect.innerHTML = '<option value="">Tüm Akademik Bölümler</option>';
+        if (Array.isArray(data.departments)) {
+          data.departments.forEach(dept => {
+            if (dept.name && dept.name !== 'Belirtilmemiş') {
+              const opt = document.createElement('option');
+              opt.value = dept.name;
+              opt.textContent = `${dept.name} (${dept.count})`;
+              deptSelect.appendChild(opt);
+            }
+          });
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadUsers() {
+      const search = document.getElementById('admin-search-input')?.value || '';
+      const role = document.getElementById('admin-role-filter')?.value || '';
+      const department = document.getElementById('admin-dept-filter')?.value || '';
+
+      const params = new URLSearchParams();
+      if (search) params.set('search', search);
+      if (role) params.set('role', role);
+      if (department) params.set('department', department);
+
+      try {
+        const res = await fetch(`/api/admin/users?${params.toString()}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        cachedUsers = data.users || [];
+        renderUsersTable(cachedUsers);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function handleFilterDebounced() {
+      clearTimeout(filterDebounceTimer);
+      filterDebounceTimer = setTimeout(loadUsers, 280);
+    }
+
+    function resetFilters() {
+      document.getElementById('admin-search-input').value = '';
+      document.getElementById('admin-role-filter').value = '';
+      document.getElementById('admin-dept-filter').value = '';
+      loadUsers();
+    }
+
+    function renderUsersTable(users) {
+      const tbody = document.getElementById('admin-users-table-body');
+      if (!tbody) return;
+
+      if (!users || users.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 2rem;">Kayıt bulunamadı.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = users.map(u => {
+        let badge = '<span class="badge badge-student">ÖĞRENCİ</span>';
+        if (u.role === 'ADMIN') badge = '<span class="badge badge-admin">YÖNETİCİ</span>';
+        else if (u.role === 'ALUMNI') badge = '<span class="badge badge-alumni">MEZUN</span>';
+
+        const activeBadge = u.isActive === false
+          ? '<span class="badge badge-inactive">PASİF</span>'
+          : '<span class="badge badge-active">AKTİF</span>';
+
+        const career = u.currentPosition || u.currentCompany
+          ? `<div><strong>${u.currentPosition || ''}</strong></div><div style="font-size: 0.8rem; color: #6b7280;">${u.currentCompany || ''}</div>`
+          : '—';
+
+        return `
+          <tr>
+            <td>
+              <div style="font-weight: 700;">${u.fullName || 'İsimsiz'}</div>
+              <div style="font-size: 0.82rem; color: #6b7280; font-family: var(--font-mono);">${u.email}</div>
+            </td>
+            <td>${badge}</td>
+            <td>${u.department || '—'}</td>
+            <td>${u.graduationYear || '—'}</td>
+            <td>${career}</td>
+            <td>${activeBadge}</td>
+            <td style="text-align: right;">
+              <button onclick="openEditModal(${u.id})" class="pill-btn" style="background: #fff; border: 1px solid #ccc; padding: 0.3rem 0.7rem; font-size: 0.8rem; cursor: pointer;">Düzenle</button>
+              <button onclick="openDeleteModal(${u.id})" class="pill-btn" style="background: #fee2e2; border: 1px solid #f87171; color: #dc2626; padding: 0.3rem 0.7rem; font-size: 0.8rem; cursor: pointer;">Sil</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEditModal(userId) {
+      const user = cachedUsers.find(u => u.id === userId);
+      if (!user) return;
+      document.getElementById('edit-user-id').value = user.id;
+      document.getElementById('edit-full-name').value = user.fullName || '';
+      document.getElementById('edit-email').value = user.email || '';
+      document.getElementById('edit-role').value = user.role || 'STUDENT';
+      document.getElementById('edit-department').value = user.department || '';
+      document.getElementById('edit-graduation-year').value = user.graduationYear || '';
+      document.getElementById('edit-student-number').value = user.studentNumber || '';
+      document.getElementById('edit-is-active').value = user.isActive === false ? 'false' : 'true';
+      document.getElementById('edit-current-company').value = user.currentCompany || '';
+      document.getElementById('edit-current-position').value = user.currentPosition || '';
+      document.getElementById('edit-linkedin-url').value = user.linkedinUrl || '';
+      document.getElementById('modal-error-alert').style.display = 'none';
+      document.getElementById('edit-user-modal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-user-modal').style.display = 'none';
+    }
+
+    async function handleEditFormSubmit(e) {
+      e.preventDefault();
+      const userId = document.getElementById('edit-user-id').value;
+      const submitBtn = document.getElementById('edit-submit-btn');
+      const errBox = document.getElementById('modal-error-alert');
+
+      const payload = {
+        fullName: document.getElementById('edit-full-name').value.trim(),
+        email: document.getElementById('edit-email').value.trim(),
+        role: document.getElementById('edit-role').value,
+        department: document.getElementById('edit-department').value.trim(),
+        graduationYear: document.getElementById('edit-graduation-year').value ? parseInt(document.getElementById('edit-graduation-year').value, 10) : null,
+        studentNumber: document.getElementById('edit-student-number').value.trim() || null,
+        isActive: document.getElementById('edit-is-active').value === 'true',
+        currentCompany: document.getElementById('edit-current-company').value.trim() || null,
+        currentPosition: document.getElementById('edit-current-position').value.trim() || null,
+        linkedinUrl: document.getElementById('edit-linkedin-url').value.trim() || null
+      };
+
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/users/${userId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Güncellenemedi.');
+        closeEditModal();
+        loadAdminDashboard();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    function openDeleteModal(userId) {
+      const user = cachedUsers.find(u => u.id === userId);
+      if (!user) return;
+      document.getElementById('delete-user-id').value = user.id;
+      document.getElementById('delete-user-name').textContent = user.fullName || user.email;
+      document.getElementById('delete-user-modal').style.display = 'flex';
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('delete-user-modal').style.display = 'none';
+    }
+
+    async function executeDeleteUser() {
+      const userId = document.getElementById('delete-user-id').value;
+      const btn = document.getElementById('confirm-delete-btn');
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Silinemedi.');
+        closeDeleteModal();
+        loadAdminDashboard();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+
+  <script>
+    async function handleSharedLogout(e) {
+      if (e) e.preventDefault();
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (err) {}
+      localStorage.removeItem('connext_token');
+      localStorage.removeItem('connext_user');
+      window.location.href = '/login?success=' + encodeURIComponent('Başarıyla çıkış yapıldı.');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      let u = null;
+      const storedUserStr = localStorage.getItem('connext_user');
+      if (storedUserStr) {
+        try { u = JSON.parse(storedUserStr); } catch (e) {}
+      }
+
+      if (!u) {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.user) {
+              u = data.user;
+              localStorage.setItem('connext_user', JSON.stringify(u));
+            }
+          }
+        } catch (e) {}
+      }
+
+      const centerMenu = document.getElementById('shared-center-menu');
+      const actions = document.getElementById('shared-nav-actions');
+
+      if (u && (u.fullName || u.email)) {
+        if (centerMenu) {
+          const isAdmin = u.role === 'ADMIN';
+          const curPath = window.location.pathname;
+          centerMenu.innerHTML = `
+            <li><a href="/" class="nav-pill-link ${curPath === '/' ? 'active' : ''}">Ana Sayfa</a></li>
+            <li><a href="/users" class="nav-pill-link ${curPath.startsWith('/users') ? 'active' : ''}">Mezun Rehberi</a></li>
+            <li><a href="/jobs" class="nav-pill-link ${curPath.startsWith('/jobs') ? 'active' : ''}">Kariyer &amp; İlanlar</a></li>
+            <li><a href="/announcements" class="nav-pill-link ${curPath.startsWith('/announcements') ? 'active' : ''}">Duyurular</a></li>
+            ${isAdmin ? `<li><a href="/admin" class="nav-pill-link nav-pill-admin ${curPath.startsWith('/admin') ? 'active' : ''}" id="nav-admin-link">🛡️ Admin Panel</a></li>` : ''}
+          `;
+        }
+
+        if (actions) {
+          let roleBadge = '<span class="badge badge-student" style="background:#D9F2E8;color:#006B54;border:1px solid #A3D9C5;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">ÖĞRENCİ</span>';
+          if (u.role === 'ADMIN') {
+            roleBadge = '<span class="badge badge-admin" style="background:#006B54;color:#FFFFFF;border:1px solid #00513F;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">YÖNETİCİ</span>';
+          } else if (u.role === 'ALUMNI') {
+            roleBadge = '<span class="badge badge-alumni" style="background:rgba(82,168,138,0.2);color:#0C1F1A;border:1px solid #52A88A;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">MEZUN</span>';
+          }
+
+          const profileHref = u.id ? `/users/${u.id}` : '/users';
+          actions.innerHTML = `
+            <div class="nav-user-pill" style="display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);padding:0.32rem 0.85rem;border-radius:100px;border:1px solid rgba(255,255,255,0.75);">
+              <span class="nav-user-name" style="font-size:0.86rem;font-weight:700;color:#0C1F1A;">👤 ${u.fullName || u.email}</span>
+              ${roleBadge}
+              <a href="${profileHref}" style="font-size:0.78rem;font-weight:700;color:#006B54;background:rgba(217,242,232,0.75);border:1px solid rgba(0,107,84,0.2);border-radius:100px;padding:0.18rem 0.65rem;text-decoration:none;white-space:nowrap;">Profilim</a>
+            </div>
+            <a href="/logout" onclick="handleSharedLogout(event)" class="pill-btn pill-ghost" style="padding:0.4rem 1rem;font-size:0.82rem;">Çıkış Yap ↗</a>
+          `;
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

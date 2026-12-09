@@ -25,10 +25,12 @@ logs/*
 *.log
 *.logs
 
-# Docker
+# Docker & Runtime Storage / Local Uploads
 .docker/
 postgres_data/
 uploads/
+public/uploads/
+data/*.json
 
 # OS generated files
 .DS_Store

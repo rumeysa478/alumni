@@ -15,10 +15,10 @@
       </p>
     </div>
     <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
-      <a href="/applications/new" class="pill-btn pill-lime">
+      <a href="/applications/new" class="pill-btn btn-primary">
         <span>➕</span> Yeni Başvuru Yap
       </a>
-      <a href="/jobs" class="pill-btn pill-yellow">
+      <a href="/jobs" class="pill-btn pill-ghost">
         <span>💼</span> İlanlara Git
       </a>
       <a href="/api/applications" target="_blank" class="pill-btn" style="font-family: var(--font-mono); font-size: 0.82rem;">
@@ -55,7 +55,7 @@
   </a>
 
   <a href="/applications?status=PENDING" style="text-decoration: none;">
-    <div class="card" style="padding: 1.25rem; text-align: center; border: 1.5px solid var(--connext-border); border-top: 4px solid var(--color-canary-yellow); margin-bottom: 0;">
+    <div class="card" style="padding: 1.25rem; text-align: center; border: 1.5px solid var(--connext-border); border-top: 4px solid var(--ambient-emerald-mid); margin-bottom: 0;">
       <div style="font-family: var(--font-mono); font-size: 0.76rem; color: #854d0e; font-weight: 700;">⏳ BEKLEMEDE</div>
       <div style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: #854d0e; margin-top: 0.2rem;"><%= pendingCount %></div>
     </div>
@@ -69,7 +69,7 @@
   </a>
 
   <a href="/applications?status=INTERVIEW" style="text-decoration: none;">
-    <div class="card" style="padding: 1.25rem; text-align: center; border: 1.5px solid var(--connext-border); border-top: 4px solid var(--color-voltage-lime); margin-bottom: 0;">
+    <div class="card" style="padding: 1.25rem; text-align: center; border: 1.5px solid var(--connext-border); border-top: 4px solid var(--ambient-emerald-deep); margin-bottom: 0;">
       <div style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--color-univ-emerald); font-weight: 700;">🎯 MÜLAKAT</div>
       <div style="font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--color-univ-emerald); margin-top: 0.2rem;"><%= interviewCount %></div>
     </div>
@@ -80,7 +80,7 @@
 <div class="card" style="border: 1.5px solid var(--connext-border); box-shadow: var(--shadow-card);">
   <div class="card-header" style="background: #ffffff; border-bottom: 1.5px solid var(--color-ash-hairline);">
     <div style="display: flex; align-items: center; gap: 0.75rem;">
-      <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--color-voltage-lime); border: 1.5px solid var(--color-forest-abyss);"></div>
+      <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--ambient-emerald-deep); border: 1.5px solid var(--color-forest-abyss);"></div>
       <div style="font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; color: var(--color-forest-abyss);">
         Başvuru Akışı
       </div>
@@ -100,6 +100,7 @@
               <th>Aday / Mezun</th>
               <th>Pozisyon &amp; Şirket</th>
               <th>Durum</th>
+              <th>Özgeçmiş (PDF)</th>
               <th>Beklenen Maaş</th>
               <th>Tarih</th>
               <th style="text-align: right;">Aksiyon</th>
@@ -137,13 +138,22 @@
                   <% if (app.status === 'ACCEPTED') { %>
                     <span class="badge badge-verified">✓ Kabul Edildi</span>
                   <% } else if (app.status === 'INTERVIEW') { %>
-                    <span class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); font-weight: 800;">🎯 Mülakat</span>
+                    <span class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); font-weight: 800;">🎯 Mülakat</span>
                   <% } else if (app.status === 'REVIEWING') { %>
                     <span class="badge" style="background: #e0f2fe; color: #0369a1;">👀 İnceleniyor</span>
                   <% } else if (app.status === 'REJECTED') { %>
                     <span class="badge badge-inactive">Reddedildi</span>
                   <% } else { %>
-                    <span class="badge" style="background: var(--color-canary-yellow); color: #854d0e; font-weight: 700;">⏳ Beklemede</span>
+                    <span class="badge" style="background: var(--ambient-emerald-mid); color: #854d0e; font-weight: 700;">⏳ Beklemede</span>
+                  <% } %>
+                </td>
+                <td>
+                  <% if (app.resume_url) { %>
+                    <a href="<%= app.resume_url %>" target="_blank" class="pill-btn pill-ghost" style="padding: 0.25rem 0.7rem; font-size: 0.76rem; color: #006B54; border-color: #A3D9C5;">
+                      📄 CV İndir / Görüntüle (PDF)
+                    </a>
+                  <% } else { %>
+                    <span style="color: var(--color-stone-neutral); font-size: 0.82rem;">-</span>
                   <% } %>
                 </td>
                 <td style="font-family: var(--font-mono); font-weight: 600; color: var(--color-forest-abyss);">
@@ -157,7 +167,7 @@
                   <%= app.applied_at ? new Date(app.applied_at).toLocaleDateString('tr-TR') : '-' %>
                 </td>
                 <td style="text-align: right;">
-                  <a href="/applications/<%= app.id %>" class="pill-btn pill-lime" style="padding: 0.28rem 0.8rem; font-size: 0.78rem;">
+                  <a href="/applications/<%= app.id %>" class="pill-btn btn-primary" style="padding: 0.28rem 0.8rem; font-size: 0.78rem;">
                     İncele &rarr;
                   </a>
                 </td>
@@ -175,7 +185,7 @@
         <p style="color: var(--color-stone-neutral); font-size: 0.95rem; margin-bottom: 1.25rem;">
           Açık ilanlara başvurmak için kariyer sayfasını ziyaret edebilirsiniz.
         </p>
-        <a href="/applications/new" class="pill-btn pill-lime">+ Yeni Başvuru Yap</a>
+        <a href="/applications/new" class="pill-btn btn-primary">+ Yeni Başvuru Yap</a>
       </div>
     <% } %>
   </div>

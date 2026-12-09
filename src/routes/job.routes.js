@@ -6,6 +6,7 @@
 
 import { Router } from 'express';
 import JobController from '../controllers/jobController.js';
+import { handleCvUpload } from '../middleware/upload.middleware.js';
 
 const router = Router();
 
@@ -30,7 +31,7 @@ router.post('/:id', JobController.updateJob);
 // POST /jobs/:id/delete - İlan silme
 router.post('/:id/delete', JobController.deleteJob);
 
-// POST /jobs/:id/apply - İlana başvuru yapma
-router.post('/:id/apply', JobController.applyToJob);
+// POST /jobs/:id/apply - İlana başvuru yapma (PDF CV yükleme destekli)
+router.post('/:id/apply', handleCvUpload('cv'), JobController.applyToJob);
 
 export default router;

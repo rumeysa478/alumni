@@ -1,0 +1,211 @@
+// prisma/schema.prisma
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+/// Sistem Yetki Rolleri (System Role Enum)
+enum Role {
+  STUDENT
+  ALUMNI
+  ADMIN
+}
+
+/// Üniversite Onay Durumu (Verification Status Enum)
+enum VerificationStatus {
+  VERIFIED
+  PENDING_VERIFICATION
+  REJECTED
+}
+
+/// Kullanıcı Kök Varlığı (User Aggregate Root)
+model User {
+  id                 Int                @id @default(autoincrement())
+  email              String             @unique @db.VarChar(255)
+  passwordHash       String             @map("password_hash") @db.VarChar(255)
+  firstName          String             @map("first_name") @db.VarChar(100)
+  lastName           String             @map("last_name") @db.VarChar(100)
+  fullName           String?            @map("full_name") @db.VarChar(200)
+  role               Role               @default(ALUMNI)
+  department         String?            @db.VarChar(150)
+  graduationYear     Int?               @map("graduation_year")
+  studentNumber      String?            @map("student_number") @db.VarChar(50)
+  
+  // Doğrulama Durumu (Kullanıcılar doğrudan aktif olarak kaydolur, belge doğrulaması ilerleyen fazda ele alınacaktır)
+  verificationStatus VerificationStatus @default(VERIFIED) @map("verification_status")
+  isVerified         Boolean            @default(true) @map("is_verified")
+  verifiedAt         DateTime?          @map("verified_at") @db.Timestamptz
+  verifiedByAdminId  Int?               @map("verified_by_admin_id")
+  
+  // KVKK Onay Takibi (Domain Invariant)
+  kvkkAccepted       Boolean            @default(false) @map("kvkk_accepted")
+  kvkkAcceptedAt     DateTime?          @map("kvkk_accepted_at") @db.Timestamptz
+
+  // İletişim & Profil Bağlantıları
+  linkedinUrl          String?            @map("linkedin_url") @db.VarChar(255)
+  cvUrl                String?            @map("cv_url") @db.VarChar(500)
+  avatarUrl            String?            @map("avatar_url") @db.VarChar(500)
+  bio                  String?            @db.Text
+  skills               String[]           @default([])
+  educations           Json               @default("[]")
+  experiences          Json               @default("[]")
+  resetPasswordToken   String?            @map("reset_password_token") @db.VarChar(255)
+  resetPasswordExpires DateTime?          @map("reset_password_expires") @db.Timestamptz
+  isActive             Boolean            @default(true) @map("is_active")
+  createdAt            DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt            DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  // 1:1 İlişki: Mezun Profili
+  profile            AlumniProfile?
+
+  // 1:N İlişkiler: İlanlar, Başvurular, Etkinlikler, Mentörlük
+  postedJobs         JobPosting[]       @relation("UserPostedJobs")
+  applications       Application[]      @relation("UserApplications")
+  organizedEvents    Event[]            @relation("UserOrganizedEvents")
+  eventAttendances   EventAttendee[]    @relation("UserEventAttendances")
+  mentoringSessions  Mentorship[]       @relation("MentorUser")
+  menteeSessions     Mentorship[]       @relation("MenteeUser")
+
+  @@index([email], name: "idx_users_email")
+  @@index([role], name: "idx_users_role")
+  @@index([department], name: "idx_users_department")
+  @@index([graduationYear], name: "idx_users_graduation_year")
+  @@index([verificationStatus], name: "idx_users_verification_status")
+  @@index([resetPasswordToken], name: "idx_users_reset_token")
+  @@map("users")
+}
+
+/// Mezun Profili Varlığı (1:1 with User)
+model AlumniProfile {
+  id              Int       @id @default(autoincrement())
+  userId          Int       @unique @map("user_id")
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentCompany  String?   @map("current_company") @db.VarChar(150)
+  currentPosition String?   @map("current_position") @db.VarChar(150)
+  currentTitle    String?   @map("current_title") @db.VarChar(150)
+  city            String?   @db.VarChar(100)
+  country         String?   @default("Türkiye") @db.VarChar(100)
+  bio             String?   @db.Text
+  linkedinUrl     String?   @map("linkedin_url") @db.VarChar(255)
+  githubUrl       String?   @map("github_url") @db.VarChar(255)
+  phone           String?   @db.VarChar(30)
+  resumeUrl       String?   @map("resume_url") @db.VarChar(255)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("alumni_profiles")
+}
+
+/// Duyurular Tablosu
+model Announcement {
+  id             Int       @id @default(autoincrement())
+  title          String    @db.VarChar(255)
+  content        String    @db.Text
+  category       String    @default("GENERAL") @db.VarChar(50)
+  author         String    @default("Sistem Yöneticisi") @db.VarChar(100)
+  targetAudience String    @default("ALL") @map("target_audience") @db.VarChar(20)
+  isActive       Boolean   @default(true) @map("is_active")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@map("announcements")
+}
+
+/// İş ve Staj İlanları
+model JobPosting {
+  id              Int           @id @default(autoincrement())
+  title           String        @db.VarChar(120)
+  company         String        @db.VarChar(150)
+  city            String?       @db.VarChar(100)
+  description     String?       @db.Text
+  requirements    String?       @db.Text
+  location        String?       @db.VarChar(100)
+  workModel       String?       @default("HYBRID") @map("work_model") @db.VarChar(50)
+  type            String?       @default("FULL_TIME") @db.VarChar(50)
+  experienceLevel String?       @default("MID") @map("experience_level") @db.VarChar(50)
+  sector          String?       @db.VarChar(100)
+  salaryMin       Decimal?      @map("salary_min") @db.Decimal(12, 2)
+  salaryMax       Decimal?      @map("salary_max") @db.Decimal(12, 2)
+  currency        String?       @default("TRY") @db.VarChar(10)
+  applicationUrl  String?       @map("application_url") @db.VarChar(255)
+  contactEmail    String?       @map("contact_email") @db.VarChar(255)
+  deadline        DateTime?     @db.Timestamptz
+  postedBy        Int?          @map("posted_by")
+  poster          User?         @relation("UserPostedJobs", fields: [postedBy], references: [id], onDelete: SetNull)
+  isActive        Boolean       @default(true) @map("is_active")
+  viewCount       Int           @default(0) @map("view_count")
+  createdAt       DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  applications    Application[]
+
+  @@map("job_postings")
+}
+
+/// İş ve Staj Başvuruları (N:M Action Table)
+model Application {
+  id              Int        @id @default(autoincrement())
+  jobId           Int        @map("job_id")
+  userId          Int        @map("user_id")
+  job             JobPosting @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  user            User       @relation("UserApplications", fields: [userId], references: [id], onDelete: Cascade)
+  coverLetter     String?    @map("cover_letter") @db.Text
+  resumeUrl       String?    @map("resume_url") @db.VarChar(255)
+  portfolioUrl    String?    @map("portfolio_url") @db.VarChar(255)
+  expectedSalary  Decimal?   @map("expected_salary") @db.Decimal(12, 2)
+  status          String     @default("PENDING") @db.VarChar(50)
+  notes           String?    @db.Text
+  rejectionReason String?    @map("rejection_reason") @db.Text
+  appliedAt       DateTime   @default(now()) @map("applied_at") @db.Timestamptz
+  updatedAt       DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([jobId, userId], name: "unique_job_user_application")
+  @@map("applications")
+}
+
+/// Etkinlikler
+model Event {
+  id          Int             @id @default(autoincrement())
+  title       String          @db.VarChar(200)
+  description String?         @db.Text
+  eventDate   DateTime        @map("event_date") @db.Timestamptz
+  location    String?         @db.VarChar(200)
+  capacity    Int?            @default(100)
+  createdBy   Int?            @map("created_by")
+  organizer   User?           @relation("UserOrganizedEvents", fields: [createdBy], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+  attendees   EventAttendee[]
+
+  @@map("events")
+}
+
+/// Etkinlik Katılımcıları (N:M Bridge Table)
+model EventAttendee {
+  id           Int      @id @default(autoincrement())
+  eventId      Int      @map("event_id")
+  userId       Int      @map("user_id")
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user         User     @relation("UserEventAttendances", fields: [userId], references: [id], onDelete: Cascade)
+  registeredAt DateTime @default(now()) @map("registered_at") @db.Timestamptz
+  status       String   @default("REGISTERED") @db.VarChar(50)
+
+  @@unique([eventId, userId], name: "unique_event_user_attendee")
+  @@map("event_attendees")
+}
+
+/// Mentörlük Eşleşmeleri
+model Mentorship {
+  id        Int       @id @default(autoincrement())
+  mentorId  Int       @map("mentor_id")
+  menteeId  Int       @map("mentee_id")
+  mentor    User      @relation("MentorUser", fields: [mentorId], references: [id], onDelete: Cascade)
+  mentee    User      @relation("MenteeUser", fields: [menteeId], references: [id], onDelete: Cascade)
+  status    String    @default("REQUESTED") @db.VarChar(50)
+  notes     String?   @db.Text
+  startedAt DateTime  @default(now()) @map("started_at") @db.Timestamptz
+
+  @@map("mentorships")
+}

@@ -6,6 +6,7 @@
 
 import { Router } from 'express';
 import ApiJobController from '../controllers/apiJobController.js';
+import { handleCvUpload } from '../middleware/upload.middleware.js';
 
 const router = Router();
 
@@ -24,8 +25,8 @@ router.put('/:id', ApiJobController.updateJob);
 // DELETE /api/jobs/:id - İlan silme
 router.delete('/:id', ApiJobController.deleteJob);
 
-// POST /api/jobs/:id/apply - İlana başvuru yapma (N:M relation)
-router.post('/:id/apply', ApiJobController.applyToJob);
+// POST /api/jobs/:id/apply - İlana başvuru yapma (N:M relation & PDF CV yükleme)
+router.post('/:id/apply', handleCvUpload('cv'), ApiJobController.applyToJob);
 
 // GET /api/jobs/:id/applications - İlana gelen başvuruları görme
 router.get('/:id/applications', ApiJobController.getJobApplications);

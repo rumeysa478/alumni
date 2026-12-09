@@ -14,7 +14,7 @@
     </div>
 
     <div style="display: flex; gap: 0.5rem; align-items: center;">
-      <a href="/jobs/<%= job.id %>/edit" class="pill-btn pill-yellow" style="font-size: 0.85rem;">
+      <a href="/jobs/<%= job.id %>/edit" class="pill-btn pill-ghost" style="font-size: 0.85rem;">
         ✏️ İlanı Düzenle
       </a>
       <form action="/jobs/<%= job.id %>/delete" method="POST" onsubmit="return confirm('Bu ilanı silmek istediğinize emin misiniz?');" style="display: inline;">
@@ -31,7 +31,7 @@
     <div class="card-header" style="background: #ffffff; border-bottom: 1.5px solid var(--color-ash-hairline); padding: 1.75rem 2.25rem;">
       <div>
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
-          <span class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); font-weight: 800;">
+          <span class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); font-weight: 800;">
             <%= job.type %>
           </span>
           <span class="badge" style="background: var(--color-forest-abyss); color: #ffffff;">
@@ -54,7 +54,7 @@
       </div>
 
       <div>
-        <a href="/applications/new?job_id=<%= job.id %>" class="pill-btn pill-lime" style="padding: 0.6rem 1.6rem; font-size: 0.95rem;">
+        <a href="/applications/new?job_id=<%= job.id %>" class="pill-btn btn-primary" style="padding: 0.6rem 1.6rem; font-size: 0.95rem;">
           ⚡ Hemen Başvur &rarr;
         </a>
       </div>
@@ -106,13 +106,82 @@
         <a href="/jobs" class="pill-btn" style="background: var(--color-mist-surface);">
           &larr; Diğer İlanlara Göz At
         </a>
-        <a href="/applications/new?job_id=<%= job.id %>" class="pill-btn pill-lime">
-          Bu Pozisyona Başvur &rarr;
+        <a href="#quick-apply-card" class="pill-btn btn-primary">
+          Bu Pozisyona Başvur &darr;
         </a>
       </div>
 
     </div>
 
+  </div>
+
+  <!-- Emerald Green iOS Glassmorphism: Hızlı Başvuru & PDF CV Yükle -->
+  <div class="glass-card" id="quick-apply-card" style="padding: 2rem; margin-bottom: 2rem; border-radius: var(--radius-xl); border: 1px solid rgba(255, 255, 255, 0.75); background: var(--glass-bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: none !important;">
+    <div class="parenthetical-eyebrow" style="margin-bottom: 0.35rem;">
+      CLOUDINARY PDF UPLOAD &middot; MAX 5MB
+    </div>
+    <h2 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--color-ink-black); margin: 0 0 0.45rem;">
+      🚀 Bu İlana Hızlı Başvur (PDF CV Yükle)
+    </h2>
+    <p style="color: var(--color-slate-body); font-size: 0.9rem; margin-bottom: 1.35rem;">
+      PDF formatındaki özgeçmişinizi doğrudan yükleyin veya profilinizde kayıtlı olan varsayılan CV'nizi tek tıkla kullanın.
+    </p>
+
+    <form action="/jobs/<%= job.id %>/apply" method="POST" enctype="multipart/form-data">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div class="form-group">
+          <label class="form-label" for="apply_user_id">Başvuran Kullanıcı *</label>
+          <select id="apply_user_id" name="user_id" class="form-select" required style="border-radius: 16px;">
+            <option value="">-- Aday Seçiniz --</option>
+            <% if (typeof allUsers !== 'undefined' && allUsers) { %>
+              <% allUsers.forEach(u => { %>
+                <option value="<%= u.id %>" <%= (typeof activeUserRecord !== 'undefined' && activeUserRecord && String(activeUserRecord.id) === String(u.id)) ? 'selected' : '' %>>
+                  <%= u.fullName || (u.first_name + ' ' + u.last_name) %> (<%= u.role %>)
+                </option>
+              <% }); %>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="expected_salary">Beklenen Maaş (Opsiyonel)</label>
+          <input type="number" id="expected_salary" name="expected_salary" class="form-control" placeholder="Örn: 65000" min="0" step="500" style="border-radius: 16px;">
+        </div>
+      </div>
+
+      <% if (typeof activeUserRecord !== 'undefined' && activeUserRecord && (activeUserRecord.cvUrl || activeUserRecord.cv_url)) { %>
+        <div style="margin-bottom: 1rem; background: rgba(217, 242, 232, 0.65); border: 1px solid #A3D9C5; border-radius: 16px; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+          <label style="display: flex; align-items: center; gap: 0.55rem; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: #006B54;">
+            <input type="checkbox" name="useSavedCv" value="true" checked style="width: 17px; height: 17px; accent-color: #006B54;">
+            <span>Profilimdeki Kayıtlı PDF CV'yi Kullan</span>
+          </label>
+          <a href="<%= activeUserRecord.cvUrl || activeUserRecord.cv_url %>" target="_blank" class="pill-btn pill-ghost" style="padding: 0.3rem 0.85rem; font-size: 0.78rem;">
+            📄 Kayıtlı CV'yi Gör ↗
+          </a>
+        </div>
+      <% } %>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+        <div class="form-group">
+          <label class="form-label" for="jobCvFile">Yeni PDF CV Dosyası Yükle (.pdf, max 5MB)</label>
+          <input type="file" id="jobCvFile" name="cv" accept=".pdf,application/pdf" class="form-control" style="padding: 0.55rem 0.85rem; border-radius: 16px;">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="resume_url">Veya Harici CV Linki (Opsiyonel)</label>
+          <input type="url" id="resume_url" name="resume_url" class="form-control" placeholder="https://..." style="border-radius: 16px;">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 1.25rem;">
+        <label class="form-label" for="cover_letter">Ön Yazı / Niyet Mektubu</label>
+        <textarea id="cover_letter" name="cover_letter" rows="3" class="form-control" placeholder="Kısa tanıtım ve başvuru notunuz..." style="border-radius: 16px;"></textarea>
+      </div>
+
+      <button type="submit" class="pill-btn btn-primary" style="padding: 0.75rem 1.75rem; border-radius: 100px; font-weight: 700;">
+        ✓ Başvuruyu Gönder
+      </button>
+    </form>
   </div>
 
   <!-- Applicants list for this job -->
@@ -145,7 +214,7 @@
                     <strong><%= app.applicant ? (app.applicant.first_name + ' ' + app.applicant.last_name) : ('Kullanıcı #' + app.user_id) %></strong>
                   </td>
                   <td>
-                    <span class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); font-weight: 700;">
+                    <span class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); font-weight: 700;">
                       <%= app.status %>
                     </span>
                   </td>
@@ -156,7 +225,7 @@
                     <%= app.applied_at ? new Date(app.applied_at).toLocaleDateString('tr-TR') : '-' %>
                   </td>
                   <td style="text-align: right;">
-                    <a href="/applications/<%= app.id %>" class="pill-btn pill-yellow" style="padding: 0.25rem 0.65rem; font-size: 0.76rem;">
+                    <a href="/applications/<%= app.id %>" class="pill-btn pill-ghost" style="padding: 0.25rem 0.65rem; font-size: 0.76rem;">
                       İncele
                     </a>
                   </td>

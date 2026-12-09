@@ -7,15 +7,15 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;0,8..60,900;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --color-voltage-lime: #d3fb52;
-      --color-canary-yellow: #facc15;
-      --color-highlight-yellow: #f9f5a2;
-      --color-univ-emerald: #005b38;
-      --color-forest-abyss: #052326;
+      --ambient-emerald-deep: #006B54; 
+      --ambient-emerald-mid: #52A88A; 
+      --ambient-emerald-soft: #A3D9C5; 
+      --color-univ-emerald: #006B54;
+      --color-forest-abyss: #0C1F1A; --color-ink-black: #0C1F1A;
       --color-carbon-ink: #14151c;
       --color-warm-ink: #363737;
       --color-stone-neutral: #71717a;
@@ -33,7 +33,7 @@
       --glass-specular-edge: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95);
       --glass-blur-sm: blur(14px) saturate(180%);
       --glass-blur-md: blur(24px) saturate(190%);
-      --glass-shadow: 0 14px 40px -8px rgba(5, 35, 38, 0.08), 0 4px 16px rgba(0, 0, 0, 0.03);
+      --glass-shadow: none !important;
 
       --radius-pill: 9999px;
       --radius-lg: 20px;
@@ -47,8 +47,8 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--color-canvas-bg);
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: linear-gradient(135deg, #A3D9C5 0%, #D9F2E8 28%, #FFFFFF 52%, #52A88A 78%, #006B54 100%); background-attachment: fixed; background-size: cover; background-repeat: no-repeat;
       color: var(--color-carbon-ink);
       min-height: 100vh;
       display: flex;
@@ -80,7 +80,7 @@
     .liquid-orb-1 {
       width: 540px;
       height: 540px;
-      background: radial-gradient(circle, rgba(211, 251, 82, 0.8) 0%, rgba(211, 251, 82, 0.1) 70%);
+      background: radial-gradient(circle, rgba(0, 107, 84, 0.35) 0%, rgba(0, 107, 84, 0.35) 70%);
       top: -100px;
       left: -80px;
       animation-duration: 24s;
@@ -118,7 +118,7 @@
       color: #ffffff;
       border: 1.5px solid var(--glass-border-dark);
       border-radius: var(--radius-pill);
-      box-shadow: 0 20px 45px -10px rgba(5, 35, 38, 0.35), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: none !important, inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45);
       max-width: 1220px;
       margin: 0 auto;
       padding: 0.65rem 1.6rem;
@@ -141,7 +141,7 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #10b981 100%);
+      background: linear-gradient(135deg, var(--ambient-emerald-deep) 0%, #10b981 100%);
       border: 2px solid #ffffff;
       display: flex;
       align-items: center;
@@ -149,7 +149,7 @@
       color: var(--color-forest-abyss);
       font-size: 1.2rem;
       font-weight: bold;
-      box-shadow: 0 4px 14px rgba(211, 251, 82, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 14px rgba(0, 107, 84, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.8);
     }
 
     .connext-title {
@@ -179,12 +179,12 @@
 
     .nav-link:hover {
       background: rgba(255, 255, 255, 0.16);
-      color: var(--color-voltage-lime);
+      color: var(--ambient-emerald-deep);
       transform: translateY(-1px);
     }
 
     .nav-link.active {
-      background: var(--color-voltage-lime);
+      background: var(--ambient-emerald-deep);
       color: var(--color-forest-abyss);
       font-weight: 700;
     }
@@ -200,7 +200,7 @@
 
     /* Liquid Glass Aurora Hero */
     .hero-banner {
-      background: radial-gradient(at 75% 35%, rgba(122, 243, 255, 0.85) 0%, rgba(211, 251, 82, 0.75) 40%, rgba(0, 91, 56, 0.9) 85%, rgba(5, 35, 38, 0.95) 100%);
+      background: radial-gradient(at 75% 35%, rgba(122, 243, 255, 0.85) 0%, rgba(0, 107, 84, 0.35) 40%, rgba(0, 91, 56, 0.9) 85%, rgba(5, 35, 38, 0.95) 100%);
       backdrop-filter: var(--glass-blur-lg);
       border: 1.5px solid rgba(255, 255, 255, 0.5);
       border-radius: var(--radius-xl);
@@ -209,14 +209,14 @@
       position: relative;
       overflow: hidden;
       margin-bottom: 2.5rem;
-      box-shadow: 0 22px 50px -10px rgba(5, 35, 38, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.6);
+      box-shadow: none !important;
     }
 
     .parenthetical-eyebrow {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--color-voltage-lime);
+      color: var(--ambient-emerald-deep);
       margin-bottom: 0.75rem;
       display: flex;
       align-items: center;
@@ -272,7 +272,7 @@
     .card:hover {
       background: var(--glass-bg-card-hover);
       transform: translateY(-2px);
-      box-shadow: 0 20px 48px rgba(0, 91, 56, 0.14), var(--glass-specular-edge);
+      box-shadow: none !important;
     }
 
     .card-title {
@@ -307,17 +307,17 @@
       background: rgba(255, 255, 255, 0.95);
     }
 
-    .pill-lime {
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #bcf336 100%) !important;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ambient-emerald-deep) 0%, #00513F 100%) !important;
       color: var(--color-forest-abyss) !important;
       border-color: rgba(255, 255, 255, 0.7) !important;
       font-weight: 800 !important;
-      box-shadow: 0 6px 20px rgba(211, 251, 82, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 6px 20px rgba(0, 107, 84, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.9) !important;
     }
 
-    .pill-lime:hover {
-      background: linear-gradient(135deg, #e2ff6b 0%, var(--color-voltage-lime) 100%) !important;
-      box-shadow: 0 10px 28px rgba(211, 251, 82, 0.65) !important;
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #52A88A 0%, var(--ambient-emerald-deep) 100%) !important;
+      box-shadow: 0 10px 28px rgba(0, 107, 84, 0.35) !important;
     }
 
     /* 2x3 Stat Matrix */
@@ -339,7 +339,7 @@
     }
 
     .stat-box:hover {
-      border-color: var(--color-voltage-lime);
+      border-color: var(--ambient-emerald-deep);
       transform: translateY(-2px);
       background: rgba(255, 255, 255, 0.9);
     }
@@ -372,11 +372,11 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: var(--color-voltage-lime);
+      background: var(--ambient-emerald-deep);
       border: 2px solid var(--color-univ-emerald);
       margin-top: 0.4rem;
       flex-shrink: 0;
-      box-shadow: 0 0 10px rgba(211, 251, 82, 0.6);
+      box-shadow: 0 0 10px rgba(0, 107, 84, 0.35);
     }
 
     /* Footer */
@@ -398,77 +398,279 @@
       flex-wrap: wrap;
       gap: 1.5rem;
     }
+  
+    /* ==========================================================================
+       Dynamic Role-Based 3-Column Glass Navbar (design.md Section 6.1)
+       ========================================================================== */
+    .navbar-outer-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 1000;
+      padding: 0 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .connext-navbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.6rem 1.4rem;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      box-shadow: none !important;
+      transition: all 0.25s ease;
+    }
+
+    .connext-navbar:hover {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(0, 107, 84, 0.25);
+    }
+
+    .nav-col-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #0C1F1A;
+    }
+
+    .nav-logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #006B54;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-brand-group:hover .nav-logo-box {
+      transform: scale(1.06);
+    }
+
+    .nav-brand-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0C1F1A;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: #4A615B;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .nav-col-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pill-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 100px;
+      padding: 4px 6px;
+      margin: 0;
+      list-style: none;
+      box-shadow: none !important;
+    }
+
+    .nav-pill-link {
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #4A615B;
+      text-decoration: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: 100px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+    }
+
+    .nav-pill-link:hover {
+      color: #006B54;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-pill-link.active {
+      color: #006B54;
+      background: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-pill-admin {
+      background: #006B54 !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-col-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .nav-user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.32rem 0.85rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: none !important;
+    }
+
+    .nav-user-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0C1F1A;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pill-btn, .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      color: #0C1F1A;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover, .btn-pill:hover {
+      background: #FFFFFF;
+      border-color: #006B54;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #006B54 !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      font-weight: 700 !important;
+      border-radius: 100px !important;
+      box-shadow: none !important;
+    }
+
+    .btn-primary:hover {
+      background: #00513F !important;
+    }
+
+    .pill-ghost {
+      background: transparent !important;
+      border: 1px solid rgba(0, 107, 84, 0.25) !important;
+      color: #0C1F1A !important;
+    }
+
+    .pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border-color: #006B54 !important;
+    }
+
+    @media (max-width: 960px) {
+      .connext-navbar {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        border-radius: 24px;
+      }
+      .nav-col-left, .nav-col-center, .nav-col-right {
+        justify-content: center;
+      }
+      .nav-pill-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- Ambient Liquid Mesh Background Canvas -->
-  <div class="liquid-background-canvas">
-    <div class="liquid-orb liquid-orb-1"></div>
-    <div class="liquid-orb liquid-orb-2"></div>
+  <div class="liquid-orb liquid-orb-2"></div>
   </div>
 
   <!-- Floating Dark Navbar -->
-  <div class="nav-wrapper">
-    <nav class="top-navbar">
-      <a href="/" class="brand-group">
-        <div class="iu-emblem">🎓</div>
-        <div class="connext-title">C<span style="color: var(--color-voltage-lime);">O</span>NNEXT</div>
-      </a>
+  <!-- Dynamic Role-Based 3-Column Glass Navbar -->
+  <div class="navbar-outer-wrapper">
+    <header class="connext-navbar" id="main-glass-navbar">
       
-      <ul class="nav-links">
-        <li><a href="/" class="nav-link">Home</a></li>
-        <li><a href="/about" class="nav-link active">About</a></li>
-        <li><a href="/users" class="nav-link">Kullanıcılar</a></li>
-        <li><a href="/jobs" class="nav-link">İlanlar</a></li>
-        <li><a href="/applications" class="nav-link">Başvurular</a></li>
-        <li><a href="/announcements" class="nav-link">Duyurular</a></li>
-        <li><a href="/events" class="nav-link">Etkinlikler</a></li>
-      </ul>
-
-      <div style="display: flex; gap: 0.6rem;">
-        <a href="/" class="pill-btn pill-lime" style="padding: 0.38rem 1rem; font-size: 0.82rem;">
-          Portal Giriş
+      <!-- Left Column: Brand (1fr) -->
+      <div class="nav-col-left">
+        <a href="/" class="nav-brand-group">
+          <div class="nav-logo-box" title="İstanbul Üniversitesi Alumni">🎓</div>
+          <div>
+            <div class="nav-brand-title">Alumly</div>
+            <div class="nav-brand-subtitle">İSTANBUL ÜNİVERSİTESİ</div>
+          </div>
         </a>
       </div>
-    </nav>
-  </div>
 
-  <main class="container">
-    
-    <!-- Hero Banner with Aurora Gradient -->
-    <section class="hero-banner">
-      <div class="parenthetical-eyebrow">
-        <span>⚡</span> (Y)our university legacy &middot; Established 1453
+      <!-- Center Column: Floating Frosted Pill Menu (auto) -->
+      <div class="nav-col-center">
+        <ul class="nav-pill-menu" id="shared-center-menu">
+          <li><a href="/" class="nav-pill-link ">Ana Sayfa</a></li>
+          <li><a href="/about" class="nav-pill-link active">Hakkında</a></li>
+        </ul>
       </div>
-      <h1 class="hero-title">About This Project</h1>
-      <p class="hero-subtitle">
-        <strong>Alumni Tracking System</strong> (Mezun Takip Sistemi) — İstanbul Üniversitesi mezunlarını, öğrencilerini ve akademisyenlerini bir araya getiren modern nesil kurumsal kariyer ve iletişim ağı platformudur.
-      </p>
-    </section>
 
-    <!-- Two-column Layout: Overview + Tech Stack -->
-    <div class="layout-grid">
-      
-      <!-- Left Column: Project Mission & Features -->
-      <article class="card">
-        <div class="parenthetical-eyebrow" style="color: var(--color-univ-emerald);">
-          <span>(Y)our</span> mission &amp; architecture.
+      <!-- Right Column: Contextual Auth Actions (1fr) -->
+      <div class="nav-col-right" id="shared-nav-actions">
+        <div id="shared-guest-container" style="display: flex; align-items: center; gap: 0.5rem;">
+          <a href="/login" class="pill-btn pill-ghost" id="nav-login-link">Giriş Yap</a>
+          <a href="/register" class="pill-btn btn-primary" id="nav-register-link">Kayıt Ol ↗</a>
         </div>
-        <h2 class="card-title">Akademik Miras &amp; Geleceğin Ağı</h2>
-        <p style="color: var(--color-warm-ink); line-height: 1.7; margin-bottom: 1.5rem; font-size: 0.98rem;">
-          Bu proje, mezunlarımızın profesyonel kariyer serüvenlerini takip edebilmeleri, mevcut öğrencilerimize mentorluk yapabilmeleri, staj ve iş ilanları yayınlayarak kurumsal bağlarını kuvvetlendirmeleri amacıyla tasarlanmıştır.
-        </p>
+      </div>
 
-        <div class="feature-item">
-          <div class="feature-bullet"></div>
-          <div>
-            <strong style="color: var(--color-forest-abyss);">İkili Görünüm Mimarisi (SSR + REST API):</strong>
-            <p style="color: var(--color-stone-neutral); font-size: 0.9rem; margin-top: 0.2rem;">
-              Sunucu taraflı dinamik EJS HTML arayüzü ile mobil ve üçüncü parti entegrasyonlar için tam uyumlu JSON REST API uç noktaları.
-            </p>
-          </div>
-        </div>
+    </header>
+  </div>
 
         <div class="feature-item">
           <div class="feature-bullet"></div>
@@ -491,7 +693,7 @@
         </div>
 
         <div style="margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-          <a href="/users" class="pill-btn pill-lime">Mezunları Keşfet &rarr;</a>
+          <a href="/users" class="pill-btn btn-primary">Mezunları Keşfet &rarr;</a>
           <a href="/jobs" class="pill-btn">Kariyer Fırsatları</a>
           <a href="/api/swagger" target="_blank" class="pill-btn">Swagger OpenAPI ↗</a>
         </div>
@@ -564,15 +766,84 @@
   <footer>
     <div class="footer-inner">
       <div style="display: flex; align-items: center; gap: 0.75rem;">
-        <span style="color: var(--color-voltage-lime); font-size: 1.2rem;">🎓</span>
+        <span style="color: var(--ambient-emerald-deep); font-size: 1.2rem;">🎓</span>
         <strong style="color: #ffffff; font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; letter-spacing: 0.15em;">CONNEXT</strong>
         <span>&bull; İstanbul Üniversitesi Mezun Takip Sistemi</span>
       </div>
       <div>
-        <a href="/" class="pill-btn pill-lime" style="padding: 0.38rem 1rem; font-size: 0.82rem;">Ana Sayfaya Git</a>
+        <a href="/" class="pill-btn btn-primary" style="padding: 0.38rem 1rem; font-size: 0.82rem;">Ana Sayfaya Git</a>
       </div>
     </div>
   </footer>
+
+
+  <script>
+    async function handleSharedLogout(e) {
+      if (e) e.preventDefault();
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (err) {}
+      localStorage.removeItem('connext_token');
+      localStorage.removeItem('connext_user');
+      window.location.href = '/login?success=' + encodeURIComponent('Başarıyla çıkış yapıldı.');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      let u = null;
+      const storedUserStr = localStorage.getItem('connext_user');
+      if (storedUserStr) {
+        try { u = JSON.parse(storedUserStr); } catch (e) {}
+      }
+
+      if (!u) {
+        try {
+          const res = await fetch('/api/auth/me');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.user) {
+              u = data.user;
+              localStorage.setItem('connext_user', JSON.stringify(u));
+            }
+          }
+        } catch (e) {}
+      }
+
+      const centerMenu = document.getElementById('shared-center-menu');
+      const actions = document.getElementById('shared-nav-actions');
+
+      if (u && (u.fullName || u.email)) {
+        if (centerMenu) {
+          const isAdmin = u.role === 'ADMIN';
+          const curPath = window.location.pathname;
+          centerMenu.innerHTML = `
+            <li><a href="/" class="nav-pill-link ${curPath === '/' ? 'active' : ''}">Ana Sayfa</a></li>
+            <li><a href="/users" class="nav-pill-link ${curPath.startsWith('/users') ? 'active' : ''}">Mezun Rehberi</a></li>
+            <li><a href="/jobs" class="nav-pill-link ${curPath.startsWith('/jobs') ? 'active' : ''}">Kariyer &amp; İlanlar</a></li>
+            <li><a href="/announcements" class="nav-pill-link ${curPath.startsWith('/announcements') ? 'active' : ''}">Duyurular</a></li>
+            ${isAdmin ? `<li><a href="/admin" class="nav-pill-link nav-pill-admin ${curPath.startsWith('/admin') ? 'active' : ''}" id="nav-admin-link">🛡️ Admin Panel</a></li>` : ''}
+          `;
+        }
+
+        if (actions) {
+          let roleBadge = '<span class="badge badge-student" style="background:#D9F2E8;color:#006B54;border:1px solid #A3D9C5;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">ÖĞRENCİ</span>';
+          if (u.role === 'ADMIN') {
+            roleBadge = '<span class="badge badge-admin" style="background:#006B54;color:#FFFFFF;border:1px solid #00513F;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">YÖNETİCİ</span>';
+          } else if (u.role === 'ALUMNI') {
+            roleBadge = '<span class="badge badge-alumni" style="background:rgba(82,168,138,0.2);color:#0C1F1A;border:1px solid #52A88A;padding:2px 8px;border-radius:100px;font-family:JetBrains Mono, monospace;font-size:0.7rem;font-weight:700;">MEZUN</span>';
+          }
+
+          actions.innerHTML = `
+            <div class="nav-user-pill" style="display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);padding:0.32rem 0.85rem;border-radius:100px;border:1px solid rgba(255,255,255,0.75);">
+              <span class="nav-user-name" style="font-size:0.86rem;font-weight:700;color:#0C1F1A;">👤 ${u.fullName || u.email}</span>
+              ${roleBadge}
+              <a href="/profile" style="font-size:0.78rem;font-weight:700;color:#006B54;background:rgba(217,242,232,0.75);border:1px solid rgba(0,107,84,0.2);border-radius:100px;padding:0.18rem 0.65rem;text-decoration:none;white-space:nowrap;">Profilim</a>
+            </div>
+            <a href="/logout" onclick="handleSharedLogout(event)" class="pill-btn pill-ghost" style="padding:0.4rem 1rem;font-size:0.82rem;">Çıkış Yap ↗</a>
+          `;
+        }
+      }
+    });
+  </script>
 
 </body>
 </html>

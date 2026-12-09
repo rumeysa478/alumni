@@ -10,6 +10,14 @@ export const swaggerDocument = {
     }
   },
   servers: [
+    ...(process.env.APP_URL || process.env.RENDER_EXTERNAL_URL
+      ? [
+          {
+            url: String(process.env.APP_URL || process.env.RENDER_EXTERNAL_URL).replace(/\/+$/, ''),
+            description: 'Canlı Sunucu (Render / Production URL)'
+          }
+        ]
+      : []),
     {
       url: 'http://localhost:5000',
       description: 'Lokal Geliştirme Sunucusu (Varsayılan Port 5000)'

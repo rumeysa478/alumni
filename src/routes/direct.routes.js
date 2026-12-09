@@ -7,6 +7,9 @@
 import { Router } from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { AUTH_COOKIE_NAME, authenticate } from '../middleware/auth.middleware.js';
+import userModel from '../models/user.model.js';
+import alumniProfileModel from '../models/alumniProfile.model.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -42,6 +45,151 @@ directRouter.get('/', (req, res) => {
  */
 directRouter.get('/about', (req, res) => {
   res.sendFile(path.join(rootDir, 'public', 'about.html'));
+});
+
+/**
+ * GET /register & GET /auth/register - Kullanıcı Kayıt Sayfası (Full-Stack Registration UI)
+ */
+directRouter.get(['/register', '/auth/register'], (req, res) => {
+  if (req.accepts('html')) {
+    return res.render('auth/register', {
+      title: 'Kayıt Ol | CONNEXT Alumni Kayıt Masası',
+      successMessage: req.query.success || null,
+      errorMessage: req.query.error || null,
+      role: req.query.role || 'STUDENT'
+    });
+  }
+  res.status(200).json({
+    message: 'User Registration Portal',
+    registerApi: 'POST /api/auth/register'
+  });
+});
+
+/**
+ * GET /login & GET /auth/login - Kullanıcı Giriş Sayfası (Full-Stack Login UI)
+ */
+directRouter.get(['/login', '/auth/login'], (req, res) => {
+  if (req.accepts('html')) {
+    return res.render('auth/login', {
+      title: 'Giriş Yap | CONNEXT',
+      successMessage: req.query.success || null,
+      errorMessage: req.query.error || null,
+      redirectUrl: req.query.redirect || '/users'
+    });
+  }
+  res.status(200).json({
+    message: 'User Login Portal',
+    loginApi: 'POST /api/auth/login'
+  });
+});
+
+/**
+ * GET /logout - Web Oturum Kapatma ve Yönlendirme
+ */
+directRouter.get('/logout', (req, res) => {
+  res.clearCookie(AUTH_COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production'
+  });
+  const message = encodeURIComponent('Başarıyla çıkış yapıldı.');
+  res.redirect(`/login?success=${message}`);
+});
+
+/**
+ * GET /forgot-password - Şifremi Unuttum Sayfası
+ */
+directRouter.get('/forgot-password', (req, res) => {
+  if (req.accepts('html')) {
+    return res.render('auth/forgot-password', {
+      title: 'Şifremi Unuttum | Alumly',
+      successMessage: req.query.success || null,
+      errorMessage: req.query.error || null
+    });
+  }
+  res.status(200).json({
+    message: 'Forgot Password Portal',
+    forgotPasswordApi: 'POST /api/auth/forgot-password'
+  });
+});
+
+/**
+ * GET /reset-password - Yeni Şifre Belirleme Sayfası
+ */
+directRouter.get('/reset-password', (req, res) => {
+  if (req.accepts('html')) {
+    return res.render('auth/reset-password', {
+      title: 'Şifre Sıfırla | Alumly',
+      token: req.query.token || '',
+      successMessage: req.query.success || null,
+      errorMessage: req.query.error || null
+    });
+  }
+  res.status(200).json({
+    message: 'Reset Password Portal',
+    resetPasswordApi: 'POST /api/auth/reset-password'
+  });
+});
+
+/**
+ * GET /profile - Giriş Yapmış Kullanıcının Profil & Varsayılan CV (PDF) Sayfası
+ */
+directRouter.get('/profile', authenticate, async (req, res) => {
+  try {
+    const userId = req.user?.id || req.user?.userId;
+    const user = await userModel.getById(userId);
+    if (!user) {
+      return res.redirect('/login?error=' + encodeURIComponent('Kullanıcı kaydı bulunamadı.'));
+    }
+
+    const profile = await alumniProfileModel.getByUserId(userId).catch(() => null);
+    return res.render('profile/index', {
+      title: 'Profilim & CV Yönetimi | Alumly',
+      user,
+      profile,
+      currentUser: req.user,
+      successMessage: req.query.success || null,
+      errorMessage: req.query.error || null
+    });
+  } catch (error) {
+    console.error('Profil sayfası render hatası:', error);
+    return res.status(500).render('error', {
+      title: 'Hata',
+      message: 'Profil sayfası yüklenirken bir hata oluştu.'
+    });
+  }
+});
+
+/**
+ * GET /admin - Yönetici Paneli Arayüzü (Admin Panel UI)
+ * Rol Koruması: Sadece role === 'ADMIN' erişebilir.
+ * Yetkisiz kullanıcıları /login veya / sayfasına yönlendirir.
+ */
+directRouter.get('/admin', (req, res) => {
+  // 1. Giriş yapılmamışsa -> /login
+  if (!req.user) {
+    const returnUrl = encodeURIComponent('/admin');
+    return res.redirect(`/login?error=Yönetici+paneline+erişmek+için+lütfen+giriş+yapınız&redirect=${returnUrl}`);
+  }
+
+  // 2. Rolü ADMIN değilse -> /
+  const userRole = String(req.user.role || '').toUpperCase();
+  if (userRole !== 'ADMIN') {
+    return res.redirect('/?error=Yönetici+paneline+yalnızca+ADMIN+hesapları+erişebilir');
+  }
+
+  // 3. Admin ise -> render views/admin/index.ejs
+  if (req.accepts('html')) {
+    return res.render('admin/index', {
+      title: 'Yönetici Paneli (Admin Panel)',
+      currentUser: req.user
+    });
+  }
+
+  res.status(200).json({
+    message: 'Admin Panel Access Granted',
+    user: req.user
+  });
 });
 
 /**

@@ -15,7 +15,7 @@
       </p>
     </div>
     <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
-      <a href="/jobs/new" class="pill-btn pill-lime">
+      <a href="/jobs/new" class="pill-btn btn-primary">
         <span>➕</span> Yeni İlan Yayınla
       </a>
       <a href="/api/jobs" target="_blank" class="pill-btn" style="font-family: var(--font-mono); font-size: 0.82rem;">
@@ -74,7 +74,7 @@
       </div>
 
       <div style="display: flex; gap: 0.5rem;">
-        <button type="submit" class="pill-btn pill-yellow">Filtrele</button>
+        <button type="submit" class="pill-btn pill-ghost">Filtrele</button>
         <% if (filters && (filters.search || filters.type || filters.work_model)) { %>
           <a href="/jobs" class="pill-btn" style="background: var(--color-mist-surface);">Temizle</a>
         <% } %>
@@ -92,7 +92,7 @@
           
           <div style="flex: 1; min-width: 280px;">
             <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.65rem; flex-wrap: wrap;">
-              <span class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); font-weight: 800;">
+              <span class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); font-weight: 800;">
                 <%= job.type %>
               </span>
               <span class="badge" style="background: var(--color-forest-abyss); color: #ffffff;">
@@ -132,7 +132,7 @@
               👥 <%= typeof job.applicationsCount !== 'undefined' ? job.applicationsCount : 0 %> Başvuru
             </div>
             <div style="display: flex; gap: 0.5rem;">
-              <a href="/applications/new?job_id=<%= job.id %>" class="pill-btn pill-lime" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
+              <a href="/applications/new?job_id=<%= job.id %>" class="pill-btn btn-primary" style="font-size: 0.85rem; padding: 0.4rem 1rem;">
                 Hemen Başvur &rarr;
               </a>
               <a href="/jobs/<%= job.id %>" class="pill-btn" style="font-size: 0.85rem; padding: 0.4rem 0.85rem;">
@@ -153,7 +153,7 @@
       <p style="color: var(--color-stone-neutral); font-size: 0.95rem; margin-bottom: 1.25rem;">
         Aradığınız kriterlere uygun iş veya staj ilanı bulunamadı.
       </p>
-      <a href="/jobs/new" class="pill-btn pill-lime">+ Yeni İlan Yayınla</a>
+      <a href="/jobs/new" class="pill-btn btn-primary">+ Yeni İlan Yayınla</a>
     </div>
   <% } %>
 </div>

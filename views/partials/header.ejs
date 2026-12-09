@@ -3,66 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= typeof title !== 'undefined' ? title : 'CONNEXT' %> | İstanbul University Alumni Portal</title>
+  <title><%= typeof title !== 'undefined' ? title : 'Alumly | İstanbul Üniversitesi Alumni Portal' %></title>
   
-  <!-- Google Fonts: Playfair Display (Serif), Plus Jakarta Sans (UI Sans), IBM Plex Mono (Data & Eyebrows) -->
+  <!-- Google Fonts: Source Serif 4 (Headings), Inter (UI Sans), JetBrains Mono (Data & Eyebrows) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;0,8..60,900;1,8..60,600;1,8..60,700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      /* CONNEXT Liquid Glass Design Tokens (design.md & brand.md) */
-      --color-voltage-lime: #d3fb52;
-      --color-canary-yellow: #facc15;
-      --color-highlight-yellow: #f9f5a2;
-      --color-univ-emerald: #005b38;
-      --color-forest-abyss: #052326;
-      --color-carbon-ink: #14151c;
-      --color-warm-ink: #363737;
-      --color-stone-neutral: #71717a;
-      --color-ash-hairline: rgba(229, 231, 235, 0.7);
-      --color-mist-surface: rgba(243, 244, 246, 0.7);
-      --color-sage-tint: #f0fdf4;
-      --color-butter-tint: #fefce8;
-      --color-canvas-bg: #f8faf8;
-      --color-paper-canvas: #ffffff;
+      /* ==========================================================================
+         Pure Istanbul University Emerald Green iOS Glassmorphism Design Tokens
+         ========================================================================== */
+      --ambient-emerald-deep: #006B54;
+      --ambient-emerald-mid: #52A88A;
+      --ambient-emerald-soft: #A3D9C5;
+      --ambient-emerald-light: #D9F2E8;
+      
+      --color-ink-black: #0C1F1A;
+      --color-primary-cta: #006B54;
+      --color-primary-cta-hover: #00513F;
+      --color-slate-body: #4A615B;
+      --color-slate-dark: #2B423C;
+      --color-accent-emerald: #008568;
+      --footer-bg: rgba(12, 31, 26, 0.96);
+      --color-paper-canvas: #FFFFFF;
 
-      /* Liquid Glass Tokens */
-      --glass-bg-subtle: rgba(255, 255, 255, 0.55);
-      --glass-bg-card: rgba(255, 255, 255, 0.74);
-      --glass-bg-card-hover: rgba(255, 255, 255, 0.88);
-      --glass-bg-nav: rgba(5, 35, 38, 0.75);
-      --glass-border-light: rgba(255, 255, 255, 0.8);
-      --glass-border-dark: rgba(255, 255, 255, 0.22);
-      --glass-specular-edge: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95);
-      --glass-blur-sm: blur(14px) saturate(180%);
-      --glass-blur-md: blur(24px) saturate(190%);
-      --glass-shadow: 0 14px 40px -8px rgba(5, 35, 38, 0.08), 0 4px 16px rgba(0, 0, 0, 0.03);
-      --glass-shadow-hover: 0 20px 48px -10px rgba(0, 91, 56, 0.16);
+      /* Backward Compatibility Aliases */
+      --color-univ-emerald: #006B54;
+      --color-forest-abyss: #0C1F1A;
+      --color-carbon-ink: #0C1F1A;
+      --color-warm-ink: #4A615B;
+      --color-stone-neutral: #4A615B;
+      --color-ash-hairline: rgba(255, 255, 255, 0.65);
+      --color-mist-surface: rgba(217, 242, 232, 0.4);
+      --color-sage-tint: #D9F2E8;
+      --color-butter-tint: #D9F2E8;
+      --color-canvas-bg: transparent;
 
-      /* Semantic mappings */
-      --primary: var(--color-univ-emerald);
-      --primary-accent: var(--color-voltage-lime);
-      --connext-border: #14151c;
-      --connext-border-light: rgba(229, 231, 235, 0.7);
-      --text-main: var(--color-carbon-ink);
-      --text-muted: var(--color-stone-neutral);
-      --bg-page: var(--color-canvas-bg);
-      --bg-card: var(--glass-bg-card);
+      /* iOS Glassmorphism Tokens */
+      --glass-bg-card: rgba(255, 255, 255, 0.78);
+      --glass-bg-card-hover: rgba(255, 255, 255, 0.90);
+      --glass-bg-nav: rgba(255, 255, 255, 0.75);
+      --glass-bg-pill: rgba(255, 255, 255, 0.60);
+      --glass-border-light: rgba(255, 255, 255, 0.75);
+      --glass-border-subtle: rgba(255, 255, 255, 0.50);
+      --glass-border-dark: rgba(255, 255, 255, 0.65);
+      --glass-blur-sm: blur(14px);
+      --glass-blur-md: blur(16px);
+      --glass-shadow: none !important;
+      --glass-shadow-hover: none !important;
 
       /* Typography */
-      --font-display: 'Playfair Display', Charter, Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: 'IBM Plex Mono', Menlo, Consolas, monospace;
-      --font-serif: 'Spectral', Georgia, serif;
+      --font-display: 'Source Serif 4', Charter, Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', Menlo, Consolas, monospace;
+      --font-serif: 'Source Serif 4', Georgia, serif;
 
-      /* Shapes & Radii */
+      /* Radii */
       --radius-sm: 8px;
-      --radius-md: 14px;
+      --radius-md: 12px;
       --radius-lg: 20px;
-      --radius-xl: 26px;
-      --radius-pill: 9999px;
+      --radius-xl: 24px;
+      --radius-form: 16px;
+      --radius-pill: 100px;
     }
 
     * {
@@ -73,8 +77,11 @@
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      background: linear-gradient(135deg, #A3D9C5 0%, #D9F2E8 28%, #FFFFFF 52%, #52A88A 78%, #006B54 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      color: var(--color-ink-black);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
@@ -82,7 +89,7 @@
       position: relative;
     }
 
-    /* Ambient Liquid Mesh Background Canvas */
+    /* Subtle Ambient Light Orbs */
     .liquid-background-canvas {
       position: fixed;
       top: 0;
@@ -98,54 +105,28 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: 0.65;
-      mix-blend-mode: multiply;
-      animation: floatOrb 22s infinite alternate ease-in-out;
+      opacity: 0.35;
+      pointer-events: none;
     }
 
     .liquid-orb-1 {
-      width: 540px;
-      height: 540px;
-      background: radial-gradient(circle, rgba(211, 251, 82, 0.8) 0%, rgba(211, 251, 82, 0.1) 70%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, #A3D9C5 0%, rgba(163, 217, 197, 0.1) 70%);
       top: -100px;
       left: -80px;
-      animation-duration: 24s;
     }
 
     .liquid-orb-2 {
-      width: 580px;
-      height: 580px;
-      background: radial-gradient(circle, rgba(122, 243, 255, 0.7) 0%, rgba(122, 243, 255, 0.1) 70%);
-      top: 20%;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, #52A88A 0%, rgba(82, 168, 138, 0.1) 70%);
+      top: 30%;
       right: -120px;
-      animation-duration: 28s;
-      animation-delay: -6s;
     }
 
-    .liquid-orb-3 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.6) 0%, rgba(250, 204, 21, 0.08) 70%);
-      bottom: -100px;
-      left: 15%;
-      animation-duration: 20s;
-      animation-delay: -10s;
-    }
-
-    @keyframes floatOrb {
-      0% {
-        transform: translate(0, 0) scale(1) rotate(0deg);
-      }
-      50% {
-        transform: translate(50px, 40px) scale(1.1) rotate(15deg);
-      }
-      100% {
-        transform: translate(-30px, 60px) scale(0.95) rotate(-10deg);
-      }
-    }
-
-    /* Font utilities */
-    .font-serif, h1, h2, .connext-brand-title {
+    /* Font Utilities */
+    .font-serif, h1, h2, .brand-wordmark {
       font-family: var(--font-display);
     }
 
@@ -153,42 +134,34 @@
       font-family: var(--font-mono);
     }
 
-    /* School-style parenthetical captions & highlighted letters */
+    /* Academic Parenthetical Eyebrow */
     .parenthetical-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--color-univ-emerald);
+      color: var(--ambient-emerald-deep);
       letter-spacing: 0.04em;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
 
     .letter-highlight {
-      background-color: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      font-weight: 800;
-      padding: 0 0.25rem;
-      border-radius: 4px;
+      background-color: var(--ambient-emerald-light);
+      color: var(--ambient-emerald-deep);
+      font-weight: 700;
+      padding: 0 0.3rem;
+      border-radius: 6px;
       display: inline-block;
-      line-height: 1.1;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      line-height: 1.2;
+      border: 1px solid var(--ambient-emerald-soft);
     }
 
-    .letter-highlight-yellow {
-      background-color: var(--color-canary-yellow);
-      color: var(--color-forest-abyss);
-      font-weight: 800;
-      padding: 0 0.25rem;
-      border-radius: 4px;
-      display: inline-block;
-      line-height: 1.1;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-
-    /* Wizz-style Liquid Glass Floating Navigation Bar */
+    /* ==========================================================================
+       Dynamic Role-Based 3-Column Glass Navbar (design.md Section 6.1)
+       Layout: grid-template-columns: 1fr auto 1fr
+       ========================================================================== */
     .navbar-outer-wrapper {
       position: sticky;
       top: 16px;
@@ -198,420 +171,261 @@
     }
 
     .connext-navbar {
-      background: var(--glass-bg-nav);
-      color: #ffffff;
-      border: 1.5px solid var(--glass-border-dark);
-      border-radius: var(--radius-pill);
-      box-shadow: 0 20px 45px -10px rgba(5, 35, 38, 0.35), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45);
-      max-width: 1360px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1.25rem;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0.65rem 1.5rem;
+      padding: 0.6rem 1.4rem;
+      background: var(--glass-bg-nav);
       backdrop-filter: var(--glass-blur-md);
       -webkit-backdrop-filter: var(--glass-blur-md);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--radius-pill);
+      box-shadow: none !important;
+      transition: all 0.25s ease;
     }
 
     .connext-navbar:hover {
-      box-shadow: 0 24px 55px -10px rgba(5, 35, 38, 0.45), inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.6);
-      border-color: rgba(211, 251, 82, 0.4);
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(0, 107, 84, 0.25);
     }
 
-    .navbar-container {
+    /* Left Column: Brand (1fr) */
+    .nav-col-left {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 1.25rem;
-      flex-wrap: wrap;
+      justify-content: flex-start;
     }
 
-    .brand-section {
+    .nav-brand-group {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
       text-decoration: none;
-      color: #ffffff;
+      color: var(--color-ink-black);
     }
 
-    /* Istanbul University Alumni Emblem */
-    .iu-emblem {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #10b981 100%);
-      border: 2px solid #ffffff;
+    .nav-logo-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--color-forest-abyss);
-      font-size: 1.2rem;
-      box-shadow: 0 4px 14px rgba(211, 251, 82, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      font-size: 1.15rem;
+      font-weight: 900;
       flex-shrink: 0;
-      font-weight: 900;
-      transition: transform 0.25s ease;
+      transition: transform 0.2s ease;
     }
 
-    .brand-section:hover .iu-emblem {
-      transform: scale(1.08) rotate(5deg);
+    .nav-brand-group:hover .nav-logo-box {
+      transform: scale(1.06);
     }
 
-    .connext-logo-text {
+    .nav-brand-title {
       font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 900;
-      letter-spacing: 0.24em;
-      color: #ffffff;
-      text-transform: uppercase;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--color-ink-black);
       line-height: 1;
+      letter-spacing: -0.01em;
     }
 
-    .connext-logo-badge {
+    .nav-brand-subtitle {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      background: rgba(211, 251, 82, 0.2);
-      color: var(--color-voltage-lime);
-      border: 1px solid var(--color-voltage-lime);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      letter-spacing: 0.05em;
+      font-size: 0.68rem;
+      color: var(--color-slate-body);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
     }
 
-    /* Navigation Links */
-    .connext-nav-links {
+    /* Center Column: Floating Frosted Pill Menu (auto) */
+    .nav-col-center {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      list-style: none;
-      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .connext-nav-link {
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #f1f5f9;
-      text-decoration: none;
-      padding: 0.45rem 0.95rem;
+    .nav-pill-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: var(--radius-pill);
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 4px 6px;
+      margin: 0;
+      list-style: none;
+      box-shadow: none !important;
+    }
+
+    .nav-pill-link {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--color-slate-body);
+      text-decoration: none;
+      padding: 0.42rem 0.95rem;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      white-space: nowrap;
     }
 
-    .connext-nav-link:hover {
-      color: var(--color-voltage-lime);
-      background-color: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
+    .nav-pill-link:hover {
+      color: var(--ambient-emerald-deep);
+      background: rgba(255, 255, 255, 0.85);
     }
 
-    .connext-nav-link.active {
-      color: var(--color-forest-abyss);
-      background-color: var(--color-voltage-lime);
+    .nav-pill-link.active {
+      color: var(--ambient-emerald-deep);
+      background: #FFFFFF;
       font-weight: 700;
     }
 
-    /* Right Controls */
-    .connext-nav-right {
+    .nav-pill-admin {
+      background: var(--ambient-emerald-deep) !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+
+    .nav-pill-admin:hover {
+      background: var(--color-primary-cta-hover) !important;
+    }
+
+    /* Right Column: Contextual Auth Actions (1fr) */
+    .nav-col-right {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 0.65rem;
-      position: relative;
     }
 
-    .circle-icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.95rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .circle-icon-btn:hover {
-      background: var(--color-voltage-lime);
-      color: var(--color-forest-abyss);
-      transform: scale(1.08);
-      border-color: var(--color-voltage-lime);
-    }
-
-    /* Pillow-soft Search Bar */
-    .search-pill-container {
-      position: relative;
-    }
-
-    .search-pill-bar {
+    .nav-user-pill {
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.32rem 0.85rem;
       border-radius: var(--radius-pill);
-      padding: 0.28rem 0.95rem;
-      min-width: 200px;
-      backdrop-filter: blur(8px);
-      transition: all 0.2s;
+      border: 1px solid var(--glass-border-light);
+      box-shadow: none !important;
     }
 
-    .search-pill-bar:focus-within {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: var(--color-voltage-lime);
-      box-shadow: 0 0 0 3px rgba(211, 251, 82, 0.4);
-    }
-
-    .search-pill-input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-family: inherit;
-      font-size: 0.85rem;
-      color: #ffffff;
-      width: 130px;
-      padding: 0.25rem 0.4rem;
-    }
-
-    .search-pill-bar:focus-within .search-pill-input {
-      color: var(--color-carbon-ink);
-    }
-
-    .search-icon-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      padding: 2px;
-    }
-
-    .search-pill-bar:focus-within .search-icon-btn {
-      color: var(--color-carbon-ink);
-    }
-
-    /* Page Layout: Side Rails + Central Stage */
-    .page-layout-wrapper {
-      max-width: 1420px;
-      margin: 0 auto;
-      display: flex;
-      width: 100%;
-      flex: 1;
-      position: relative;
-      padding: 0 1rem;
-    }
-
-    /* Left & Right Navigation Rails */
-    .side-nav-rail {
-      width: 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-top: 1.5rem;
-      gap: 1.25rem;
-      position: sticky;
-      top: 96px;
-      height: calc(100vh - 120px);
-      z-index: 50;
-      flex-shrink: 0;
-    }
-
-    .side-nav-rail.left-rail {
-      border-right: 1.5px solid rgba(20, 21, 28, 0.1);
-    }
-
-    .side-nav-rail.right-rail {
-      border-left: 1.5px solid rgba(20, 21, 28, 0.1);
-    }
-
-    .rail-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      color: var(--color-forest-abyss);
-      text-decoration: none;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255, 255, 255, 0.95);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-
-    .rail-btn:hover {
-      transform: scale(1.12);
-      box-shadow: 0 8px 24px rgba(211, 251, 82, 0.45);
-      background-color: var(--color-voltage-lime);
-      border-color: rgba(255, 255, 255, 1);
-    }
-
-    .rail-btn-tooltip {
-      position: absolute;
-      left: 115%;
-      background: var(--color-forest-abyss);
-      color: #ffffff;
-      font-size: 0.74rem;
-      font-family: var(--font-mono);
-      font-weight: 600;
+    .nav-user-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--color-ink-black);
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
       white-space: nowrap;
-      padding: 0.3rem 0.7rem;
-      border-radius: 8px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s;
-      border: 1px solid rgba(255,255,255,0.2);
-      z-index: 60;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
     }
 
-    .rail-btn:hover .rail-btn-tooltip {
-      opacity: 1;
+    .nav-profile-link {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ambient-emerald-deep);
+      background: rgba(217, 242, 232, 0.75);
+      border: 1px solid rgba(0, 107, 84, 0.2);
+      border-radius: var(--radius-pill);
+      padding: 0.18rem 0.65rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    .right-rail .rail-btn-tooltip {
-      left: auto;
-      right: 115%;
+    .nav-profile-link:hover {
+      background: var(--ambient-emerald-deep);
+      color: #FFFFFF;
     }
 
-    /* Main Container Content Area */
-    .container {
-      flex: 1;
-      max-width: 1200px;
-      margin: 1rem auto 3rem;
-      padding: 0 1.75rem;
-      min-width: 0;
-    }
-
-    /* CONNEXT Liquid Glass Pill Buttons */
+    /* Pills & Buttons */
     .pill-btn, .btn-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.5rem 1.3rem;
+      padding: 0.5rem 1.25rem;
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 600;
       border-radius: var(--radius-pill);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
-      color: var(--color-carbon-ink);
+      border: 1px solid var(--glass-border-light);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      color: var(--color-ink-black);
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.04), inset 0 1px 1px rgba(255, 255, 255, 0.95);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: none !important;
+      transition: all 0.2s ease;
     }
 
     .pill-btn:hover, .btn-pill:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-      background: rgba(255, 255, 255, 0.95);
+      background: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
+      transform: translateY(-1px);
     }
 
-    /* Voltage Lime Pill */
-    .pill-lime, .btn-primary {
-      background: linear-gradient(135deg, var(--color-voltage-lime) 0%, #bcf336 100%) !important;
-      color: var(--color-forest-abyss) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
-      font-weight: 800 !important;
-      box-shadow: 0 6px 20px rgba(211, 251, 82, 0.45), inset 0 1px 1.5px rgba(255, 255, 255, 0.9) !important;
-    }
-
-    .pill-lime:hover, .btn-primary:hover {
-      background: linear-gradient(135deg, #e2ff6b 0%, var(--color-voltage-lime) 100%) !important;
-      transform: translateY(-2px) scale(1.02) !important;
-      box-shadow: 0 10px 28px rgba(211, 251, 82, 0.65) !important;
-    }
-
-    /* Canary Yellow Pill */
-    .pill-yellow, .pill-peach {
-      background: linear-gradient(135deg, var(--color-canary-yellow) 0%, #eab308 100%) !important;
-      color: var(--color-forest-abyss) !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+    .btn-primary, .pill-primary {
+      background: var(--color-primary-cta) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
       font-weight: 700 !important;
-      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.4), inset 0 1px 1.5px rgba(255, 255, 255, 0.9) !important;
+      border-radius: var(--radius-pill) !important;
+      box-shadow: none !important;
     }
 
-    .pill-yellow:hover, .pill-peach:hover {
-      background: linear-gradient(135deg, #fef08a 0%, var(--color-canary-yellow) 100%) !important;
-      transform: translateY(-2px) !important;
+    .btn-primary:hover, .pill-primary:hover {
+      background: var(--color-primary-cta-hover) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
     }
 
-    /* Emerald Pill */
-    .pill-emerald, .pill-pink {
-      background: rgba(220, 252, 231, 0.85) !important;
-      color: var(--color-univ-emerald) !important;
-      border: 1.5px solid rgba(134, 239, 172, 0.8) !important;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 12px rgba(0, 91, 56, 0.08) !important;
+    .pill-ghost {
+      background: transparent;
+      border: 1px solid rgba(0, 107, 84, 0.25);
+      color: var(--color-ink-black);
     }
 
-    .pill-emerald:hover, .pill-pink:hover {
-      background: #bbf7d0 !important;
-      transform: translateY(-2px) !important;
+    .pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: var(--ambient-emerald-deep);
     }
 
-    /* Dark Pill */
-    .pill-dark {
-      background: var(--color-forest-abyss) !important;
-      color: #ffffff !important;
-      border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
-      backdrop-filter: blur(10px) !important;
-    }
-
-    .pill-dark:hover {
-      background: #0b393e !important;
-      color: var(--color-voltage-lime) !important;
-    }
-
-    /* Danger Button */
-    .btn-danger {
-      background: rgba(254, 226, 226, 0.85);
-      color: #991b1b;
-      border: 1.5px solid rgba(239, 68, 68, 0.6);
-      font-weight: 700;
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-danger:hover {
-      background: #ef4444;
-      color: #ffffff;
-    }
-
-    /* Liquid Glass Cards */
-    .card {
+    /* Cards & Glass Surfaces */
+    .card, .glass-card {
       background: var(--glass-bg-card);
       backdrop-filter: var(--glass-blur-md);
       -webkit-backdrop-filter: var(--glass-blur-md);
       border-radius: var(--radius-lg);
-      border: 1.5px solid var(--glass-border-light);
-      box-shadow: var(--glass-shadow), var(--glass-specular-edge);
+      border: 1px solid var(--glass-border-light);
+      box-shadow: none !important;
       overflow: hidden;
       margin-bottom: 1.75rem;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.25s ease;
     }
 
-    .card:hover {
+    .card:hover, .glass-card:hover {
       background: var(--glass-bg-card-hover);
-      box-shadow: var(--glass-shadow-hover), var(--glass-specular-edge);
+      border-color: rgba(0, 107, 84, 0.3);
       transform: translateY(-2px);
-      border-color: rgba(211, 251, 82, 0.7);
     }
 
     .card-header {
-      padding: 1.25rem 1.75rem;
-      border-bottom: 1px solid var(--color-ash-hairline);
+      padding: 1.2rem 1.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -619,39 +433,67 @@
     }
 
     .card-body {
-      padding: 1.75rem;
+      padding: 1.6rem;
     }
 
-    /* Badges in Liquid Glass */
+    /* Badges */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      padding: 0.3rem 0.75rem;
+      padding: 0.25rem 0.7rem;
       border-radius: var(--radius-pill);
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      border: 1px solid rgba(0,0,0,0.08);
-      backdrop-filter: blur(6px);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      box-shadow: none !important;
     }
 
-    .badge-alumni { background-color: rgba(220, 252, 231, 0.85); color: var(--color-univ-emerald); border-color: #86efac; }
-    .badge-student { background-color: rgba(254, 249, 195, 0.85); color: #854d0e; border-color: #fde047; }
-    .badge-admin { background-color: var(--color-forest-abyss); color: var(--color-voltage-lime); border-color: var(--color-forest-abyss); }
-    .badge-verified { background-color: rgba(220, 252, 231, 0.85); color: #166534; border-color: #86efac; }
-    .badge-unverified { background-color: rgba(241, 245, 249, 0.85); color: #64748b; border-color: #cbd5e1; }
-    .badge-event { background-color: rgba(254, 252, 232, 0.85); color: #713f12; border-color: #fef08a; }
-    .badge-career { background-color: rgba(220, 252, 231, 0.85); color: #065f46; border-color: #a7f3d0; }
-    .badge-academic { background-color: rgba(254, 249, 195, 0.85); color: #854d0e; border-color: #fde047; }
-    .badge-general { background-color: rgba(243, 244, 246, 0.85); color: #334155; border-color: #e5e7eb; }
-    .badge-active { background-color: rgba(220, 252, 231, 0.85); color: #15803d; border-color: #86efac; }
-    .badge-inactive { background-color: rgba(254, 226, 226, 0.85); color: #b91c1c; border-color: #fca5a5; }
+    .badge-student {
+      background-color: var(--ambient-emerald-light);
+      color: var(--ambient-emerald-deep);
+      border: 1px solid var(--ambient-emerald-soft);
+    }
 
-    /* Forms */
+    .badge-alumni {
+      background-color: rgba(82, 168, 138, 0.2);
+      color: var(--color-ink-black);
+      border: 1px solid var(--ambient-emerald-mid);
+    }
+
+    .badge-admin {
+      background-color: var(--ambient-emerald-deep);
+      color: #FFFFFF;
+      border: 1px solid #00513F;
+    }
+
+    .badge-verified, .badge-active {
+      background-color: var(--ambient-emerald-light);
+      color: var(--ambient-emerald-deep);
+      border: 1px solid var(--ambient-emerald-soft);
+    }
+
+    .badge-unverified, .badge-general {
+      background-color: rgba(255, 255, 255, 0.65);
+      color: var(--color-slate-body);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .badge-career, .badge-event, .badge-academic {
+      background-color: rgba(82, 168, 138, 0.15);
+      color: var(--ambient-emerald-deep);
+      border: 1px solid var(--ambient-emerald-soft);
+    }
+
+    .badge-inactive {
+      background-color: rgba(254, 226, 226, 0.7);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Form Inputs - Strict 16px Radius */
     .form-group {
       margin-bottom: 1.35rem;
     }
@@ -661,32 +503,33 @@
       margin-bottom: 0.45rem;
       font-weight: 700;
       font-size: 0.88rem;
-      color: var(--color-carbon-ink);
+      color: var(--color-ink-black);
     }
 
     .form-control, .form-select {
       width: 100%;
-      padding: 0.7rem 1rem;
-      border-radius: var(--radius-md);
-      border: 1.5px solid rgba(209, 213, 219, 0.8);
+      padding: 0.75rem 1.15rem;
+      border-radius: var(--radius-form); /* 16px */
+      border: 1px solid rgba(82, 168, 138, 0.35);
       font-size: 0.94rem;
-      background-color: rgba(255, 255, 255, 0.8);
+      background-color: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(8px);
-      color: var(--text-main);
+      color: var(--color-ink-black);
       font-family: inherit;
-      transition: all 0.25s;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: none !important;
     }
 
     .form-control:focus, .form-select:focus {
-      outline: none;
-      background-color: #ffffff;
-      border-color: var(--color-voltage-lime);
-      box-shadow: 0 0 0 3px rgba(211, 251, 82, 0.45), 0 6px 18px rgba(0, 91, 56, 0.08);
+      background-color: #FFFFFF;
+      border-color: var(--ambient-emerald-deep);
+      box-shadow: 0 0 0 3px rgba(0, 107, 84, 0.18) !important;
     }
 
     .form-text {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--color-slate-body);
       margin-top: 0.35rem;
     }
 
@@ -700,20 +543,19 @@
       align-items: center;
       gap: 0.75rem;
       backdrop-filter: blur(10px);
-      border: 1.5px solid transparent;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      box-shadow: none !important;
     }
 
     .alert-success {
-      background-color: rgba(240, 253, 244, 0.85);
-      color: #15803d;
-      border-color: #86efac;
+      background-color: rgba(217, 242, 232, 0.9);
+      color: var(--ambient-emerald-deep);
+      border: 1px solid var(--ambient-emerald-soft);
     }
 
     .alert-error {
-      background-color: rgba(254, 242, 242, 0.85);
-      color: #b91c1c;
-      border-color: #fca5a5;
+      background-color: rgba(254, 242, 242, 0.9);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
     }
 
     /* Tables */
@@ -729,42 +571,52 @@
     }
 
     .table th {
-      padding: 0.95rem 1.35rem;
+      padding: 0.9rem 1.25rem;
       font-size: 0.76rem;
       font-family: var(--font-mono);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--color-stone-neutral);
-      border-bottom: 1.5px solid var(--color-ash-hairline);
-      background-color: rgba(251, 252, 251, 0.6);
+      letter-spacing: 0.05em;
+      color: var(--color-slate-body);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+      background-color: rgba(255, 255, 255, 0.4);
     }
 
     .table td {
-      padding: 1.05rem 1.35rem;
+      padding: 1rem 1.25rem;
       font-size: 0.92rem;
-      border-bottom: 1px solid var(--color-ash-hairline);
-      color: var(--color-carbon-ink);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      color: var(--color-ink-black);
       vertical-align: middle;
     }
 
     .table tr:hover td {
-      background-color: rgba(255, 255, 255, 0.6);
+      background-color: rgba(255, 255, 255, 0.5);
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 900px) {
-      .side-nav-rail {
-        display: none;
+    /* Main Container Content Area */
+    .container {
+      flex: 1;
+      max-width: 1200px;
+      margin: 1rem auto 3rem;
+      padding: 0 1.5rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .connext-navbar {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+        padding: 0.85rem 1rem;
+        border-radius: 24px;
       }
-      .navbar-container {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .connext-nav-links {
+      .nav-col-left, .nav-col-center, .nav-col-right {
         justify-content: center;
       }
-      .connext-nav-right {
+      .nav-pill-menu {
+        flex-wrap: wrap;
         justify-content: center;
       }
     }
@@ -772,97 +624,148 @@
 </head>
 <body>
 
-  <!-- Ambient Liquid Mesh Background Canvas -->
-  <div class="liquid-background-canvas">
-    <div class="liquid-orb liquid-orb-1"></div>
-    <div class="liquid-orb liquid-orb-2"></div>
-    <div class="liquid-orb liquid-orb-3"></div>
-  </div>
-
-  <!-- Floating Dark Pill Navigation Bar (Wizz + Liquid Glass) -->
+  <!-- Dynamic Role-Based 3-Column Glass Navbar -->
   <div class="navbar-outer-wrapper">
-    <header class="connext-navbar">
-      <div class="navbar-container">
-        
-        <!-- Brand & University Seal -->
-        <a href="/" class="brand-section">
-          <div class="iu-emblem" title="İstanbul Üniversitesi Mezunları">
+    <header class="connext-navbar" id="main-glass-navbar">
+      
+      <!-- 1. Left Column: Brand (1fr) -->
+      <div class="nav-col-left">
+        <a href="/" class="nav-brand-group">
+          <div class="nav-logo-box" title="İstanbul Üniversitesi Alumni">
             🎓
           </div>
           <div>
-            <div class="connext-logo-text">C<span style="color: var(--color-voltage-lime);">O</span>NNEXT</div>
+            <div class="nav-brand-title">Alumly</div>
+            <div class="nav-brand-subtitle">İSTANBUL ÜNİVERSİTESİ</div>
           </div>
-          <span class="connext-logo-badge">1453</span>
         </a>
-
-        <!-- Navigation Links -->
-        <nav>
-          <ul class="connext-nav-links">
-            <li><a href="/about" class="connext-nav-link">About Us</a></li>
-            <li><a href="/users" class="connext-nav-link">Kullanıcılar</a></li>
-            <li><a href="/announcements" class="connext-nav-link">Duyurular</a></li>
-            <li><a href="/jobs" class="connext-nav-link">İş İlanları</a></li>
-            <li><a href="/applications" class="connext-nav-link">Başvurular</a></li>
-            <li><a href="/events" class="connext-nav-link">Etkinlikler</a></li>
-            <li><a href="/api/swagger" class="connext-nav-link" target="_blank" style="color: var(--color-voltage-lime);">API Docs ↗</a></li>
-          </ul>
-        </nav>
-
-        <!-- Right Controls: Home, Action, Search Bar -->
-        <div class="connext-nav-right">
-          <a href="/" class="circle-icon-btn" title="Ana Sayfa">🏠</a>
-          <a href="/jobs/new" class="pill-btn pill-lime" style="padding: 0.38rem 1rem; font-size: 0.82rem;">
-            + İlan Ver
-          </a>
-
-          <!-- Pillow-soft Search Bar -->
-          <div class="search-pill-container">
-            <form action="/users" method="GET" class="search-pill-bar">
-              <span class="search-icon-btn">🔍</span>
-              <input 
-                type="text" 
-                name="search" 
-                class="search-pill-input" 
-                placeholder="Search..." 
-                autocomplete="off"
-              >
-            </form>
-          </div>
-        </div>
-
       </div>
+
+      <!-- 2. Center Column: Floating Frosted Pill Menu (auto) -->
+      <div class="nav-col-center">
+        <ul class="nav-pill-menu" id="nav-center-menu">
+          <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+            <li><a href="/" class="nav-pill-link">Ana Sayfa</a></li>
+            <li><a href="/users" class="nav-pill-link">Mezun Rehberi</a></li>
+            <li><a href="/jobs" class="nav-pill-link">Kariyer &amp; İlanlar</a></li>
+            <li><a href="/announcements" class="nav-pill-link">Duyurular</a></li>
+            <% if (currentUser.role === 'ADMIN') { %>
+              <li><a href="/admin" class="nav-pill-link nav-pill-admin" id="nav-admin-link">🛡️ Admin Panel</a></li>
+            <% } %>
+          <% } else { %>
+            <li><a href="/" class="nav-pill-link">Ana Sayfa</a></li>
+            <li><a href="/about" class="nav-pill-link">Hakkında</a></li>
+          <% } %>
+        </ul>
+      </div>
+
+      <!-- 3. Right Column: Contextual Auth Actions (1fr) -->
+      <div class="nav-col-right" id="nav-auth-actions">
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+          <div class="nav-user-pill" id="nav-user-badge-container">
+            <span class="nav-user-name" id="nav-user-display-name">
+              👤 <%= currentUser.fullName || currentUser.email %>
+            </span>
+            <% if (currentUser.role === 'ADMIN') { %>
+              <span class="badge badge-admin">YÖNETİCİ</span>
+            <% } else if (currentUser.role === 'ALUMNI') { %>
+              <span class="badge badge-alumni">MEZUN</span>
+            <% } else { %>
+              <span class="badge badge-student">ÖĞRENCİ</span>
+            <% } %>
+            <a href="/profile" class="nav-profile-link">Profilim</a>
+          </div>
+          <a href="/logout" onclick="handleNavbarLogout(event)" class="pill-btn pill-ghost" id="nav-logout-btn">
+            Çıkış Yap ↗
+          </a>
+        <% } else { %>
+          <div id="nav-guest-container" style="display: flex; align-items: center; gap: 0.5rem;">
+            <a href="/login" class="pill-btn pill-ghost" id="nav-login-link">
+              Giriş Yap
+            </a>
+            <a href="/register" class="pill-btn btn-primary" id="nav-register-link">
+              Kayıt Ol ↗
+            </a>
+          </div>
+        <% } %>
+      </div>
+
     </header>
   </div>
 
-  <!-- Page Layout Wrapper with Side Rails -->
-  <div class="page-layout-wrapper">
+  <script>
+    async function handleNavbarLogout(e) {
+      if (e) e.preventDefault();
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+      } catch (err) {
+        console.warn('Logout API hatası:', err);
+      }
+      localStorage.removeItem('connext_token');
+      localStorage.removeItem('connext_user');
+      window.location.href = '/login?success=' + encodeURIComponent('Başarıyla çıkış yapıldı.');
+    }
 
-    <!-- Left Vertical Rail -->
-    <aside class="side-nav-rail left-rail">
-      <a href="/jobs/new" class="rail-btn" title="Yeni İlan Ekle">
-        ➕
-        <span class="rail-btn-tooltip">+ Yeni İlan</span>
-      </a>
-      <a href="/announcements" class="rail-btn" title="Duyurular">
-        🔔
-        <span class="rail-btn-tooltip">Duyurular</span>
-      </a>
-      <a href="/" class="rail-btn" title="Ana Sayfa">
-        🏠
-        <span class="rail-btn-tooltip">Ana Sayfa</span>
-      </a>
-    </aside>
+    // Dynamic Client-Side Role Sync (ensures client-side logins or token changes dynamically update navbar)
+    document.addEventListener('DOMContentLoaded', () => {
+      const storedUserStr = localStorage.getItem('connext_user');
+      const centerMenu = document.getElementById('nav-center-menu');
+      const authActions = document.getElementById('nav-auth-actions');
 
-    <!-- Center Main Stage -->
-    <main class="container">
-      <% if (typeof successMessage !== 'undefined' && successMessage) { %>
-        <div class="alert alert-success">
-          ✓ <%= successMessage %>
-        </div>
-      <% } %>
+      if (storedUserStr && authActions) {
+        try {
+          const u = JSON.parse(storedUserStr);
+          if (u && (u.fullName || u.email)) {
+            // Update center links dynamically
+            if (centerMenu) {
+              const isAdmin = u.role === 'ADMIN';
+              centerMenu.innerHTML = `
+                <li><a href="/" class="nav-pill-link">Ana Sayfa</a></li>
+                <li><a href="/users" class="nav-pill-link">Mezun Rehberi</a></li>
+                <li><a href="/jobs" class="nav-pill-link">Kariyer &amp; İlanlar</a></li>
+                <li><a href="/announcements" class="nav-pill-link">Duyurular</a></li>
+                ${isAdmin ? '<li><a href="/admin" class="nav-pill-link nav-pill-admin" id="nav-admin-link">🛡️ Admin Panel</a></li>' : ''}
+              `;
+            }
 
-      <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
-        <div class="alert alert-error">
-          ⚠ <%= errorMessage %>
-        </div>
-      <% } %>
+            // Update right auth actions
+            let roleBadge = '<span class="badge badge-student">ÖĞRENCİ</span>';
+            if (u.role === 'ADMIN') {
+              roleBadge = '<span class="badge badge-admin">YÖNETİCİ</span>';
+            } else if (u.role === 'ALUMNI') {
+              roleBadge = '<span class="badge badge-alumni">MEZUN</span>';
+            }
+
+            authActions.innerHTML = `
+              <div class="nav-user-pill" id="nav-user-badge-container">
+                <span class="nav-user-name" id="nav-user-display-name">
+                  👤 ${u.fullName || u.email}
+                </span>
+                ${roleBadge}
+                <a href="/profile" class="nav-profile-link">Profilim</a>
+              </div>
+              <a href="/logout" onclick="handleNavbarLogout(event)" class="pill-btn pill-ghost" id="nav-logout-btn">
+                Çıkış Yap ↗
+              </a>
+            `;
+          }
+        } catch (e) {
+          console.debug('User parse error:', e);
+        }
+      }
+    });
+  </script>
+
+  <!-- Main Container -->
+  <main class="container">
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+      <div class="alert alert-success">
+        ✓ <%= successMessage %>
+      </div>
+    <% } %>
+
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+      <div class="alert alert-error">
+        ⚠ <%= errorMessage %>
+      </div>
+    <% } %>

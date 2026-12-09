@@ -6,6 +6,7 @@
 
 import { Router } from 'express';
 import ApplicationController from '../controllers/applicationController.js';
+import { handleCvUpload } from '../middleware/upload.middleware.js';
 
 const router = Router();
 
@@ -15,8 +16,8 @@ router.get('/', ApplicationController.listApplications);
 // GET /applications/new - Yeni başvuru formu
 router.get('/new', ApplicationController.newApplicationForm);
 
-// POST /applications - Yeni başvuru kaydetme
-router.post('/', ApplicationController.createApplication);
+// POST /applications - Yeni başvuru kaydetme (PDF CV yükleme destekli)
+router.post('/', handleCvUpload('cv'), ApplicationController.createApplication);
 
 // GET /applications/:id - Başvuru detayı
 router.get('/:id', ApplicationController.showApplication);

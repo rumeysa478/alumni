@@ -15,7 +15,7 @@
       </p>
     </div>
     <div style="display: flex; gap: 0.65rem; align-items: center; flex-wrap: wrap;">
-      <a href="/announcements/new" class="pill-btn pill-lime">
+      <a href="/announcements/new" class="pill-btn btn-primary">
         <span>➕</span> Yeni Duyuru Ekle
       </a>
       <a href="/api/announcements" target="_blank" class="pill-btn" style="font-family: var(--font-mono); font-size: 0.82rem;">
@@ -73,7 +73,7 @@
       </div>
 
       <div style="display: flex; gap: 0.5rem;">
-        <button type="submit" class="pill-btn pill-yellow">Filtrele</button>
+        <button type="submit" class="pill-btn pill-ghost">Filtrele</button>
         <% if (filters && (filters.search || filters.category || filters.target_audience)) { %>
           <a href="/announcements" class="pill-btn" style="background: var(--color-mist-surface);">Temizle</a>
         <% } %>
@@ -133,11 +133,11 @@
 
             <!-- Bottom Actions -->
             <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-ash-hairline); padding-top: 1rem; flex-wrap: wrap; gap: 0.75rem;">
-              <a href="/announcements/<%= a.id %>" class="pill-btn pill-lime" style="font-size: 0.82rem; padding: 0.35rem 0.95rem;">
+              <a href="/announcements/<%= a.id %>" class="pill-btn btn-primary" style="font-size: 0.82rem; padding: 0.35rem 0.95rem;">
                 Devamını Oku &rarr;
               </a>
               <div style="display: flex; gap: 0.5rem;">
-                <a href="/announcements/<%= a.id %>/edit" class="pill-btn pill-yellow" style="font-size: 0.78rem; padding: 0.25rem 0.75rem;">
+                <a href="/announcements/<%= a.id %>/edit" class="pill-btn pill-ghost" style="font-size: 0.78rem; padding: 0.25rem 0.75rem;">
                   Düzenle
                 </a>
               </div>
@@ -156,7 +156,7 @@
       <p style="color: var(--color-stone-neutral); font-size: 0.95rem; margin-bottom: 1.25rem;">
         İlk duyuruyu oluşturmak için aşağıdaki butona tıklayın.
       </p>
-      <a href="/announcements/new" class="pill-btn pill-lime">+ Yeni Duyuru Ekle</a>
+      <a href="/announcements/new" class="pill-btn btn-primary">+ Yeni Duyuru Ekle</a>
     </div>
   <% } %>
 </div>

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert';
 import app from '../index.js';
 
-test('GET / returns temporary home page HTML and status 200', async () => {
+test('GET / returns home page HTML and status 200', async () => {
   const server = app.listen(0);
   const { port } = server.address();
 
@@ -13,7 +13,7 @@ test('GET / returns temporary home page HTML and status 200', async () => {
     assert.strictEqual(res.status, 200);
     const body = await res.text();
     assert.ok(body.includes('Alumni Tracking System'));
-    assert.ok(body.includes('temporary home page'));
+    assert.ok(body.includes('İstanbul University Alumni Network'));
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

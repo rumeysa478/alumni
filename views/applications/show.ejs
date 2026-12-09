@@ -12,7 +12,7 @@
         <h1 style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 900; color: var(--color-forest-abyss); margin: 0;">
           Başvuru #<%= application.id %>
         </h1>
-        <span class="badge" style="background: var(--color-voltage-lime); color: var(--color-forest-abyss); font-weight: 800; font-size: 0.85rem;">
+        <span class="badge" style="background: var(--ambient-emerald-deep); color: var(--color-forest-abyss); font-weight: 800; font-size: 0.85rem;">
           <%= application.status %>
         </span>
       </div>
@@ -67,7 +67,7 @@
           <!-- Applicant Info -->
           <% if (application.applicant) { %>
             <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-ash-hairline);">
-              <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--color-canary-yellow); color: var(--color-forest-abyss); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; border: 1.5px solid var(--color-forest-abyss);">
+              <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--ambient-emerald-mid); color: var(--color-forest-abyss); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; border: 1.5px solid var(--color-forest-abyss);">
                 👤
               </div>
               <div>
@@ -114,8 +114,8 @@
           <!-- Documents / Links -->
           <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
             <% if (application.resume_url) { %>
-              <a href="<%= application.resume_url %>" target="_blank" class="pill-btn pill-yellow" style="font-size: 0.82rem;">
-                📄 CV / Özgeçmiş Görüntüle ↗
+              <a href="<%= application.resume_url %>" target="_blank" class="pill-btn pill-ghost" style="font-size: 0.82rem;">
+                📄 CV İndir / Görüntüle (PDF) ↗
               </a>
             <% } %>
             <% if (application.portfolio_url) { %>
@@ -163,7 +163,7 @@
               <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="Aday hakkında iç notlar..."><%= application.notes || '' %></textarea>
             </div>
 
-            <button type="submit" class="pill-btn pill-lime" style="width: 100%;">
+            <button type="submit" class="pill-btn btn-primary" style="width: 100%;">
               ✓ Durumu Güncelle
             </button>
           </form>

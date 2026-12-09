@@ -19,6 +19,8 @@ import apiEventRoutes from './apiEvent.routes.js';
 import eventRoutes from './event.routes.js';
 import apiProfileRoutes from './apiProfile.routes.js';
 import apiMentorshipRoutes from './apiMentorship.routes.js';
+import authRoutes from './auth.routes.js';
+import adminRoutes from './admin.routes.js';
 import { swaggerDocument } from '../config/swagger.js';
 
 const apiRouter = Router();
@@ -34,6 +36,9 @@ const swaggerUiOptions = {
   customSiteTitle: 'Alumni API - Swagger Documentation'
 };
 apiRouter.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument, swaggerUiOptions));
+
+// 0. Auth & Registration REST API routes (/api/auth)
+apiRouter.use('/auth', authRoutes);
 
 // 1. Health check routes (/api/health)
 apiRouter.use('/health', healthRoutes);
@@ -59,8 +64,13 @@ apiRouter.use('/profiles', apiProfileRoutes);
 // 8. Mentorships REST API routes (/api/mentorships)
 apiRouter.use('/mentorships', apiMentorshipRoutes);
 
+// 9. Admin REST API routes (/api/admin)
+apiRouter.use('/admin', adminRoutes);
+
 export {
   apiRouter,
+  adminRoutes,
+  authRoutes,
   userRoutes,
   apiUserRoutes,
   announcementRoutes,

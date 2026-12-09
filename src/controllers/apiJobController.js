@@ -5,6 +5,7 @@
  */
 
 import { jobPostingModel, jobApplicationModel, userModel } from '../models/index.js';
+import { resolveApplicationCvUrl } from '../services/storage.service.js';
 
 export const ApiJobController = {
   /**
@@ -266,9 +267,10 @@ export const ApiJobController = {
   applyToJob: async (req, res) => {
     try {
       const jobId = req.params.id;
-      const { user_id, cover_letter, resume_url } = req.body;
+      const userId = req.body?.user_id || req.user?.id || req.user?.userId;
+      const { cover_letter } = req.body || {};
 
-      if (!user_id) {
+      if (!userId) {
         return res.status(400).json({
           success: false,
           error: 'Validation Error',
@@ -285,7 +287,7 @@ export const ApiJobController = {
         });
       }
 
-      const user = await userModel.getById(user_id);
+      const user = await userModel.getById(userId);
       if (!user) {
         return res.status(404).json({
           success: false,
@@ -294,11 +296,13 @@ export const ApiJobController = {
         });
       }
 
+      const finalResumeUrl = await resolveApplicationCvUrl(req, user);
+
       const application = await jobApplicationModel.apply({
         job_id: jobId,
-        user_id,
+        user_id: userId,
         cover_letter,
-        resume_url
+        resume_url: finalResumeUrl
       });
 
       return res.status(201).json({

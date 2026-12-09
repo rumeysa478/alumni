@@ -14,7 +14,7 @@
     </div>
 
     <div style="display: flex; gap: 0.5rem; align-items: center;">
-      <a href="/announcements/<%= announcement.id %>/edit" class="pill-btn pill-yellow" style="font-size: 0.85rem;">
+      <a href="/announcements/<%= announcement.id %>/edit" class="pill-btn pill-ghost" style="font-size: 0.85rem;">
         ✏️ Duyuru Bilgilerini Düzenle
       </a>
       <form action="/announcements/<%= announcement.id %>/delete" method="POST" style="display: inline;" onsubmit="return confirm('Bu duyuruyu silmek istediğinize emin misiniz?');">
@@ -88,7 +88,7 @@
         &larr; Tüm Duyuruları Gör
       </a>
       <div style="display: flex; gap: 0.5rem;">
-        <a href="/events" class="pill-btn pill-yellow" style="font-size: 0.85rem;">
+        <a href="/events" class="pill-btn pill-ghost" style="font-size: 0.85rem;">
           📅 İlgili Etkinlikler
         </a>
       </div>

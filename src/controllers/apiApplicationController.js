@@ -6,6 +6,8 @@
  */
 
 import { applicationModel, jobPostingModel, userModel, VALID_STATUSES } from '../models/index.js';
+import mailService from '../services/mail.service.js';
+import { resolveApplicationCvUrl } from '../services/storage.service.js';
 
 export const ApiApplicationController = {
   /**
@@ -155,11 +157,13 @@ export const ApiApplicationController = {
         });
       }
 
+      const finalResumeUrl = await resolveApplicationCvUrl(req, user);
+
       const newApplication = await applicationModel.apply({
         job_id,
         user_id,
         cover_letter,
-        resume_url,
+        resume_url: finalResumeUrl,
         portfolio_url,
         expected_salary,
         notes
@@ -243,6 +247,28 @@ export const ApiApplicationController = {
       }
 
       const updated = await applicationModel.updateStatus(id, status, notes, rejection_reason);
+
+      // Başvuru sahibine Mailtrap üzerinden non-blocking durum bildirimi gönder
+      Promise.all([
+        userModel.getById(existing.user_id),
+        jobPostingModel.getById(existing.job_id)
+      ])
+        .then(([applicant, job]) => {
+          if (!applicant?.email) return;
+          const fullName =
+            applicant.full_name ||
+            applicant.fullName ||
+            `${applicant.first_name || ''} ${applicant.last_name || ''}`.trim() ||
+            'Aday';
+          return mailService.sendApplicationStatusEmail({
+            to: applicant.email,
+            fullName,
+            jobTitle: job?.title || `İlan #${existing.job_id}`,
+            company: job?.company || 'CONNEXT İş Ortağı',
+            status: updated.status
+          });
+        })
+        .catch(() => {});
 
       res.status(200).json({
         success: true,

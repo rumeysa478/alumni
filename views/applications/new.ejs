@@ -21,7 +21,7 @@
   <div class="card" style="border: 2px solid var(--color-forest-abyss); border-radius: var(--radius-xl); box-shadow: var(--shadow-card-hover);">
     <div class="card-header" style="background: #ffffff; border-bottom: 1.5px solid var(--color-ash-hairline); padding: 1.25rem 2rem;">
       <div style="display: flex; align-items: center; gap: 0.6rem;">
-        <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--color-voltage-lime); border: 1.5px solid var(--color-forest-abyss);"></div>
+        <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--ambient-emerald-deep); border: 1.5px solid var(--color-forest-abyss);"></div>
         <div style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--color-forest-abyss);">
           Başvuru Formu
         </div>
@@ -38,7 +38,7 @@
         </div>
       <% } %>
 
-      <form action="/applications" method="POST">
+      <form action="/applications" method="POST" enctype="multipart/form-data">
         
         <!-- 1. İlan Seçimi -->
         <div class="form-group">
@@ -96,31 +96,57 @@
           </div>
         </div>
 
-        <!-- 4. Özgeçmiş ve Portfolyo Linkleri -->
+        <!-- 4. Özgeçmiş (PDF Yükleme) ve Portfolyo Linkleri -->
+        <% if (typeof activeUserRecord !== 'undefined' && activeUserRecord && (activeUserRecord.cvUrl || activeUserRecord.cv_url)) { %>
+          <div style="margin-bottom: 1rem; background: rgba(217, 242, 232, 0.65); border: 1px solid #A3D9C5; border-radius: 16px; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 0.55rem; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: #006B54;">
+              <input type="checkbox" name="useSavedCv" value="true" checked style="width: 17px; height: 17px; accent-color: #006B54;">
+              <span>Profilimdeki Varsayılan PDF CV'yi Kullan</span>
+            </label>
+            <a href="<%= activeUserRecord.cvUrl || activeUserRecord.cv_url %>" target="_blank" class="pill-btn pill-ghost" style="padding: 0.3rem 0.85rem; font-size: 0.78rem;">
+              📄 Kayıtlı CV'yi Görüntüle ↗
+            </a>
+          </div>
+        <% } %>
+
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
           <div class="form-group">
-            <label class="form-label" for="resume_url">Özgeçmiş / CV Linki</label>
+            <label class="form-label" for="cv">PDF Özgeçmiş Yükle (.pdf, max 5MB)</label>
+            <input
+              type="file"
+              id="cv"
+              name="cv"
+              accept=".pdf,application/pdf"
+              class="form-control"
+              style="padding: 0.55rem 0.85rem; border-radius: 16px;"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="resume_url">Veya Harici CV Linki (Opsiyonel)</label>
             <input
               type="text"
               id="resume_url"
               name="resume_url"
               class="form-control"
-              placeholder="/uploads/resumes/cv.pdf veya Drive linki"
+              placeholder="https://... veya Drive linki"
+              style="border-radius: 16px;"
               value="<%= typeof formData !== 'undefined' && formData && formData.resume_url ? formData.resume_url : '' %>"
             >
           </div>
+        </div>
 
-          <div class="form-group">
-            <label class="form-label" for="portfolio_url">Portfolyo / GitHub / LinkedIn</label>
-            <input
-              type="url"
-              id="portfolio_url"
-              name="portfolio_url"
-              class="form-control"
-              placeholder="https://github.com/kullaniciadi"
-              value="<%= typeof formData !== 'undefined' && formData && formData.portfolio_url ? formData.portfolio_url : '' %>"
-            >
-          </div>
+        <div class="form-group">
+          <label class="form-label" for="portfolio_url">Portfolyo / GitHub / LinkedIn</label>
+          <input
+            type="url"
+            id="portfolio_url"
+            name="portfolio_url"
+            class="form-control"
+            style="border-radius: 16px;"
+            placeholder="https://github.com/kullaniciadi"
+            value="<%= typeof formData !== 'undefined' && formData && formData.portfolio_url ? formData.portfolio_url : '' %>"
+          >
         </div>
 
         <!-- 5. Niyet Mektubu -->
@@ -137,7 +163,7 @@
 
         <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
           <a href="/applications" class="pill-btn" style="background: var(--color-mist-surface);">İptal</a>
-          <button type="submit" class="pill-btn pill-lime">
+          <button type="submit" class="pill-btn btn-primary">
             ✓ Başvuruyu Gönder
           </button>
         </div>

@@ -6,14 +6,15 @@
 
 import { Router } from 'express';
 import ApiApplicationController from '../controllers/apiApplicationController.js';
+import { handleCvUpload } from '../middleware/upload.middleware.js';
 
 const router = Router();
 
 // GET /api/applications - Başvuruları listeleme ve filtreleme (?job_id=&user_id=&status=)
 router.get('/', ApiApplicationController.getApplications);
 
-// POST /api/applications - Yeni başvuru yapma (Direct Action)
-router.post('/', ApiApplicationController.createApplication);
+// POST /api/applications - Yeni başvuru yapma (Direct Action & PDF CV yükleme)
+router.post('/', handleCvUpload('cv'), ApiApplicationController.createApplication);
 
 // GET /api/applications/:id - Tekil başvuru detayı
 router.get('/:id', ApiApplicationController.getApplicationById);

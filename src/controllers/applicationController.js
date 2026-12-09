@@ -5,6 +5,8 @@
  */
 
 import { applicationModel, jobPostingModel, userModel, VALID_STATUSES, APPLICATION_STATUS } from '../models/index.js';
+import mailService from '../services/mail.service.js';
+import { resolveApplicationCvUrl } from '../services/storage.service.js';
 
 export const ApplicationController = {
   /**
@@ -66,10 +68,13 @@ export const ApplicationController = {
         userModel.getAll()
       ]);
 
+      const activeUserRecord = req.user ? await userModel.getById(req.user.id || req.user.userId).catch(() => null) : null;
+
       res.render('applications/new', {
         title: 'Yeni Başvuru Yap',
         jobs,
         users,
+        activeUserRecord,
         selectedJobId,
         formData: { job_id: selectedJobId || '' },
         errorMessage: null
@@ -114,11 +119,14 @@ export const ApplicationController = {
         });
       }
 
+      const applicant = await userModel.getById(user_id);
+      const finalResumeUrl = await resolveApplicationCvUrl(req, applicant);
+
       const newApp = await applicationModel.apply({
         job_id,
         user_id,
         cover_letter,
-        resume_url,
+        resume_url: finalResumeUrl,
         portfolio_url,
         expected_salary,
         notes
@@ -190,7 +198,29 @@ export const ApplicationController = {
       const { id } = req.params;
       const { status, notes, rejection_reason } = req.body;
 
-      await applicationModel.updateStatus(id, status, notes, rejection_reason);
+      const updated = await applicationModel.updateStatus(id, status, notes, rejection_reason);
+      if (updated) {
+        Promise.all([
+          userModel.getById(updated.user_id),
+          jobPostingModel.getById(updated.job_id)
+        ])
+          .then(([applicant, job]) => {
+            if (!applicant?.email) return;
+            const fullName =
+              applicant.full_name ||
+              applicant.fullName ||
+              `${applicant.first_name || ''} ${applicant.last_name || ''}`.trim() ||
+              'Aday';
+            return mailService.sendApplicationStatusEmail({
+              to: applicant.email,
+              fullName,
+              jobTitle: job?.title || `İlan #${updated.job_id}`,
+              company: job?.company || 'CONNEXT İş Ortağı',
+              status: updated.status
+            });
+          })
+          .catch(() => {});
+      }
       res.redirect(`/applications/${id}?success=Başvuru durumu başarıyla '${status}' olarak güncellendi.`);
     } catch (error) {
       console.error('Başvuru durum güncelleme hatası:', error);

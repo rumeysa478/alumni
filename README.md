@@ -17,9 +17,9 @@
 2. [Sistem Mimarisi Katmanları (DDD & Layered Architecture)](#-sistem-mimarisi-katmanları-ddd--layered-architecture)
    - [Katmanlı Mimari Akış Diyagramı](#katmanlı-mimari-akış-diyagramı)
    - [5 Katmanlı Sorumluluk Tablosu](#5-katmanlı-sorumluluk-tablosu)
-3. [Harici Servisler — E-Posta Servisi (External Services: Mailing)](#-harici-servisler--e-posta-servisi-external-services-mailing)
-   - [Amaç ve Tetikleyiciler (Purpose & Triggers)](#amaç-ve-tetikleyiciler-purpose--triggers)
-   - [Adapter Deseni (IMailService, SMTP/Nodemailer ve Non-Blocking Fallback)](#adapter-deseni-imailservice-smtpnodemailer-ve-non-blocking-fallback)
+3. [Harici Servisler — E-Posta (Mailtrap) & Dosya Depolama (Cloudinary)](#-harici-servisler--e-posta-mailtrap--dosya-depolama-cloudinary)
+   - [Mailtrap E-Posta Servisi (IMailService & Şifre Sıfırlama)](#mailtrap-e-posta-servisi-imailservice--şifre-sıfırlama)
+   - [Cloudinary Dosya & PDF Depolama Servisi (StorageService)](#cloudinary-dosya--pdf-depolama-servisi-storageservice)
 4. [MVC Mimarisi (Model-View-Controller)](#-mvc-mimarisi-model-view-controller)
    - [Mimari Genel Bakış](#mimari-genel-bakış)
    - [Dizin ve Dosya Hiyerarşisi](#dizin-ve-dosya-hiyerarşisi)
@@ -61,8 +61,9 @@
 - **⚡ In-Memory & PostgreSQL Dual-Driver Veri Modeli:** Prisma şeması (`prisma/schema.prisma`), SQL migration'ları ve harici veritabanı kurulumuna ihtiyaç duymadan tam CRUD işlemlerini destekleyen in-memory veri tabakası.
 - **🛡️ Gelişmiş Middleware & Hata Koruma (Guardians):** Terminal konsoluna biçimlendirilmiş istek loglama (`time method route restype duration`), geçersiz web isteklerini Generic 404 sayfasına yönlendiren 404 Guardian, 5xx sunucu hatalarını gerekçesiyle yakalayan 5xx Guardian ve `logs/error.logs` kalıcı günlükleme sistemi.
 - **👑 Yönetici Paneli & CLI Yetkilendirme (Admin Panel):** Sistem metrikleri (toplam kullanıcı, rol ve bölüm dağılımı), filtrelenebilir kullanıcı yönetimi, profil ve rol güncelleme modalı, hesap silme, son aktif yöneticiyi ve kendini silmeyi önleyen güvenlik değişmezleri (`/admin`, `/api/admin/*`, `npm run make-admin -- <email>`).
-- **📧 Harici E-Posta Servisi (Adapter Pattern):** Alan olaylarıyla (`UserRegistered`, `RoleAssigned`) entegre, SMTP/Nodemailer ve güvenli non-blocking konsol fallback desteği sunan `MailService` (`src/services/mail.service.js`).
-- **🧪 Kapsamlı Otomatik Test Paketi:** Node.js yerleşik test kütüphanesi (`node:test`) ile uçtan uca hazırlanmış **110 adet** otomatik test senaryosu.
+- **📧 Harici E-Posta Servisi (Mailtrap SDK & SMTP):** Resmi Mailtrap Node.js SDK (`mailtrap`), Mailtrap SMTP (`nodemailer`), hoş geldiniz e-postası ve token bazlı şifre sıfırlama desteği sunan `MailService` (`src/services/mail.service.js`).
+- **☁️ Harici Dosya & PDF Depolama (Cloudinary StorageService):** Başvuru PDF özgeçmişleri (max 5MB) ve profil fotoğrafları (JPEG/PNG/WebP, max 2MB) için `cloudinary.uploader.upload_stream` ve güvenli yerel fallback (`public/uploads/`) sağlayan `StorageService` (`src/services/storage.service.js`).
+- **🧪 Kapsamlı Otomatik Test Paketi:** Node.js yerleşik test kütüphanesi (`node:test`) ile uçtan uca hazırlanmış **127 adet** otomatik test senaryosu.
 
 ---
 
@@ -115,11 +116,13 @@ flowchart TB
 
 ---
 
-## 📧 Harici Servisler — E-Posta Servisi (External Services: Mailing)
+## 📧 Harici Servisler — E-Posta (Mailtrap) & Dosya Depolama (Cloudinary)
 
-Platformun işlem bazlı (transactional) e-posta bildirimleri, çekirdek iş mantığından izole edilmiş bir **Adapter Pattern** mimarisi üzerinden yürütülür.
+Platformun dış dünya bağımlılıkları (e-posta gönderimi ve PDF/görsel dosya depolama), çekirdek alan mantığından soyutlanmış **Adapter Pattern** servisleri üzerinden yürütülür.
 
-### Amaç ve Tetikleyiciler (Purpose & Triggers)
+### Mailtrap E-Posta Servisi (`IMailService` & Şifre Sıfırlama)
+
+#### Amaç ve Tetikleyiciler (Purpose & Triggers)
 
 | Tetikleyici Olay / İş Akışı | Metot (`IMailService`) | E-Posta İçeriği ve Amacı |
 | :--- | :--- | :--- |
@@ -128,21 +131,55 @@ Platformun işlem bazlı (transactional) e-posta bildirimleri, çekirdek iş man
 | **İş / Staj Başvuru Güncellemesi** | `sendApplicationStatusEmail({ to, fullName, jobTitle, company, status })` | Adayın başvurduğu ilandaki değerlendirme durumu değiştiğinde anlık bilgilendirme sağlar. |
 | **Kurumsal Duyurular** | `sendAnnouncementEmail({ to, title, category, summary })` | Bölüm veya mezun ağı genelindeki önemli akademik ve kariyer duyurularını abonelere iletir. |
 
-### Adapter Deseni (`IMailService`, SMTP/Nodemailer ve Non-Blocking Fallback)
+#### Adapter Deseni (`IMailService`, Mailtrap SDK, SMTP/Nodemailer ve Non-Blocking Fallback)
 
 ```mermaid
 flowchart LR
-    Event["DomainEventBus / Controller<br/>(UserRegistered, RoleAssigned vb.)"] -->|"Non-blocking çağrı"| Facade["MailService (IMailService Facade)<br/>src/services/mail.service.js"]
-    Facade --> Check{"SMTP_HOST, SMTP_USER,<br/>SMTP_PASS tanımlı mı?"}
-    Check -->|"Evet (Production)"| SMTP["SmtpMailAdapter<br/>(Nodemailer / Gmail / Resend / SendGrid)"]
-    Check -->|"Hayır / Test Ortamı"| Console["ConsoleMailAdapter<br/>(Safe Fallback & sentLog)"]
-    SMTP -.->|"Hata veya paket yoksa<br/>güvenli düşüş"| Console
+    Event["DomainEventBus & Controllers<br/>(UserRegistered, RoleAssigned, ApplicationStatus)"] -->|"Non-blocking çağrı"| Facade["MailService (IMailService Facade)<br/>src/services/mail.service.js"]
+    Facade --> CheckToken{"MAILTRAP_TOKEN<br/>tanımlı mı?"}
+    CheckToken -->|"Evet (Önerilen)"| MT["MailtrapApiAdapter<br/>(Resmi mailtrap SDK: Sandbox / Live API)"]
+    CheckToken -->|"Hayır"| CheckSmtp{"SMTP_HOST, SMTP_USER,<br/>SMTP_PASS tanımlı mı?"}
+    CheckSmtp -->|"Evet (Mailtrap SMTP)"| SMTP["SmtpMailAdapter<br/>(Nodemailer: sandbox/live.smtp.mailtrap.io)"]
+    CheckSmtp -->|"Hayır / Test Ortamı"| Console["ConsoleMailAdapter<br/>(Safe Fallback & sentLog)"]
+    MT -.->|"Hata durumunda güvenli düşüş"| Console
+    SMTP -.->|"Hata durumunda güvenli düşüş"| Console
 ```
 
-- **Sözleşme (`src/services/mail.service.d.ts`):** `IMailService`, `MailMessage`, `MailResult` ve `SmtpConfig` TypeScript arayüzleri sayesinde domain ve uygulama katmanı yalnızca soyut arayüze bağımlıdır.
-- **Sağlayıcı Değiştirilebilirliği (.env Tabanlı):** Geliştirme veya test ortamında hiç bir SMTP anahtarı girilmeden `ConsoleMailAdapter` çalışır. Üretim ortamında yalnızca `.env` içindeki `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` ve `MAIL_FROM` değişkenleri doldurularak **Gmail SMTP**, **Resend**, **SendGrid** veya **Ethereal** sağlayıcılarına kod değişikliği olmadan geçilebilir.
-- **Non-Blocking Güvenlik Kuralı:** E-posta gönderim hataları veya eksik SMTP ayarları `MailService` katmanında yakalanır ve güvenli log fallback'ine düşer; kullanıcı kaydı, rol güncelleme veya başvuru gibi çekirdek işlemler **asla** kesintiye uğramaz.
-- **Olay Tabanlı Bağlama (`registerMailEventHandlers`):** `src/services/mail.service.js` içindeki `registerMailEventHandlers(domainEventBus)` yardımcısı ile `UserRegistered` ve `RoleAssigned` olayları gevşek bağlı (loosely coupled) biçimde e-posta bildirimlerine bağlanabilir.
+- **Resmi Mailtrap SDK Entegrasyonu (`MailtrapApiAdapter`):** [Mailtrap Node.js SDK](https://docs.mailtrap.io/integrations) (`mailtrap`) üzerinden hem **Mailtrap Email Testing Sandbox** (`MAILTRAP_USE_SANDBOX=true` + `MAILTRAP_SANDBOX_ID`) hem de **Mailtrap Live Email Sending API** modlarını destekler.
+- **Mailtrap SMTP Desteği (`SmtpMailAdapter`):** `nodemailer` ile `sandbox.smtp.mailtrap.io` (port `2525`) veya `live.smtp.mailtrap.io` (port `587`) sunucularına bağlanır.
+- **Sözleşme (`src/services/mail.service.d.ts`):** `IMailService`, `MailMessage`, `MailResult`, `MailtrapConfig` ve `SmtpConfig` TypeScript arayüzleri sayesinde domain ve uygulama katmanı yalnızca soyut arayüze bağımlıdır.
+- **Uygulama İçi Entegrasyon Noktaları:**
+  - `src/app.js`: Uygulama açılışında `registerMailEventHandlers(domainEventBus, mailService)` ile olay dinleyicilerini başlatır.
+  - `POST /api/auth/register`: `UserRegisteredEvent` üzerinden otomatik hoş geldiniz e-postası gönderir.
+  - `PATCH /api/admin/users/:id` & `npm run make-admin`: Rol değişikliğinde `RoleAssignedEvent` üzerinden yetki güncelleme bildirimi gönderir.
+  - `PUT /api/applications/:id/status` & `POST /applications/:id/status`: Başvuru sahibine durum güncelleme bildirimi gönderir.
+  - `POST /api/admin/mail/test`: Yönetici yetkisiyle (`ADMIN`) Mailtrap entegrasyonunu tek istekle doğrulamayı sağlar.
+- **Non-Blocking Güvenlik Kuralı:** E-posta gönderim hataları veya eksik Mailtrap/SMTP ayarları `MailService` katmanında yakalanır ve `ConsoleMailAdapter` fallback'ine düşer; çekirdek kullanıcı işlemleri **asla** kesintiye uğramaz.
+
+---
+
+### Cloudinary Dosya & PDF Depolama Servisi (`StorageService`)
+
+İş ve staj başvurularında yüklenen PDF özgeçmişler ile kullanıcı profilindeki varsayılan CV ve avatar görselleri **Cloudinary** üzerinden yönetilir (`src/services/storage.service.js`, `src/middleware/upload.middleware.js`).
+
+#### Doğrulama Kuralları (Multer Memory Storage)
+
+| Yükleme Türü | Uç Noktalar | İzin Verilen MIME / Uzantılar | Maksimum Boyut | Hedef Klasör |
+| :--- | :--- | :--- | :--- | :--- |
+| **CV / Özgeçmiş (PDF)** | `POST /api/users/me/cv`, `POST /api/jobs/:id/apply`, `POST /jobs/:id/apply`, `POST /applications` | `application/pdf` (`.pdf`) | **5 MB** | `alumly/resumes` |
+| **Profil Fotoğrafı (Avatar)** | `POST /api/users/me/avatar` | `image/jpeg`, `image/png`, `image/webp` | **2 MB** | `alumly/avatars` |
+
+#### Adapter Mimarisi ve Güvenli Yerel Fallback
+- **`CloudinaryStorageService`:** `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` ve `CLOUDINARY_API_SECRET` değerleri tanımlandığında `cloudinary.uploader.upload_stream` (`resource_type: 'auto'`) kullanarak dosyayı doğrudan bellek tamponundan (`req.file.buffer`) Cloudinary'ye yükler ve temiz HTTPS `secure_url` döndürür.
+- **`LocalStorageService` Fallback:** Geliştirme veya test ortamında Cloudinary anahtarları henüz girilmemişse ya da geçici bağlantı hatası yaşanırsa dosyalar otomatik olarak `public/uploads/` dizinine yazılarak iş akışı kesintisiz sürdürülür.
+- **Tek Tıkla Kayıtlı CV Kullanımı (`/profile` & `/jobs/:id`):** Kullanıcılar `/profile` sayfasından **Varsayılan CV (PDF)** dosyalarını `User.cvUrl` alanına kaydedip iş başvurularında yeniden yüklemeden tek tıkla seçebilirler; başvuru listesinde (`/applications`) **CV İndir / Görüntüle (PDF)** bağlantısı sunulur.
+
+### Akıllı PDF CV Ayrıştırma & Otomatik Profil Doldurma (`CvParserService`)
+
+Kullanıcı `/profile` üzerinden PDF özgeçmiş yüklediğinde (`POST /api/users/me/cv`), dosya Cloudinary'ye yüklenirken eşzamanlı olarak **`pdf-parse` (`v2`)** ile ham metni çıkarılır (`src/services/cvParser.service.js`):
+- **Çift Motorlu Çıkarım:** Yerel Türkçe/İngilizce bölüm ve regex sezgileri (`EĞİTİM`, `İŞ DENEYİMİ`, `BECERİLER`, LinkedIn URL, bölüm, mezuniyet yılı, kurum/şirket ve beceri etiketleri) sıfır dış bağımlılıkla çalışır; `.env` içinde `GEMINI_API_KEY` tanımlıysa (test ortamı dışında) Gemini API ile zenginleştirilir ve hata durumunda sezgisel motora güvenli düşüş yapar.
+- **İncele ve Onayla Modalı (`"CV'den Tespit Edilen Bilgiler"`):** `/profile` arayüzü otomatik doldurulan alanları kullanıcıya düzenlenebilir önizleme olarak sunar; kullanıcı onayladığında `PATCH /api/users/me/profile-sync` hem `User` (`fullName`, `department`, `graduationYear`, `linkedinUrl`, `bio`, `skills`, `educations`, `experiences`) hem de `AlumniProfile` (`current_company`, `current_title`, `bio`, `linkedin_url`) kayıtlarını senkronize eder.
+- **Tam Eğitim, Deneyim ve Beceri Yönetimi:** `/profile` üzerinden manuel **Eğitim Bilgilerim** (`POST / PATCH / DELETE /api/users/me/educations`), **İş & Staj Deneyimlerim** (`POST / PATCH / DELETE /api/users/me/experiences`) ve **Beceriler ve Özet** (`PUT /api/users/me/skills`) CRUD işlemleri desteklenir.
 
 ---
 
@@ -218,8 +255,10 @@ alumni/
 │   │   └── domainEvents.js       # DomainEventBus, UserRegisteredEvent vb.
 │   │
 │   ├── services/                 # HARİCİ SERVİSLER & UYGULAMA ADAPTÖRLERİ
-│   │   ├── mail.service.js       # MailService, SmtpMailAdapter & ConsoleMailAdapter
-│   │   └── mail.service.d.ts     # IMailService & MailResult TypeScript sözleşmesi
+│   │   ├── mail.service.js       # MailService (Mailtrap SDK, SMTP & Console Fallback)
+│   │   ├── mail.service.d.ts     # IMailService & MailResult TypeScript sözleşmesi
+│   │   ├── storage.service.js    # StorageService (Cloudinary upload_stream & Local Fallback)
+│   │   └── storage.service.d.ts  # IStorageService & StorageUploadResult tanımları
 │   │
 │   ├── types/                    # TYPESCRIPT TİP TANIMLARI
 │   │   ├── auth.types.ts         # Role, AuthenticatedUser, JwtTokenPayload
@@ -234,6 +273,7 @@ alumni/
 │   │   ├── auth.middleware.ts    # TypeScript kaynaklı RBAC & JWT doğrulama katmanı
 │   │   ├── logger.middleware.js  # Terminal istek loglayıcısı ve dosya loglayıcı
 │   │   ├── notFoundGuardian.middleware.js   # 404 koruyucusu ve web redirect
+│   │   ├── upload.middleware.js  # Multer bellek depolama (PDF max 5MB, Avatar max 2MB)
 │   │   └── serverErrorGuardian.middleware.js # 5xx merkezi hata yakalayıcısı
 │   │
 │   ├── models/                   # MODEL KATMANI (Veri ve İş Mantığı)
@@ -287,13 +327,17 @@ alumni/
 │   ├── admin.html                # Statik bağımsız Yönetici Paneli arayüzü
 │   └── about.html                # Proje ve teknoloji yığını hakkında sayfası
 │
-└── test/                         # Otomatik Test Paketi (Toplam 110 Test)
+└── test/                         # Otomatik Test Paketi (Toplam 127 Test)
     ├── index.test.js             # node:test ile yazılmış 59 adet uçtan uca test
     ├── registration.test.js      # 9 adet kullanıcı kayıt ve KVKK testi
     ├── auth.test.js              # 11 adet kimlik doğrulama, JWT/çerez ve oturum testi
     ├── rbac.test.js              # 11 adet RBAC middleware ve rol yetkilendirme testi
     ├── admin.test.js             # 16 adet admin API, metrikler, kural koruma ve web testleri
-    └── mail.test.js              # 4 adet MailService (IMailService adapter & fallback) testi
+    ├── mail.test.js              # 8 adet Mailtrap SDK, Mailtrap SMTP & fallback entegrasyon testi
+    ├── passwordReset.test.js     # 3 adet Kayıt Hoş Geldiniz & Şifre Sıfırlama uçtan uca testi
+    ├── storage.test.js           # 5 adet Cloudinary StorageService, Multer CV/Avatar & /profile testi
+    ├── cvParser.test.js          # 3 adet PDF CV Ayrıştırma, Profile Sync & Eğitim/Deneyim/Beceri CRUD testi
+    └── profileQuickActions.test.js # 2 adet /users/:id & /api/users/:id Quick Actions sekme testi
 ```
 
 ---
@@ -515,6 +559,7 @@ Uygulamanın arayüz katmanı `views/` dizininde modern, responsive ve CSS bağ�
 | `GET` | `/api/admin/users` | Arama (`search`) ve filtreleme (`role`, `department`, `graduationYear`) destekli kullanıcı listesi (şifreler hariç) | `200 OK` / `401 Unauthorized` / `403 Forbidden` |
 | `PATCH` | `/api/admin/users/:id` | Kullanıcı profili, departman ve rol güncelleme (Tek aktif admin koruması dahil) | `200 OK` / `400 Bad Request` / `401` / `403` / `404` / `409` |
 | `DELETE` | `/api/admin/users/:id` | Kullanıcı hesabı silme (Kendi hesabını silme & son yönetici silme engeli) | `200 OK` / `400 Bad Request` / `401` / `403` / `404` |
+| `POST` | `/api/admin/mail/test` | Mailtrap API / SMTP bağlantısını test e-postası göndererek doğrulama | `200 OK` / `400 Bad Request` / `401` / `403` |
 
 #### Kullanıcı Yönetimi API
 | HTTP Metodu | Rota | Açıklama | Yanıt Tipi |
@@ -737,12 +782,20 @@ cp example.env .env
 | `USE_LOCAL_STORAGE` | `false` | `true` ise PostgreSQL yerine yerel `data/users.json` depolaması kullanılır |
 | `UPLOAD_DIR` | `./uploads` | Yüklenen dosyaların dizini |
 | `MAX_FILE_SIZE` | `5242880` | Maksimum dosya yükleme boyutu (5MB) |
-| `SMTP_HOST` | `-` | SMTP sunucu adresi (örn: `smtp.gmail.com`, `smtp.resend.com`, boşsa fallback aktif) |
-| `SMTP_PORT` | `587` | SMTP bağlantı portu (`587` STARTTLS, `465` SSL) |
+| `MAILTRAP_TOKEN` | `-` | Resmi Mailtrap SDK API anahtarı (`MailtrapClient` için) |
+| `MAILTRAP_USE_SANDBOX` | `true` | `true` ise Mailtrap Email Sandbox gelen kutusuna gönderir |
+| `MAILTRAP_SANDBOX_ID` | `-` | Mailtrap Sandbox Inbox ID numarası |
+| `MAILTRAP_CATEGORY` | `CONNEXT Alumni Notification` | Mailtrap e-posta kategori etiketi |
+| `SMTP_HOST` | `sandbox.smtp.mailtrap.io` | SMTP sunucu adresi (`sandbox.smtp.mailtrap.io` veya `live.smtp.mailtrap.io`) |
+| `SMTP_PORT` | `2525` | Mailtrap SMTP portu (`2525`, `587` veya `465`) |
 | `SMTP_SECURE` | `false` | SSL/TLS kullanımı (`465` için `true`) |
-| `SMTP_USER` | `-` | SMTP kullanıcı adı / API kimliği |
-| `SMTP_PASS` | `-` | SMTP şifresi veya uygulama parolası |
-| `MAIL_FROM` | `CONNEXT Alumni <noreply@alumni.edu>` | Gönderen (From) e-posta başlığı |
+| `SMTP_USER` | `-` | Mailtrap SMTP kullanıcı adı |
+| `SMTP_PASS` | `-` | Mailtrap SMTP şifresi |
+| `MAIL_FROM` | `CONNEXT Alumni <hello@demomailtrap.co>` | Gönderen (From) e-posta başlığı |
+| `APP_URL` | `http://localhost:5000` | Şifre sıfırlama ve e-posta bağlantıları için temel uygulama adresi |
+| `CLOUDINARY_CLOUD_NAME` | `-` | Cloudinary hesap bulut adı (Cloud Name) |
+| `CLOUDINARY_API_KEY` | `-` | Cloudinary API anahtarı |
+| `CLOUDINARY_API_SECRET` | `-` | Cloudinary API gizli anahtarı (boşsa yerel `public/uploads/` fallback kullanılır) |
 
 ---
 
@@ -826,14 +879,16 @@ npm run make-admin -- admin@alumni.edu
 Bu betik veritabanında (Prisma / PostgreSQL ve model fallback) hedef kullanıcıyı bulur, rolünü `ADMIN` yapar ve renkli onay çıktısı sunar.
 
 ### 7. Otomatik Testleri Koşun
-Projede yerleşik `node:test` koşucusu ile uçtan uca hazırlanmış **110 adet** otomatik test bulunmaktadır:
+Projede yerleşik `node:test` koşucusu ile uçtan uca hazırlanmış **122 adet** otomatik test bulunmaktadır:
 
 ```bash
 npm test
 ```
 
 Test paketi şunları kapsar:
-- **Harici E-Posta Servisi & Adapter Pattern (`test/mail.test.js` - 4 Test):** SMTP kimlik bilgileri yokken `ConsoleMailAdapter` fallback loglaması, `SmtpMailAdapter` güvenli düşüş davranışı, `MailService` non-blocking hata yutma garantisi ve `DomainEventBus` (`UserRegistered`) entegrasyonu.
+- **Akıllı PDF CV Ayrıştırma & Kariyer Profili CRUD (`test/cvParser.test.js` - 3 Test):** `CvParserService` Türkçe/İngilizce bölüm ve regex çıkarımı, `pdf-parse` v2 ile gerçek PDF tamponu okuma, `POST /api/users/me/cv` öneri yanıtı, `PATCH /api/users/me/profile-sync` ve Eğitim/Deneyim/Beceri CRUD rotaları.
+- **Cloudinary Dosya Depolama & PDF CV (`test/storage.test.js` - 5 Test):** `CloudinaryStorageService` stream yükleme ve `LocalStorageService` fallback davranışı, Multer PDF (5 MB) ve Avatar (2 MB) tip/boyut doğrulaması, `/profile` ve `/jobs/:id` CV akışları.
+- **Harici E-Posta Servisi & Mailtrap Entegrasyonu (`test/mail.test.js` - 8 Test):** `parseAddress`, `MailtrapApiAdapter` (`MailtrapClient` payload ve sandbox modu), `SmtpMailAdapter` (Nodemailer Mailtrap SMTP), kimlik bilgisi/hata durumunda `ConsoleMailAdapter` fallback davranışı, `DomainEventBus` (`UserRegistered`, `RoleAssigned`) dinleyicileri ve `POST /api/admin/mail/test` RBAC entegrasyonu.
 - **Yönetici Paneli & Güvenlik Değişmezleri (`test/admin.test.js` - 16 Test):** Yetkisiz erişim reddi (401), öğrenci/mezun erişim engeli (403), yönetici için özet metrikler (200, toplam kullanıcı, rol ve bölüm dağılımı), kullanıcı arama ve filtreleme, hassas şifre gizleme, profil ve rol güncelleme, tek kalan aktif yöneticinin yetkisinin alınmasını önleme (Self-Demotion Safeguard - 400), yöneticinin kendi hesabını silmesini engelleme (Self-Deletion Safeguard - 400), normal hesap silme (200), `/admin` web rotası oturum ve rol yönlendirmeleri (302 -> `/login`, 302 -> `/?error=`, 200 HTML).
 - **TypeScript RBAC & Kimlik Doğrulama Katmanı (`test/rbac.test.js` - 11 Test):** Token eksikliği (401 `"Oturum açmanız gerekiyor"`), geçersiz veya süresi dolmuş token (401 `"Geçersiz veya süresi dolmuş oturum"`), aktif olmayan hesap denetimi (401), Bearer token ve HTTP-Only çerez doğrulaması, `req.user` tip güvenliği (`id: string`, `email: string`, `role: Role`), `authorizeRoles('ADMIN')` yönetici koruması (403 vs 200), `authorizeRoles('ALUMNI')` mezun koruması (403 vs 200), `authorizeRoles('ALUMNI', 'ADMIN')` çoklu rol izni ve `authorizeRoles('STUDENT', 'ALUMNI')` aday başvuru yetkisi testleri.
 - **Kimlik Doğrulama & Oturum Yönetimi (`test/auth.test.js` - 11 Test):** Eksik alan kontrolü (400), kullanıcı numaralandırma korumalı genel hata mesajı (401), başarılı giriş ile JWT ve HTTP-Only cookie `connext_token`, Beni Hatırla (30 gün) desteği, `GET /api/auth/me` doğrulaması (Cookie + Bearer token), `requireAuth` rota koruması (401 vs 200), `POST /api/auth/logout` çerez temizliği, `GET /login` HTML arayüz render ve `GET /logout` web redirect akışı.
@@ -902,6 +957,49 @@ volumes:
 - ⚠️ Yalnızca açıkça `docker compose down -v` (veya `--volumes`) komutu verilirse veriler sıfırlanır.
 
 Detaylı teknik izah ve SQL adımları için 👉 [ddd.md Bölüm 7'ye bakınız](./ddd.md#7--the-forgetting-test-sırrı-veri-kalıcılığı).
+
+---
+
+## ☁️ Render.com Ücretsiz Yayına Alma (Render Free Deployment)
+
+Uygulama **Render.com Free Web Service** üzerinde doğrudan çalışacak şekilde yapılandırılmıştır (`0.0.0.0` host ve `process.env.PORT || 5000` dinleme, `trust proxy`, `prisma generate` build betiği ve otomatik geçici dizin oluşturma).
+
+### 1. Servis Ayarları
+| Ayar | Değer | Açıklama |
+| :--- | :--- | :--- |
+| **Environment / Runtime** | `Node` (Node `>= 20`) | `package.json` `engines.node` tanımlıdır |
+| **Build Command** | `npm install && npm run build` | Bağımlılıkları yükler ve `prisma generate` çalıştırır |
+| **Start Command** | `npm start` | `node index.js` ile sunucuyu başlatır |
+| **Health Check Path** | `/api/health` | Render sağlık kontrolü uç noktası |
+
+### 2. Gerekli Ortam Değişkenleri (Environment Variables)
+Render Dashboard → **Environment** sekmesine aşağıdaki değişkenleri ekleyin:
+```env
+NODE_ENV=production
+APP_URL=https://<servis-adiniz>.onrender.com
+JWT_SECRET=<en_az_32_karakter_guclu_gizli_anahtar>
+MAILTRAP_API_TOKEN=<mailtrap_api_token>
+MAILTRAP_USE_SANDBOX=true
+MAILTRAP_INBOX_ID=<mailtrap_inbox_id>
+MAIL_FROM="CONNEXT Alumni <hello@demomailtrap.co>"
+CLOUDINARY_CLOUD_NAME=<cloudinary_cloud_name>
+CLOUDINARY_API_KEY=<cloudinary_api_key>
+CLOUDINARY_API_SECRET=<cloudinary_api_secret>
+# Opsiyonel: Harici / Render PostgreSQL bağlanacaksa:
+# DATABASE_URL=postgresql://...
+# Opsiyonel: AI CV zenginleştirme için:
+# GEMINI_API_KEY=...
+```
+
+### 3. Yönetici Hesabı Atama (Render Shell)
+Deploy sonrasında Render **Shell** üzerinden yönetici atamak için:
+```bash
+node src/scripts/makeAdmin.js rumeysa.aydin@ogr.iu.edu.tr
+```
+
+### 4. Ücretsiz Plan (Free Tier) Notları
+- **Geçici Dosya Sistemi (Ephemeral Filesystem):** Render Free planında kalıcı disk bulunmaz. `DATABASE_URL` tanımlanmadığında yerel `data/*.json` ve fallback `public/uploads/` dizinleri `fs.mkdirSync(..., { recursive: true })` ile çökmeden otomatik oluşturulur; ancak her deploy veya restart sonrasında yerel dosya değişiklikleri sıfırlanır. Kalıcı CV/avatar yüklemeleri için **Cloudinary** anahtarlarını, kalıcı veritabanı için harici **PostgreSQL (`DATABASE_URL`)** tanımlamanız önerilir.
+- **Spin-Down Gecikmesi (Uyku Modu):** Ücretsiz web servisleri ~15 dakika trafik almadığında otomatik uyku moduna geçer; sonraki ilk istekte ~30–50 saniyelik soğuk başlatma gecikmesi görülebilir.
 
 ---
 

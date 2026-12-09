@@ -1,0 +1,1018 @@
+<%- include('../partials/header') %>
+
+<div style="max-width: 1120px; margin: 1rem auto 4rem; width: 100%;">
+
+  <!-- Page Header -->
+  <div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+    <div>
+      <div class="parenthetical-eyebrow">
+        KİŞİSEL KİMLİK &amp; AKILLI CV KASASI &middot; PROFILE
+      </div>
+      <h1 style="font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; color: var(--color-ink-black); margin: 0; line-height: 1.15;">
+        👤 Profilim &amp; Kariyer Geçmişi
+      </h1>
+      <p style="color: var(--color-slate-body); font-size: 0.96rem; margin-top: 0.4rem;">
+        PDF CV'nizi yükleyerek bilgilerinizi otomatik doldurun; eğitim, deneyim ve becerilerinizi dilediğiniz zaman güncelleyin.
+      </p>
+    </div>
+
+    <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+      <a href="/users/<%= user.id %>" class="pill-btn pill-ghost">👤 Herkese Açık Profilim ↗</a>
+      <a href="/jobs" class="pill-btn btn-primary">💼 İlanlara Başvur &rarr;</a>
+      <a href="/applications" class="pill-btn pill-ghost">📝 Başvurularım</a>
+    </div>
+  </div>
+
+  <!-- Feedback Banner -->
+  <div id="profile-alert" style="display: none; margin-bottom: 1.5rem;" class="alert"></div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 1.75rem; align-items: start;" class="profile-grid-layout">
+
+    <!-- Left Column: Identity Card & Default CV (PDF) Vault -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+      <!-- Frosted Glass Identity Card -->
+      <div class="glass-card" style="padding: 1.85rem;">
+        <div style="display: flex; align-items: center; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.7); margin-bottom: 1.25rem;">
+          <% if (user.avatar_url || user.avatarUrl) { %>
+            <img
+              id="profile-avatar-preview"
+              src="<%= user.avatar_url || user.avatarUrl %>"
+              alt="Profil Fotoğrafı"
+              style="width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid #006B54; flex-shrink: 0;"
+            >
+          <% } else { %>
+            <div
+              id="profile-avatar-fallback"
+              style="width: 68px; height: 68px; border-radius: 50%; background: var(--ambient-emerald-deep); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.85rem; flex-shrink: 0;"
+            >
+              🎓
+            </div>
+          <% } %>
+
+          <div style="min-width: 0;">
+            <div style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--color-ink-black); line-height: 1.2;">
+              <%= user.fullName || user.full_name || ((user.first_name || '') + ' ' + (user.last_name || '')).trim() %>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-slate-body); margin-top: 0.2rem; word-break: break-all;">
+              <%= user.email %>
+            </div>
+            <div style="margin-top: 0.5rem;">
+              <% if (user.role === 'ADMIN') { %>
+                <span class="badge badge-admin">YÖNETİCİ (ADMIN)</span>
+              <% } else if (user.role === 'ALUMNI') { %>
+                <span class="badge badge-alumni">MEZUN (ALUMNI)</span>
+              <% } else { %>
+                <span class="badge badge-student">ÖĞRENCİ (STUDENT)</span>
+              <% } %>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metadata Details -->
+        <div style="display: flex; flex-direction: column; gap: 0.7rem; font-size: 0.9rem;">
+          <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+            <span style="color: var(--color-slate-body); font-family: var(--font-mono); font-size: 0.78rem;">BÖLÜM</span>
+            <strong style="color: var(--color-ink-black); text-align: right;"><%= user.department || 'Belirtilmedi' %></strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+            <span style="color: var(--color-slate-body); font-family: var(--font-mono); font-size: 0.78rem;">MEZUNİYET YILI</span>
+            <strong style="color: var(--color-ink-black);"><%= user.graduation_year || user.graduationYear || '-' %></strong>
+          </div>
+          <% if (user.student_number || user.studentNumber) { %>
+            <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+              <span style="color: var(--color-slate-body); font-family: var(--font-mono); font-size: 0.78rem;">ÖĞRENCİ NO</span>
+              <strong style="color: var(--color-ink-black); font-family: var(--font-mono);"><%= user.student_number || user.studentNumber %></strong>
+            </div>
+          <% } %>
+          <% if (profile && (profile.current_company || profile.current_title)) { %>
+            <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+              <span style="color: var(--color-slate-body); font-family: var(--font-mono); font-size: 0.78rem;">KARİYER</span>
+              <strong style="color: var(--color-ink-black); text-align: right;"><%= [profile.current_title, profile.current_company].filter(Boolean).join(' @ ') %></strong>
+            </div>
+          <% } %>
+          <% if (user.linkedin_url || user.linkedinUrl) { %>
+            <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+              <span style="color: var(--color-slate-body); font-family: var(--font-mono); font-size: 0.78rem;">LINKEDIN</span>
+              <a href="<%= user.linkedin_url || user.linkedinUrl %>" target="_blank" style="color: var(--ambient-emerald-deep); font-weight: 700;">Profili Aç ↗</a>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Optional Avatar Upload -->
+        <form id="avatarUploadForm" onsubmit="handleAvatarUpload(event)" style="margin-top: 1.35rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.7);">
+          <label class="form-label" for="avatarFile" style="font-size: 0.82rem;">Profil Fotoğrafı Güncelle (JPEG/PNG/WebP, max 2MB)</label>
+          <div style="display: flex; gap: 0.6rem; align-items: center; margin-top: 0.35rem; flex-wrap: wrap;">
+            <input type="file" id="avatarFile" name="avatar" accept="image/jpeg,image/png,image/webp" class="form-control" style="flex: 1; padding: 0.45rem 0.75rem; font-size: 0.82rem; border-radius: 16px;">
+            <button type="submit" id="avatarSubmitBtn" class="pill-btn pill-ghost" style="padding: 0.48rem 1rem; font-size: 0.82rem;">Yükle</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Varsayılan CV (PDF) & Akıllı Ayrıştırma Card -->
+      <div class="glass-card" id="default-cv-card" style="padding: 1.85rem;">
+        <div class="parenthetical-eyebrow" style="margin-bottom: 0.4rem;">
+          CLOUDINARY PDF VAULT &amp; AUTO-FILL &middot; MAX 5MB
+        </div>
+        <h2 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--color-ink-black); margin: 0 0 0.45rem;">
+          📄 Varsayılan CV (PDF)
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--color-slate-body); margin-bottom: 1.15rem;">
+          PDF özgeçmişinizi yüklediğinizde eğitim, deneyim ve becerileriniz otomatik tespit edilerek profilinize aktarım için sunulur.
+        </p>
+
+        <div id="saved-cv-status" style="margin-bottom: 1.1rem;">
+          <% if (user.cv_url || user.cvUrl) { %>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; background: rgba(217, 242, 232, 0.65); border: 1px solid #A3D9C5; border-radius: 16px; padding: 0.85rem 1rem;">
+              <span style="font-size: 0.84rem; font-weight: 700; color: #006B54;">✓ Kayıtlı PDF Özgeçmişiniz Mevcut</span>
+              <a href="<%= user.cv_url || user.cvUrl %>" target="_blank" class="pill-btn btn-primary" style="padding: 0.38rem 0.95rem; font-size: 0.8rem;">
+                CV İndir / Görüntüle (PDF) ↗
+              </a>
+            </div>
+          <% } else { %>
+            <div style="background: rgba(255, 255, 255, 0.65); border: 1px dashed rgba(0, 107, 84, 0.35); border-radius: 16px; padding: 0.85rem 1rem; font-size: 0.84rem; color: var(--color-slate-body);">
+              Henüz kayıtlı bir varsayılan PDF özgeçmişiniz bulunmuyor.
+            </div>
+          <% } %>
+        </div>
+
+        <form id="defaultCvForm" onsubmit="handleDefaultCvUpload(event)">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label" for="defaultCvFile">PDF Dosyası Seç (.pdf, en fazla 5MB) *</label>
+            <input
+              type="file"
+              id="defaultCvFile"
+              name="cv"
+              accept=".pdf,application/pdf"
+              required
+              class="form-control"
+              style="padding: 0.55rem 0.85rem; border-radius: 16px;"
+            >
+          </div>
+          <button type="submit" id="cvUploadBtn" class="pill-btn btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem 1.5rem; border-radius: 100px;">
+            ☁️ PDF Yükle ve Bilgileri Analiz Et
+          </button>
+        </form>
+      </div>
+
+      <!-- Skills & Summary Card -->
+      <div class="glass-card" id="skills-bio-card" style="padding: 1.85rem;">
+        <div class="parenthetical-eyebrow" style="margin-bottom: 0.35rem;">
+          YETENEKLER &amp; ÖZET &middot; SKILLS &amp; BIO
+        </div>
+        <h2 style="font-family: var(--font-display); font-size: 1.35rem; font-weight: 800; color: var(--color-ink-black); margin: 0 0 1rem;">
+          ⚡ Beceriler ve Özet
+        </h2>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label" for="bioSummaryInput">Kısa Özgeçmiş Özeti (Bio)</label>
+          <textarea
+            id="bioSummaryInput"
+            rows="3"
+            class="form-control"
+            style="border-radius: 16px;"
+            placeholder="Kariyer hedefleriniz, uzmanlık alanlarınız ve ilgi alanlarınız..."
+          ><%= user.bio || '' %></textarea>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label class="form-label">Kayıtlı Beceriler</label>
+          <div id="skills-pill-list" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem;">
+            <!-- JS ile render edilir -->
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+          <input
+            type="text"
+            id="newSkillInput"
+            class="form-control"
+            style="border-radius: 16px; flex: 1;"
+            placeholder="Örn: TypeScript, PostgreSQL, Docker"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addSkillFromInput();}"
+          >
+          <button type="button" onclick="addSkillFromInput()" class="pill-btn pill-ghost" style="white-space: nowrap;">
+            + Beceri Ekle
+          </button>
+        </div>
+
+        <button type="button" onclick="saveSkillsAndBio()" class="pill-btn btn-primary" style="width: 100%; justify-content: center; border-radius: 100px;">
+          ✓ Becerileri ve Özeti Kaydet
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Edit Profile Form + Educations + Experiences -->
+    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+      <!-- Edit Basic Profile Card -->
+      <div class="glass-card" style="padding: 2rem;">
+        <div class="parenthetical-eyebrow" style="margin-bottom: 0.35rem;">
+          PROFİL BİLGİLERİ &middot; GÜNCELLEME
+        </div>
+        <h2 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--color-ink-black); margin: 0 0 1.25rem;">
+          ✏️ Kişisel Bilgilerimi Düzenle
+        </h2>
+
+        <form id="profileUpdateForm" onsubmit="handleProfileUpdate(event)">
+          <div class="form-group" style="margin-bottom: 1.15rem;">
+            <label class="form-label" for="fullName">Ad Soyad *</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              required
+              class="form-control"
+              style="border-radius: 16px;"
+              value="<%= user.fullName || user.full_name || ((user.first_name || '') + ' ' + (user.last_name || '')).trim() %>"
+            >
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group" style="margin-bottom: 1.15rem;">
+              <label class="form-label" for="department">Bölüm *</label>
+              <input
+                type="text"
+                id="department"
+                name="department"
+                required
+                class="form-control"
+                style="border-radius: 16px;"
+                value="<%= user.department || '' %>"
+              >
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.15rem;">
+              <label class="form-label" for="graduationYear">Mezuniyet Yılı</label>
+              <input
+                type="number"
+                id="graduationYear"
+                name="graduationYear"
+                min="1950"
+                max="2035"
+                class="form-control"
+                style="border-radius: 16px;"
+                value="<%= user.graduation_year || user.graduationYear || '' %>"
+              >
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group" style="margin-bottom: 1.15rem;">
+              <label class="form-label" for="studentNumber">Öğrenci Numarası</label>
+              <input
+                type="text"
+                id="studentNumber"
+                name="studentNumber"
+                class="form-control"
+                style="border-radius: 16px;"
+                value="<%= user.student_number || user.studentNumber || '' %>"
+              >
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.15rem;">
+              <label class="form-label" for="linkedinUrl">LinkedIn URL</label>
+              <input
+                type="url"
+                id="linkedinUrl"
+                name="linkedinUrl"
+                class="form-control"
+                style="border-radius: 16px;"
+                placeholder="https://linkedin.com/in/..."
+                value="<%= user.linkedin_url || user.linkedinUrl || '' %>"
+              >
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" for="currentCompany">Mevcut Şirket</label>
+              <input
+                type="text"
+                id="currentCompany"
+                name="currentCompany"
+                class="form-control"
+                style="border-radius: 16px;"
+                placeholder="Örn: TechVentures"
+                value="<%= profile && profile.current_company ? profile.current_company : '' %>"
+              >
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" for="currentPosition">Mevcut Pozisyon</label>
+              <input
+                type="text"
+                id="currentPosition"
+                name="currentPosition"
+                class="form-control"
+                style="border-radius: 16px;"
+                placeholder="Örn: Backend Developer"
+                value="<%= profile && (profile.current_title || profile.current_position) ? (profile.current_title || profile.current_position) : '' %>"
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="saveProfileBtn" class="pill-btn btn-primary" style="padding: 0.8rem 2rem; border-radius: 100px; font-weight: 700;">
+            ✓ Profil Bilgilerini Kaydet
+          </button>
+        </form>
+      </div>
+
+      <!-- Education History Card -->
+      <div class="glass-card" id="educations-section" style="padding: 1.85rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.15rem; flex-wrap: wrap;">
+          <div>
+            <div class="parenthetical-eyebrow" style="margin-bottom: 0.2rem;">AKADEMİK GEÇMİŞ &middot; EDUCATIONS</div>
+            <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--color-ink-black); margin: 0;">
+              🎓 Eğitim Bilgilerim
+            </h2>
+          </div>
+          <button type="button" onclick="openEducationModal()" class="pill-btn btn-primary" style="padding: 0.45rem 1.05rem; font-size: 0.84rem;">
+            + Eğitim Ekle
+          </button>
+        </div>
+
+        <div id="educations-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- JS ile render edilir -->
+        </div>
+      </div>
+
+      <!-- Work Experience Card -->
+      <div class="glass-card" id="experiences-section" style="padding: 1.85rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.15rem; flex-wrap: wrap;">
+          <div>
+            <div class="parenthetical-eyebrow" style="margin-bottom: 0.2rem;">KARİYER YOLCULUĞU &middot; EXPERIENCES</div>
+            <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--color-ink-black); margin: 0;">
+              💼 İş &amp; Staj Deneyimlerim
+            </h2>
+          </div>
+          <button type="button" onclick="openExperienceModal()" class="pill-btn btn-primary" style="padding: 0.45rem 1.05rem; font-size: 0.84rem;">
+            + Deneyim Ekle
+          </button>
+        </div>
+
+        <div id="experiences-list" style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <!-- JS ile render edilir -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 1: CV'DEN TESPİT EDİLEN BİLGİLER (Extracted CV Preview)
+     ========================================================================== -->
+<div id="cv-preview-modal" style="display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(12, 31, 26, 0.45); backdrop-filter: blur(8px); padding: 1.5rem; overflow-y: auto; align-items: center; justify-content: center;">
+  <div class="glass-card" style="max-width: 720px; width: 100%; margin: 2rem auto; padding: 2rem; background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 24px; box-shadow: none !important;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem;">
+      <div>
+        <div class="parenthetical-eyebrow" style="margin-bottom: 0.25rem;">AKILLI CV ANALİZİ &middot; ÖNİZLEME</div>
+        <h2 style="font-family: var(--font-display); font-size: 1.65rem; font-weight: 800; color: var(--color-ink-black); margin: 0;">
+          ✨ CV'den Tespit Edilen Bilgiler
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--color-slate-body); margin-top: 0.25rem;">
+          Tespit edilen alanları kontrol edip düzenleyebilir, ardından tek tıkla profilinize aktarabilirsiniz.
+        </p>
+      </div>
+      <button type="button" onclick="closeCvPreviewModal()" class="pill-btn pill-ghost" style="padding: 0.35rem 0.8rem;">✕</button>
+    </div>
+
+    <form id="cvSyncForm" onsubmit="handleCvProfileSync(event)">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem;">
+        <div class="form-group">
+          <label class="form-label" for="syncFullName">Ad Soyad</label>
+          <input type="text" id="syncFullName" class="form-control" style="border-radius: 16px;">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="syncDepartment">Bölüm</label>
+          <input type="text" id="syncDepartment" class="form-control" style="border-radius: 16px;">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem;">
+        <div class="form-group">
+          <label class="form-label" for="syncGradYear">Mezuniyet Yılı</label>
+          <input type="number" id="syncGradYear" class="form-control" style="border-radius: 16px;">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="syncLinkedin">LinkedIn URL</label>
+          <input type="url" id="syncLinkedin" class="form-control" style="border-radius: 16px;">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem;">
+        <div class="form-group">
+          <label class="form-label" for="syncCompany">Güncel Şirket</label>
+          <input type="text" id="syncCompany" class="form-control" style="border-radius: 16px;">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="syncPosition">Güncel Pozisyon</label>
+          <input type="text" id="syncPosition" class="form-control" style="border-radius: 16px;">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label class="form-label" for="syncSkills">Tespit Edilen Beceriler (virgülle ayırın)</label>
+        <input type="text" id="syncSkills" class="form-control" style="border-radius: 16px;">
+      </div>
+
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label class="form-label" for="syncBio">Kısa Özet (Bio)</label>
+        <textarea id="syncBio" rows="2" class="form-control" style="border-radius: 16px;"></textarea>
+      </div>
+
+      <div id="sync-lists-preview" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1.25rem; font-size: 0.82rem;">
+        <div style="background: rgba(217, 242, 232, 0.5); border: 1px solid #A3D9C5; border-radius: 16px; padding: 0.85rem;">
+          <strong style="color: #006B54; display: block; margin-bottom: 0.35rem;">🎓 Tespit Edilen Eğitimler</strong>
+          <div id="sync-edu-preview" style="color: var(--color-slate-dark);"></div>
+        </div>
+        <div style="background: rgba(217, 242, 232, 0.5); border: 1px solid #A3D9C5; border-radius: 16px; padding: 0.85rem;">
+          <strong style="color: #006B54; display: block; margin-bottom: 0.35rem;">💼 Tespit Edilen Deneyimler</strong>
+          <div id="sync-exp-preview" style="color: var(--color-slate-dark);"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" onclick="closeCvPreviewModal()" class="pill-btn pill-ghost">İptal</button>
+        <button type="submit" id="syncConfirmBtn" class="pill-btn btn-primary" style="padding: 0.75rem 1.75rem; border-radius: 100px;">
+          ✓ Profilime Aktar ve Kaydet
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 2: EĞİTİM EKLE / DÜZENLE
+     ========================================================================== -->
+<div id="education-modal" style="display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(12, 31, 26, 0.45); backdrop-filter: blur(8px); padding: 1.5rem; align-items: center; justify-content: center;">
+  <div class="glass-card" style="max-width: 520px; width: 100%; margin: auto; padding: 2rem; background: rgba(255, 255, 255, 0.94); border-radius: 24px; box-shadow: none !important;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem;">
+      <h3 id="eduModalTitle" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin: 0;">🎓 Eğitim Ekle</h3>
+      <button type="button" onclick="closeEducationModal()" class="pill-btn pill-ghost" style="padding: 0.3rem 0.75rem;">✕</button>
+    </div>
+
+    <form id="educationForm" onsubmit="saveEducationForm(event)">
+      <input type="hidden" id="eduEditId">
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label class="form-label" for="eduInstitution">Üniversite / Kurum *</label>
+        <input type="text" id="eduInstitution" required class="form-control" style="border-radius: 16px;" placeholder="İstanbul Üniversitesi">
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem;">
+        <div class="form-group">
+          <label class="form-label" for="eduDegree">Derece</label>
+          <select id="eduDegree" class="form-select" style="border-radius: 16px;">
+            <option value="Lisans">Lisans</option>
+            <option value="Yüksek Lisans">Yüksek Lisans</option>
+            <option value="Doktora">Doktora</option>
+            <option value="Ön Lisans">Ön Lisans</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduDepartment">Bölüm *</label>
+          <input type="text" id="eduDepartment" required class="form-control" style="border-radius: 16px;" placeholder="Yönetim Bilişim Sistemleri">
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+        <div class="form-group">
+          <label class="form-label" for="eduStartYear">Başlangıç</label>
+          <input type="number" id="eduStartYear" class="form-control" style="border-radius: 16px;" placeholder="2020">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduEndYear">Bitiş / Beklenen</label>
+          <input type="number" id="eduEndYear" class="form-control" style="border-radius: 16px;" placeholder="2024">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eduGpa">GPA (Opsiyonel)</label>
+          <input type="text" id="eduGpa" class="form-control" style="border-radius: 16px;" placeholder="3.45">
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+        <button type="button" onclick="closeEducationModal()" class="pill-btn pill-ghost">İptal</button>
+        <button type="submit" class="pill-btn btn-primary" style="border-radius: 100px;">✓ Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     MODAL 3: DENEYİM EKLE / DÜZENLE
+     ========================================================================== -->
+<div id="experience-modal" style="display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(12, 31, 26, 0.45); backdrop-filter: blur(8px); padding: 1.5rem; align-items: center; justify-content: center;">
+  <div class="glass-card" style="max-width: 520px; width: 100%; margin: auto; padding: 2rem; background: rgba(255, 255, 255, 0.94); border-radius: 24px; box-shadow: none !important;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.15rem;">
+      <h3 id="expModalTitle" style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; margin: 0;">💼 Deneyim Ekle</h3>
+      <button type="button" onclick="closeExperienceModal()" class="pill-btn pill-ghost" style="padding: 0.3rem 0.75rem;">✕</button>
+    </div>
+
+    <form id="experienceForm" onsubmit="saveExperienceForm(event)">
+      <input type="hidden" id="expEditId">
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label class="form-label" for="expCompany">Şirket / Kurum *</label>
+        <input type="text" id="expCompany" required class="form-control" style="border-radius: 16px;" placeholder="TechVentures">
+      </div>
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label class="form-label" for="expPosition">Pozisyon / Ünvan *</label>
+        <input type="text" id="expPosition" required class="form-control" style="border-radius: 16px;" placeholder="Backend Developer">
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 0.9rem;">
+        <div class="form-group">
+          <label class="form-label" for="expStartDate">Başlangıç Tarihi</label>
+          <input type="text" id="expStartDate" class="form-control" style="border-radius: 16px;" placeholder="Haziran 2024">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="expEndDate">Bitiş Tarihi</label>
+          <input type="text" id="expEndDate" class="form-control" style="border-radius: 16px;" placeholder="Devam Ediyor">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom: 1.25rem;">
+        <label class="form-label" for="expDescription">Açıklama (Opsiyonel)</label>
+        <textarea id="expDescription" rows="3" class="form-control" style="border-radius: 16px;" placeholder="Sorumluluklarınız ve kullandığınız teknolojiler..."></textarea>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.65rem;">
+        <button type="button" onclick="closeExperienceModal()" class="pill-btn pill-ghost">İptal</button>
+        <button type="submit" class="pill-btn btn-primary" style="border-radius: 100px;">✓ Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 900px) {
+    .profile-grid-layout {
+      grid-template-columns: 1fr !important;
+    }
+  }
+</style>
+
+<script>
+  let profileState = {
+    skills: <%- JSON.stringify(Array.isArray(user.skills) ? user.skills : []) %>,
+    educations: <%- JSON.stringify(Array.isArray(user.educations) ? user.educations : []) %>,
+    experiences: <%- JSON.stringify(Array.isArray(user.experiences) ? user.experiences : []) %>,
+    pendingCvSuggestions: null
+  };
+
+  function showProfileAlert(type, message) {
+    const box = document.getElementById('profile-alert');
+    box.className = 'alert ' + (type === 'success' ? 'alert-success' : 'alert-error');
+    box.style.display = 'flex';
+    box.textContent = (type === 'success' ? '✓ ' : '⚠ ') + message;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  // --- Render Skills ---
+  function renderSkills() {
+    const list = document.getElementById('skills-pill-list');
+    if (!profileState.skills || profileState.skills.length === 0) {
+      list.innerHTML = '<span style="font-size:0.84rem;color:var(--color-slate-body);">Henüz beceri eklenmedi.</span>';
+      return;
+    }
+    list.innerHTML = profileState.skills.map((skill, idx) => `
+      <span style="display:inline-flex;align-items:center;gap:0.4rem;background:#D9F2E8;color:#006B54;border:1px solid #A3D9C5;border-radius:100px;padding:0.28rem 0.75rem;font-size:0.82rem;font-weight:700;">
+        ${escapeHtml(skill)}
+        <button type="button" onclick="removeSkill(${idx})" style="background:transparent;border:none;color:#006B54;font-weight:900;cursor:pointer;padding:0;line-height:1;">&times;</button>
+      </span>
+    `).join('');
+  }
+
+  function addSkillFromInput() {
+    const input = document.getElementById('newSkillInput');
+    const raw = input.value.trim();
+    if (!raw) return;
+    raw.split(',').map(s => s.trim()).filter(Boolean).forEach(s => {
+      if (!profileState.skills.some(k => k.toLowerCase() === s.toLowerCase())) {
+        profileState.skills.push(s);
+      }
+    });
+    input.value = '';
+    renderSkills();
+  }
+
+  function removeSkill(index) {
+    profileState.skills.splice(index, 1);
+    renderSkills();
+  }
+
+  async function saveSkillsAndBio() {
+    const bio = document.getElementById('bioSummaryInput').value.trim();
+    try {
+      const res = await fetch('/api/users/me/skills', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skills: profileState.skills, bio })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showProfileAlert('error', data.message || 'Beceriler kaydedilemedi.');
+      } else {
+        profileState.skills = data.skills || [];
+        renderSkills();
+        showProfileAlert('success', 'Beceriler ve kısa özet başarıyla kaydedildi.');
+      }
+    } catch {
+      showProfileAlert('error', 'Sunucuya bağlanılamadı.');
+    }
+  }
+
+  // --- Render Educations ---
+  function renderEducations() {
+    const container = document.getElementById('educations-list');
+    if (!profileState.educations || profileState.educations.length === 0) {
+      container.innerHTML = '<div style="padding:1rem;border-radius:16px;border:1px dashed rgba(0,107,84,0.3);color:var(--color-slate-body);font-size:0.88rem;">Henüz eğitim kaydı eklenmedi.</div>';
+      return;
+    }
+    container.innerHTML = profileState.educations.map((ed) => `
+      <div style="background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.85);border-radius:16px;padding:1rem 1.15rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--color-ink-black);">${escapeHtml(ed.institution)}</div>
+          <div style="font-size:0.88rem;font-weight:600;color:#006B54;margin-top:0.15rem;">${escapeHtml(ed.degree)} &bull; ${escapeHtml(ed.department)}</div>
+          <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--color-slate-body);margin-top:0.25rem;">
+            ${ed.startYear || '?'} - ${ed.endYear || 'Devam'} ${ed.gpa ? '&bull; GPA: ' + escapeHtml(ed.gpa) : ''}
+          </div>
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" onclick="openEducationModal('${escapeHtml(ed.id)}')" class="pill-btn pill-ghost" style="padding:0.28rem 0.7rem;font-size:0.76rem;">Düzenle</button>
+          <button type="button" onclick="deleteEducation('${escapeHtml(ed.id)}')" class="pill-btn pill-ghost" style="padding:0.28rem 0.7rem;font-size:0.76rem;color:#991b1b;">Sil</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openEducationModal(eduId = '') {
+    const modal = document.getElementById('education-modal');
+    const title = document.getElementById('eduModalTitle');
+    document.getElementById('eduEditId').value = eduId;
+
+    if (eduId) {
+      const item = profileState.educations.find(e => e.id === eduId);
+      title.textContent = '✏️ Eğitimi Düzenle';
+      document.getElementById('eduInstitution').value = item?.institution || '';
+      document.getElementById('eduDegree').value = item?.degree || 'Lisans';
+      document.getElementById('eduDepartment').value = item?.department || '';
+      document.getElementById('eduStartYear').value = item?.startYear || '';
+      document.getElementById('eduEndYear').value = item?.endYear || '';
+      document.getElementById('eduGpa').value = item?.gpa || '';
+    } else {
+      title.textContent = '🎓 Eğitim Ekle';
+      document.getElementById('educationForm').reset();
+    }
+    modal.style.display = 'flex';
+  }
+
+  function closeEducationModal() {
+    document.getElementById('education-modal').style.display = 'none';
+  }
+
+  async function saveEducationForm(event) {
+    event.preventDefault();
+    const eduId = document.getElementById('eduEditId').value;
+    const payload = {
+      institution: document.getElementById('eduInstitution').value.trim(),
+      degree: document.getElementById('eduDegree').value,
+      department: document.getElementById('eduDepartment').value.trim(),
+      startYear: document.getElementById('eduStartYear').value,
+      endYear: document.getElementById('eduEndYear').value,
+      gpa: document.getElementById('eduGpa').value.trim()
+    };
+
+    const url = eduId ? `/api/users/me/educations/${encodeURIComponent(eduId)}` : '/api/users/me/educations';
+    const method = eduId ? 'PATCH' : 'POST';
+
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      showProfileAlert('error', data.message || 'Eğitim kaydedilemedi.');
+      return;
+    }
+    profileState.educations = data.educations || [];
+    renderEducations();
+    closeEducationModal();
+    showProfileAlert('success', 'Eğitim bilginiz kaydedildi.');
+  }
+
+  async function deleteEducation(eduId) {
+    const res = await fetch(`/api/users/me/educations/${encodeURIComponent(eduId)}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      profileState.educations = data.educations || [];
+      renderEducations();
+      showProfileAlert('success', 'Eğitim kaydı silindi.');
+    }
+  }
+
+  // --- Render Experiences ---
+  function renderExperiences() {
+    const container = document.getElementById('experiences-list');
+    if (!profileState.experiences || profileState.experiences.length === 0) {
+      container.innerHTML = '<div style="padding:1rem;border-radius:16px;border:1px dashed rgba(0,107,84,0.3);color:var(--color-slate-body);font-size:0.88rem;">Henüz iş veya staj deneyimi eklenmedi.</div>';
+      return;
+    }
+    container.innerHTML = profileState.experiences.map((ex) => `
+      <div style="background:rgba(255,255,255,0.65);border:1px solid rgba(255,255,255,0.85);border-radius:16px;padding:1rem 1.15rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+        <div style="flex:1;min-width:200px;">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--color-ink-black);">${escapeHtml(ex.position)}</div>
+          <div style="font-size:0.88rem;font-weight:700;color:#006B54;margin-top:0.15rem;">🏢 ${escapeHtml(ex.company)}</div>
+          <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--color-slate-body);margin-top:0.2rem;">
+            ${escapeHtml(ex.startDate || '?')} - ${escapeHtml(ex.endDate || 'Devam Ediyor')}
+          </div>
+          ${ex.description ? `<p style="font-size:0.85rem;color:var(--color-slate-dark);margin-top:0.45rem;margin-bottom:0;">${escapeHtml(ex.description)}</p>` : ''}
+        </div>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" onclick="openExperienceModal('${escapeHtml(ex.id)}')" class="pill-btn pill-ghost" style="padding:0.28rem 0.7rem;font-size:0.76rem;">Düzenle</button>
+          <button type="button" onclick="deleteExperience('${escapeHtml(ex.id)}')" class="pill-btn pill-ghost" style="padding:0.28rem 0.7rem;font-size:0.76rem;color:#991b1b;">Sil</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openExperienceModal(expId = '') {
+    const modal = document.getElementById('experience-modal');
+    const title = document.getElementById('expModalTitle');
+    document.getElementById('expEditId').value = expId;
+
+    if (expId) {
+      const item = profileState.experiences.find(e => e.id === expId);
+      title.textContent = '✏️ Deneyimi Düzenle';
+      document.getElementById('expCompany').value = item?.company || '';
+      document.getElementById('expPosition').value = item?.position || '';
+      document.getElementById('expStartDate').value = item?.startDate || '';
+      document.getElementById('expEndDate').value = item?.endDate || 'Devam Ediyor';
+      document.getElementById('expDescription').value = item?.description || '';
+    } else {
+      title.textContent = '💼 Deneyim Ekle';
+      document.getElementById('experienceForm').reset();
+      document.getElementById('expEndDate').value = 'Devam Ediyor';
+    }
+    modal.style.display = 'flex';
+  }
+
+  function closeExperienceModal() {
+    document.getElementById('experience-modal').style.display = 'none';
+  }
+
+  async function saveExperienceForm(event) {
+    event.preventDefault();
+    const expId = document.getElementById('expEditId').value;
+    const payload = {
+      company: document.getElementById('expCompany').value.trim(),
+      position: document.getElementById('expPosition').value.trim(),
+      startDate: document.getElementById('expStartDate').value.trim(),
+      endDate: document.getElementById('expEndDate').value.trim() || 'Devam Ediyor',
+      description: document.getElementById('expDescription').value.trim()
+    };
+
+    const url = expId ? `/api/users/me/experiences/${encodeURIComponent(expId)}` : '/api/users/me/experiences';
+    const method = expId ? 'PATCH' : 'POST';
+
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      showProfileAlert('error', data.message || 'Deneyim kaydedilemedi.');
+      return;
+    }
+    profileState.experiences = data.experiences || [];
+    renderExperiences();
+    closeExperienceModal();
+    showProfileAlert('success', 'Deneyim bilginiz kaydedildi.');
+  }
+
+  async function deleteExperience(expId) {
+    const res = await fetch(`/api/users/me/experiences/${encodeURIComponent(expId)}`, { method: 'DELETE' });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      profileState.experiences = data.experiences || [];
+      renderExperiences();
+      showProfileAlert('success', 'Deneyim kaydı silindi.');
+    }
+  }
+
+  // --- Profile Update ---
+  async function handleProfileUpdate(event) {
+    event.preventDefault();
+    const btn = document.getElementById('saveProfileBtn');
+    btn.disabled = true;
+
+    try {
+      const payload = {
+        fullName: document.getElementById('fullName').value.trim(),
+        department: document.getElementById('department').value.trim(),
+        graduationYear: document.getElementById('graduationYear').value,
+        studentNumber: document.getElementById('studentNumber').value.trim(),
+        linkedinUrl: document.getElementById('linkedinUrl').value.trim(),
+        currentCompany: document.getElementById('currentCompany').value.trim(),
+        currentPosition: document.getElementById('currentPosition').value.trim()
+      };
+
+      const res = await fetch('/api/users/me', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showProfileAlert('error', data.message || 'Profil güncellenemedi.');
+      } else {
+        if (data.user) localStorage.setItem('connext_user', JSON.stringify(data.user));
+        showProfileAlert('success', data.message || 'Profil bilgileriniz güncellendi.');
+      }
+    } catch {
+      showProfileAlert('error', 'Sunucuya bağlanılamadı.');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // --- CV Upload + Extracted CV Preview Modal ---
+  function openCvPreviewModal(parsed) {
+    profileState.pendingCvSuggestions = parsed;
+    document.getElementById('syncFullName').value = parsed.fullName || document.getElementById('fullName').value || '';
+    document.getElementById('syncDepartment').value = parsed.department || document.getElementById('department').value || '';
+    document.getElementById('syncGradYear').value = parsed.graduationYear || document.getElementById('graduationYear').value || '';
+    document.getElementById('syncLinkedin').value = parsed.linkedinUrl || document.getElementById('linkedinUrl').value || '';
+    document.getElementById('syncCompany').value = parsed.currentCompany || document.getElementById('currentCompany').value || '';
+    document.getElementById('syncPosition').value = parsed.currentPosition || document.getElementById('currentPosition').value || '';
+    document.getElementById('syncSkills').value = Array.isArray(parsed.skills) ? parsed.skills.join(', ') : '';
+    document.getElementById('syncBio').value = parsed.bio || document.getElementById('bioSummaryInput').value || '';
+
+    const eduDiv = document.getElementById('sync-edu-preview');
+    const expDiv = document.getElementById('sync-exp-preview');
+
+    eduDiv.innerHTML = Array.isArray(parsed.educations) && parsed.educations.length > 0
+      ? parsed.educations.map(e => `<div>&bull; ${escapeHtml(e.institution)} (${escapeHtml(e.department || e.degree)})</div>`).join('')
+      : '<div>Yeni eğitim kaydı tespit edilmedi.</div>';
+
+    expDiv.innerHTML = Array.isArray(parsed.experiences) && parsed.experiences.length > 0
+      ? parsed.experiences.map(e => `<div>&bull; ${escapeHtml(e.position)} @ ${escapeHtml(e.company)}</div>`).join('')
+      : '<div>Yeni deneyim kaydı tespit edilmedi.</div>';
+
+    document.getElementById('cv-preview-modal').style.display = 'flex';
+  }
+
+  function closeCvPreviewModal() {
+    document.getElementById('cv-preview-modal').style.display = 'none';
+  }
+
+  async function handleCvProfileSync(event) {
+    event.preventDefault();
+    const btn = document.getElementById('syncConfirmBtn');
+    btn.disabled = true;
+
+    const parsed = profileState.pendingCvSuggestions || {};
+    const skillsArr = document.getElementById('syncSkills').value
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const payload = {
+      fullName: document.getElementById('syncFullName').value.trim(),
+      department: document.getElementById('syncDepartment').value.trim(),
+      graduationYear: document.getElementById('syncGradYear').value,
+      linkedinUrl: document.getElementById('syncLinkedin').value.trim(),
+      currentCompany: document.getElementById('syncCompany').value.trim(),
+      currentPosition: document.getElementById('syncPosition').value.trim(),
+      bio: document.getElementById('syncBio').value.trim(),
+      skills: skillsArr.length > 0 ? skillsArr : profileState.skills,
+      educations: Array.isArray(parsed.educations) && parsed.educations.length > 0 ? parsed.educations : profileState.educations,
+      experiences: Array.isArray(parsed.experiences) && parsed.experiences.length > 0 ? parsed.experiences : profileState.experiences
+    };
+
+    try {
+      const res = await fetch('/api/users/me/profile-sync', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showProfileAlert('error', data.message || 'Profil senkronize edilemedi.');
+      } else {
+        closeCvPreviewModal();
+        showProfileAlert('success', 'CV bilgileri profilinize başarıyla aktarıldı!');
+        setTimeout(() => window.location.reload(), 700);
+      }
+    } catch {
+      showProfileAlert('error', 'Senkronizasyon sırasında hata oluştu.');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function handleDefaultCvUpload(event) {
+    event.preventDefault();
+    const input = document.getElementById('defaultCvFile');
+    const btn = document.getElementById('cvUploadBtn');
+    if (!input.files || input.files.length === 0) {
+      showProfileAlert('error', 'Lütfen bir PDF dosyası seçiniz.');
+      return;
+    }
+
+    const file = input.files[0];
+    if (file.size > 5 * 1024 * 1024) {
+      showProfileAlert('error', 'CV dosyası 5MB sınırını aşamaz.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('cv', file);
+
+    btn.disabled = true;
+    btn.textContent = 'Yükleniyor ve Analiz Ediliyor...';
+
+    try {
+      const res = await fetch('/api/users/me/cv', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showProfileAlert('error', data.message || 'CV yüklenemedi.');
+      } else {
+        const statusEl = document.getElementById('saved-cv-status');
+        statusEl.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; background: rgba(217, 242, 232, 0.65); border: 1px solid #A3D9C5; border-radius: 16px; padding: 0.85rem 1rem;">
+            <span style="font-size: 0.84rem; font-weight: 700; color: #006B54;">✓ Kayıtlı PDF Özgeçmişiniz Güncellendi (${data.provider})</span>
+            <a href="${data.cvUrl}" target="_blank" class="pill-btn btn-primary" style="padding: 0.38rem 0.95rem; font-size: 0.8rem;">
+              CV İndir / Görüntüle (PDF) ↗
+            </a>
+          </div>
+        `;
+        try {
+          const stored = JSON.parse(localStorage.getItem('connext_user') || '{}');
+          stored.cvUrl = data.cvUrl;
+          localStorage.setItem('connext_user', JSON.stringify(stored));
+        } catch (e) {}
+        showProfileAlert('success', data.message || 'PDF CV başarıyla kaydedildi.');
+        input.value = '';
+
+        if (data.parsedSuggestions) {
+          openCvPreviewModal(data.parsedSuggestions);
+        }
+      }
+    } catch {
+      showProfileAlert('error', 'CV yüklenirken sunucu hatası oluştu.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '☁️ PDF Yükle ve Bilgileri Analiz Et';
+    }
+  }
+
+  async function handleAvatarUpload(event) {
+    event.preventDefault();
+    const input = document.getElementById('avatarFile');
+    const btn = document.getElementById('avatarSubmitBtn');
+    if (!input.files || input.files.length === 0) {
+      showProfileAlert('error', 'Lütfen bir profil fotoğrafı seçiniz.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('avatar', input.files[0]);
+
+    btn.disabled = true;
+    btn.textContent = '...';
+
+    try {
+      const res = await fetch('/api/users/me/avatar', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showProfileAlert('error', data.message || 'Profil fotoğrafı yüklenemedi.');
+      } else {
+        showProfileAlert('success', data.message || 'Profil fotoğrafı güncellendi.');
+        setTimeout(() => window.location.reload(), 600);
+      }
+    } catch {
+      showProfileAlert('error', 'Fotoğraf yüklenirken sunucu hatası oluştu.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Yükle';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderSkills();
+    renderEducations();
+    renderExperiences();
+  });
+</script>
+
+<%- include('../partials/footer') %>
