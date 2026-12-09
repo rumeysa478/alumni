@@ -1,6 +1,7 @@
-# 🎓 Alumni Tracking System (Mezun Takip Sistemi)
+# CONNEXT — İstanbul Üniversitesi Mezun Takip Sistemi (Alumni Tracking System)
 
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Live Status](https://img.shields.io/badge/Render-Live%20Deployment%20Ready-006B54?style=for-the-badge&logo=render&logoColor=white)](#-canlı-yayın-bilgileri-live-deployment)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-4.21-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![EJS](https://img.shields.io/badge/EJS-Views-B4CA65?style=for-the-badge&logo=ejs&logoColor=white)](https://ejs.co/)
 [![Swagger](https://img.shields.io/badge/Swagger-OpenAPI%203.0-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](http://localhost:5000/api/swagger)
@@ -11,8 +12,34 @@
 
 ---
 
+## 🌐 Canlı Yayın Bilgileri (Live Deployment)
+
+> **CONNEXT** platformu Docker (`node:22-alpine`) üzerinde **Render.com Free Web Service** mimarisine uyumlu olarak yayınlanmaktadır.
+
+| Bilgi | Değer / Uç Nokta | Açıklama |
+| :--- | :--- | :--- |
+| **🌍 Canlı Uygulama (Live URL)** | `https://<servis-adiniz>.onrender.com` | Render Dashboard üst kısmındaki `.onrender.com` adresiniz |
+| **🏥 Sağlık Kontrolü (Health)** | `/api/health` | Sunucu durumu ve çalışma zamanı yanıtı (`200 OK`) |
+| **📚 Swagger OpenAPI Docs** | `/api/swagger` | İnteraktif REST API dokümantasyonu |
+| **🎨 Tasarım Sistemi** | Emerald Green iOS Glassmorphism | `#006B54` zümrüt yeşili, Beyazıt Kapısı + Kep SVG amblem & favicon (`/favicon.svg`) |
+| **📧 E-Posta & 📄 Dosya** | Mailtrap SDK + Cloudinary | Hoş geldiniz / şifre sıfırlama e-postaları, PDF CV ayrıştırma ve bulut depolama |
+
+### 🔑 Hazır Test / Demo Hesapları
+İlk açılışta (yerel depolama tohum verisi ile) aşağıdaki hesaplarla doğrudan giriş yapabilirsiniz:
+
+| Rol | E-Posta | Şifre | Erişim |
+| :--- | :--- | :--- | :--- |
+| **ADMIN (Yönetici)** | `zeynep.kaya@alumni.edu` | `password123` | `/admin`, tüm CRUD & yönetim araçları |
+| **ALUMNI (Mezun)** | `rumeysa.aydin@alumni.edu` | `password123` | İş ilanı paylaşma, profil CV, mezun rehberi |
+| **STUDENT (Öğrenci)** | `ahmet.yilmaz@alumni.edu` | `password123` | İş/staj başvuruları, profil & CV kasası |
+
+*(Not: Ücretsiz planda 15 dakika hareketsizlik sonrasında ilk açılış ~30–50 saniye soğuk başlatma gecikmesi yaşayabilir.)*
+
+---
+
 ## 📌 İçindekiler
 
+0. [Canlı Yayın Bilgileri (Live Deployment)](#-canlı-yayın-bilgileri-live-deployment)
 1. [Proje Özeti ve Temel Özellikler](#-proje-özeti-ve-temel-özellikler)
 2. [Sistem Mimarisi Katmanları (DDD & Layered Architecture)](#-sistem-mimarisi-katmanları-ddd--layered-architecture)
    - [Katmanlı Mimari Akış Diyagramı](#katmanlı-mimari-akış-diyagramı)
